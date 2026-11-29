@@ -89,8 +89,10 @@ export function startGraph(svg: SVGSVGElement) {
 
   function loop() {
     tick(); draw();
-    alpha *= 0.985;
-    raf = alpha > 0.02 ? requestAnimationFrame(loop) : 0;
+    alpha *= 0.96;
+    // Stop as soon as nothing visibly moves, so the page goes fully idle.
+    const moving = nodes.some((n) => Math.abs(n.vx) + Math.abs(n.vy) > 0.05);
+    raf = alpha > 0.02 && (moving || alpha > 0.5) ? requestAnimationFrame(loop) : 0;
   }
   function heat(a = 1) {
     if (reduce) { for (let i = 0; i < 300; i++) tick(); draw(); return; }

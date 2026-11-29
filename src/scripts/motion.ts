@@ -48,6 +48,12 @@ const io = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
+// Run the looping project diagrams only while they are on screen.
+const visIO = new IntersectionObserver((entries) => {
+  for (const e of entries) e.target.classList.toggle('playing', e.isIntersecting);
+}, { rootMargin: '100px 0px' });
+document.querySelectorAll('.proj-vis').forEach((el) => visIO.observe(el));
+
 // Copy email.
 document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', async () => {
