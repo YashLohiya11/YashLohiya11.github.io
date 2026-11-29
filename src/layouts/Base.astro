@@ -2,12 +2,12 @@
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Closing from '../components/Closing.astro';
+import Contact from '../components/Contact.astro';
 import { profile } from '../data/site';
 
-interface Props { title?: string; description?: string; closing?: boolean; }
-const { title, description = profile.pitch, closing = true } = Astro.props;
-const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
+interface Props { title?: string; description?: string; contact?: boolean; }
+const { title, description = profile.pitch, contact = true } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · CS student, AI & ML`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -19,7 +19,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#1f3bd6" />
+    <meta name="theme-color" content="#0d0e12" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -27,28 +27,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="band">
-      <Header />
-      <div class="container"><slot name="band" /></div>
-    </div>
-    <main id="main" class="container">
+    <Header />
+    <slot name="hero" />
+    <main id="main">
       <slot />
     </main>
-    <div class="band" class:list={[{ closing }]}>
-      {closing && <Closing />}
-      <Footer />
-    </div>
-    <script>
-      // Fade blocks in as they scroll into view. Without JS, or with
-      // reduced motion, everything is simply visible.
-      const els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('js-reveal');
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-        }, { rootMargin: '0px 0px -6% 0px' });
-        els.forEach((el) => io.observe(el));
-      }
-    </script>
+    {contact && <Contact />}
+    <Footer />
+    <script>import '../scripts/motion';</script>
   </body>
 </html>

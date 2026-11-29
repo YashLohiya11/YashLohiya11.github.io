@@ -1,14 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-const notes = (await getCollection('notes', (n) => !n.data.draft))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const notes = (await getCollection('notes', (n) => !n.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 <Base title="Notes" description="Short write-ups by Yash Lohiya.">
-  <div class="page-head" slot="band"><p class="crumb"><a href="/">Home</a> / Notes</p><h1>Notes</h1></div>
-  <div class="prose panel">
-    {notes.length === 0 ? <p class="muted">No notes yet.</p> : (
-      <ul>{notes.map((n) => (<li><a href={`/notes/${n.id}/`}>{n.data.title}</a> <span class="muted">· {n.data.date.toISOString().slice(0, 10)}</span></li>))}</ul>
-    )}
+  <div class="container">
+    <div class="page-head"><p class="crumb"><a href="/">Home</a> / Notes</p><h1>Notes</h1></div>
+    <div class="prose">{notes.length === 0 ? <p class="muted">No notes yet.</p> : (
+      <ul>{notes.map((n) => (<li><a href={`/notes/${n.id}/`}>{n.data.title}</a> <span class="muted">· {n.data.date.toISOString().slice(0, 10)}</span></li>))}</ul>)}</div>
   </div>
 </Base>

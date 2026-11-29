@@ -5,21 +5,21 @@ import { profile, education, skills, certifications } from '../data/site';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Resume" description="Resume of Yash Lohiya.">
-  <div class="page-head" slot="band">
-    <p class="crumb"><a href="/">Home</a> / Resume</p>
-    <h1>Resume</h1>
-    <div class="actions"><a class="btn solid" href={profile.resumePdf}>Download PDF <span class="arr" aria-hidden="true">↓</span></a><a class="btn" href={`mailto:${profile.email}`}>Email me</a></div>
-  </div>
-  <div class="prose panel">
-    <h2>Education</h2>
-    <p><strong>{education.school}</strong>, {education.place}<br />{education.degree} · CGPA {education.cgpa} · Expected {education.expected}</p>
-    <h2>Projects</h2>
-    {projects.map((p) => (
-      <p><a href={`/work/${p.id}/`}><strong>{p.data.title}</strong></a> · <span class="muted">{p.data.stack.join(', ')}</span><br />{p.data.summary}</p>
-    ))}
-    <h2>Skills</h2>
-    <dl class="kv">{skills.map((g) => (<><dt>{g.group}</dt><dd>{g.items.map((s) => s.name).join(', ')}</dd></>))}</dl>
-    <h2>Certifications</h2>
-    {certifications.map((c) => <p><strong>{c.name}</strong>, {c.issuer}, {c.date}</p>)}
+  <div class="container">
+    <div class="page-head">
+      <p class="crumb"><a href="/">Home</a> / Resume</p>
+      <h1 class="split"><span class="ln"><span><em>Resume.</em></span></span></h1>
+      <div class="actions reveal"><a class="btn gold" href={profile.resumePdf} data-magnetic>Download PDF <span class="arr" aria-hidden="true">↓</span></a><a class="btn" href={`mailto:${profile.email}`} data-magnetic>Email me</a></div>
+    </div>
+    <div class="prose reveal">
+      <h2>Education</h2>
+      <p><strong>{education.school}</strong>, {education.place}<br />{education.degree} · CGPA {education.cgpa} · Expected {education.expected}</p>
+      <h2>Projects</h2>
+      {projects.map((p) => (<p><a href={`/work/${p.id}/`}><strong>{p.data.title}</strong></a> · <span class="muted">{p.data.stack.join(', ')}</span><br />{p.data.summary}</p>))}
+      <h2>Skills</h2>
+      <dl class="kv">{skills.map((g) => (<><dt>{g.group}</dt><dd>{g.items.map((s) => s.name).join(', ')}</dd></>))}</dl>
+      <h2>Certifications</h2>
+      {certifications.map((c) => <p><strong>{c.name}</strong>, {c.issuer}, {c.date}</p>)}
+    </div>
   </div>
 </Base>

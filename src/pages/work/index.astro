@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import WorkList from '../../components/WorkList.astro';
+import WorkStack from '../../components/WorkStack.astro';
 import MoreList from '../../components/MoreList.astro';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -9,14 +9,16 @@ const featured = all.filter((p) => p.data.featured);
 const more = all.filter((p) => !p.data.featured);
 ---
 <Base title="Work" description="Projects by Yash Lohiya: machine learning and software.">
-  <div class="page-head" slot="band">
-    <p class="crumb"><a href="/">Home</a> / Work</p>
-    <h1>Work</h1>
-    <p class="lede">Machine learning and software I've built, each with the number that matters most.</p>
+  <div class="container">
+    <div class="page-head">
+      <p class="crumb"><a href="/">Home</a> / Work</p>
+      <h1 class="split"><span class="ln"><span>Selected</span></span><span class="ln"><span style="--d:.1s"><em>work.</em></span></span></h1>
+      <p class="lede reveal">Machine learning and software I've built, each with the number that matters most.</p>
+    </div>
+    <WorkStack projects={featured} />
+    <section class="section">
+      <div class="section-head"><p class="label"><span class="dot"></span>Also built</p><h2>Smaller projects, <em>fully tested.</em></h2></div>
+      <MoreList projects={more} />
+    </section>
   </div>
-  <section class="section" aria-label="Main projects"><WorkList projects={featured} /></section>
-  <section class="section" aria-labelledby="more-h">
-    <div class="section-head"><span class="label">Also built</span><h2 id="more-h">Smaller projects, fully tested.</h2></div>
-    <MoreList projects={more} />
-  </section>
 </Base>

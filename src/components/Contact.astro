@@ -1,0 +1,20 @@
+---
+import { profile } from '../data/site';
+---
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="container">
+    <p class="label reveal"><span class="dot"></span>Contact</p>
+    <h2 id="contact-h" class="split"><span class="ln"><span>Let's build</span></span><span class="ln"><span style="--d:.12s">something <em>good.</em></span></span></h2>
+    <p class="reveal">{profile.lookingFor} If you're hiring for an ML or software role, I'd love to hear from you.</p>
+    <div class="reveal">
+      <a class="mail" href={`mailto:${profile.email}`} data-magnetic="0.15">{profile.email}</a>
+      <button type="button" class="copy-btn" data-copy={profile.email}>Copy</button>
+    </div>
+    <div class="actions reveal">
+      <a class="btn gold" href={`mailto:${profile.email}`} data-magnetic>Email me <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn" href={profile.resumePdf} data-magnetic>Download resume</a>
+      <a class="btn" href={profile.links.linkedin} data-magnetic>LinkedIn</a>
+      <a class="btn" href={profile.links.github} data-magnetic>GitHub</a>
+    </div>
+  </div>
+</section>

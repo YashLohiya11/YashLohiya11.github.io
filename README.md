@@ -2,7 +2,7 @@
 
 Built with [Astro](https://astro.build) 5. Static output, no server needed.
 
-Design ("Signal"): a cobalt band with a live strip of packet-timing fingerprints (the idea behind the IoT project), oversized result numbers for each project, Unbounded for display type, Instrument Sans for text and JetBrains Mono for data. Motion is balanced: the name rises in once, the timing strip scrolls slowly (paused off-screen), sections fade in on scroll, and hovers respond. All motion turns off for visitors who prefer reduced motion. Light and dark follow the system setting.
+Design ("Latent"): a dark, warm palette (ink on near-black, champagne gold and a soft teal), Instrument Serif for display type, Geist for text and Geist Mono for data. The hero draws the name with particles that "denoise" out of random noise, like a diffusion model sampling an image, and the particles push away from the cursor. The rest of the motion: smooth scrolling (Lenis), a two-row skills marquee, a statement whose words light up as you scroll, sticky stacked project cards with live CSS visuals, count-up numbers, magnetic buttons, tilt cards and a custom cursor. All motion turns off for visitors who prefer reduced motion.
 
 ## Run it
 
@@ -22,8 +22,9 @@ npm run build    # outputs to dist/
 | Resume PDF served at `/Yash-Lohiya-Resume.pdf` | `public/` |
 | Shared page shell, header, footer | `src/layouts/Base.astro`, `src/components/` |
 | All styles | `src/styles/base.css` |
-| Hero timing strip | `src/components/SignalStrip.astro` |
-| Project lists, contact band | `src/components/WorkList.astro`, `src/components/MoreList.astro`, `src/components/Closing.astro` |
+| Hero particle animation | `src/scripts/diffusion.ts` |
+| Scroll, cursor, reveal and count-up motion | `src/scripts/motion.ts` |
+| Project stack, project visuals, more projects, contact | `src/components/WorkStack.astro`, `src/components/Visual.astro`, `src/components/MoreList.astro`, `src/components/Contact.astro` |
 
 ## Pages
 

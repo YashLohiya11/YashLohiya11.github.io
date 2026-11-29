@@ -1,98 +1,115 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import SignalStrip from '../components/SignalStrip.astro';
-import WorkList from '../components/WorkList.astro';
+import WorkStack from '../components/WorkStack.astro';
 import MoreList from '../components/MoreList.astro';
 import { profile, education, skills, certifications } from '../data/site';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured);
 const more = all.filter((p) => !p.data.featured);
+const marqueeA = ['Python', 'PyTorch', 'Scikit-Learn', 'Variational Autoencoders', 'Random Forests', 'Knowledge Graphs', 'NumPy', 'Pandas', 'Streamlit'];
+const marqueeB = ['JavaScript', 'Node.js', 'WebExtensions', 'GitHub Actions', 'React', 'C++', 'Java', 'SQL', 'Generative AI'];
 ---
 <Base>
-  <Fragment slot="band">
-    <section class="hero" aria-labelledby="hero-h">
-      <p class="status fade-in"><span class="dot" aria-hidden="true"></span>{profile.lookingFor.replace(/\.$/, '')}</p>
-      <h1 id="hero-h"><span class="line"><span>Yash</span></span><span class="line"><span>Lohiya</span></span></h1>
-      <div class="hero-grid fade-in">
-        <p class="role"><strong>Computer Science student</strong> at VIT Vellore, focused on AI and ML. I build models that work and the software that ships them.</p>
-        <div class="hero-side">
-          <div class="actions">
-            <a class="btn solid" href={`mailto:${profile.email}`}>Email me <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn" href={profile.resumePdf}>Resume</a>
-            <a class="btn" href={profile.links.github}>GitHub</a>
-          </div>
-          <ul class="facts">
-            <li>B.Tech CSE <b>'28</b></li>
-            <li>CGPA <b>{education.cgpa}</b></li>
-            <li>Oracle Certified <b>GenAI Professional</b></li>
-          </ul>
+  <section class="hero" slot="hero" aria-labelledby="hero-h">
+    <canvas id="diffusion" aria-hidden="true"></canvas>
+    <div class="container">
+      <h1 id="hero-h" class="sr">{profile.name}</h1>
+      <span class="avail rise d1"><i aria-hidden="true"></i>{profile.lookingFor.replace(/\.$/, '')}</span>
+      <div class="hero-copy">
+        <p class="role rise d2">Computer Science student building <em>machine learning</em> that works, and the software that ships it.</p>
+        <div class="actions rise d3">
+          <a class="btn gold" href="#work" data-magnetic>See my work <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn" href={profile.resumePdf} data-magnetic>Resume</a>
         </div>
       </div>
-    </section>
-    <SignalStrip />
-  </Fragment>
-
-  <section class="section" id="work" aria-labelledby="work-h">
-    <div class="section-head">
-      <span class="label">Selected work</span>
-      <h2 id="work-h">Results first.</h2>
-      <a href="/work/">All projects →</a>
+      <div class="hud rise d4">
+        <span>Reverse diffusion · step <b id="dstep">1000</b> / 1000</span>
+        <span>B.Tech CSE · VIT Vellore · CGPA {education.cgpa}</span>
+        <span class="scroll-cue"><span aria-hidden="true"></span>Scroll</span>
+      </div>
     </div>
-    <WorkList projects={featured} />
   </section>
 
-  <section class="section" aria-labelledby="more-h">
+  <div class="marquee" aria-hidden="true">
+    <div class="track">{[...marqueeA, ...marqueeA].map((s) => <span>{s}</span>)}</div>
+    <div class="track rev">{[...marqueeB, ...marqueeB].map((s) => <span>{s}</span>)}</div>
+  </div>
+
+  <section class="section container" aria-label="Introduction">
+    <p class="statement" data-gold="encrypted,ships,models">I train models on data that fights back, like encrypted traffic, and I build the software that ships them to real people.</p>
+  </section>
+
+  <section class="section container" id="work" aria-labelledby="work-h">
     <div class="section-head">
-      <span class="label">Also built</span>
-      <h2 id="more-h">Smaller projects, fully tested.</h2>
+      <p class="label reveal"><span class="dot"></span>Selected work</p>
+      <h2 id="work-h" class="split"><span class="ln"><span>Three projects,</span></span><span class="ln"><span style="--d:.1s"><em>one number</em> each.</span></span></h2>
+    </div>
+    <WorkStack projects={featured} />
+  </section>
+
+  <section class="section container" aria-labelledby="more-h">
+    <div class="section-head">
+      <p class="label reveal"><span class="dot"></span>Also built</p>
+      <h2 id="more-h" class="split"><span class="ln"><span>Smaller projects,</span></span><span class="ln"><span style="--d:.1s"><em>fully tested.</em></span></span></h2>
     </div>
     <MoreList projects={more} />
   </section>
 
-  <section class="section" aria-labelledby="tk-h">
-    <div class="section-head">
-      <span class="label">Toolkit</span>
-      <h2 id="tk-h">What I work with.</h2>
-      <p>Linked items open a project where I used them.</p>
+  <section class="section container" aria-label="In numbers">
+    <div class="stats-band reveal">
+      <div><span class="n" data-count="99.3%">99.3%</span><span class="l">Best model accuracy</span></div>
+      <div><span class="n" data-count={education.cgpa}>{education.cgpa}</span><span class="l">CGPA at VIT</span></div>
+      <div><span class="n" data-count="6">6</span><span class="l">Projects shipped or in progress</span></div>
+      <div><span class="n" data-count="2028">2028</span><span class="l">Graduating, May</span></div>
     </div>
-    <div class="toolkit reveal">
-      {skills.map((g) => (
-        <div>
+  </section>
+
+  <section class="section container" aria-labelledby="tk-h">
+    <div class="section-head">
+      <p class="label reveal"><span class="dot"></span>Toolkit</p>
+      <h2 id="tk-h" class="split"><span class="ln"><span>What I <em>work with.</em></span></span></h2>
+      <p class="reveal">Highlighted tools link to a project where I used them.</p>
+    </div>
+    <div class="toolkit">
+      {skills.map((g, i) => (
+        <div class="tk reveal" style={`--d:${i * 0.08}s`}>
           <h3>{g.group}</h3>
-          <ul>
-            {g.items.map((s) => (
-              <li>
-                {s.projects?.length ? <a href={`/work/${s.projects[0]}/`}>{s.name}</a> : <span>{s.name}</span>}
-              </li>
-            ))}
-          </ul>
+          <ul>{g.items.map((s) => s.projects?.length
+            ? <li class="used"><a href={`/work/${s.projects[0]}/`}>{s.name}</a></li>
+            : <li>{s.name}</li>)}</ul>
         </div>
       ))}
     </div>
   </section>
 
-  <section class="section" id="about" aria-labelledby="about-h">
+  <section class="section container" id="about" aria-labelledby="about-h">
     <div class="section-head">
-      <span class="label">About</span>
-      <h2 id="about-h">Hi, I'm Yash.</h2>
+      <p class="label reveal"><span class="dot"></span>About</p>
+      <h2 id="about-h" class="split"><span class="ln"><span>Hi, I'm <em>Yash.</em></span></span></h2>
     </div>
     <div class="about">
       <div class="reveal">
         <!-- TODO(Yash): rewrite in your own words. -->
-        <p class="lede">I like problems where the data is messy and the answer has to hold up. My best work so far identifies smart-home devices from encrypted traffic without reading a single byte of it.</p>
-        <p class="muted">I'm a third-year B.Tech Computer Science student at VIT Vellore. Alongside machine learning, I build the software around it: my Firefox extension AI Chat Exporter ships with tests and a release pipeline. I'm looking for an internship where I can do both.</p>
-        <p><a href="/about/">More about me →</a></p>
+        <p class="lede">I like problems where the data is messy and the answer has to hold up. My best work identifies smart-home devices from encrypted traffic <em>without reading a single byte of it.</em></p>
+        <p class="muted">I'm a third-year B.Tech Computer Science student at VIT Vellore. Alongside machine learning I build the software around it: my Firefox extension AI Chat Exporter ships with tests and a release pipeline. I'm looking for an internship where I can do both.</p>
+        <a class="btn" href="/about/" data-magnetic>More about me <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <dl class="spec reveal">
+      <dl class="spec reveal" style="--d:.1s">
         <div><dt>University</dt><dd>{education.school}</dd></div>
         <div><dt>Degree</dt><dd>{education.degree}</dd></div>
         <div><dt>Graduating</dt><dd>{education.expected}</dd></div>
         <div><dt>CGPA</dt><dd>{education.cgpa}</dd></div>
-        <div><dt>Certified</dt><dd>{certifications[0].name.replace('Oracle Cloud Infrastructure 2025 Certified ', 'OCI ')} ({certifications[0].date})</dd></div>
+        <div><dt>Certified</dt><dd>Oracle OCI Generative AI Professional ({certifications[0].date})</dd></div>
         <div><dt>Based in</dt><dd>{profile.location}</dd></div>
       </dl>
     </div>
   </section>
 </Base>
+
+<script>
+  import { startDiffusion } from '../scripts/diffusion';
+  const c = document.getElementById('diffusion') as HTMLCanvasElement | null;
+  if (c) startDiffusion(c, document.getElementById('dstep'));
+</script>

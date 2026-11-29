@@ -9,6 +9,8 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 ---
 <Base title={note.data.title} description={note.data.summary}>
-  <div class="page-head" slot="band"><p class="crumb"><a href="/notes/">Notes</a> / {note.data.date.toISOString().slice(0, 10)}</p><h1>{note.data.title}</h1></div>
-  <article class="prose panel"><Content /></article>
+  <div class="container">
+    <div class="page-head"><p class="crumb"><a href="/notes/">Notes</a> / {note.data.date.toISOString().slice(0, 10)}</p><h1>{note.data.title}</h1></div>
+    <article class="prose"><Content /></article>
+  </div>
 </Base>
