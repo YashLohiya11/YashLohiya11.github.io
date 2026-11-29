@@ -6,22 +6,22 @@
 @import '@fontsource-variable/geist-mono';
 
 :root {
-  --bg: #f3efe7;
-  --paper: #fbf9f4;
-  --ink: #1d1a16;
-  --ink-2: #45403a;
-  --muted: #776f65;
-  --faint: #a59c90;
-  --line: #e4ddd1;
-  --line-2: #d2c9ba;
-  --dot: #d8cfc0;
-  --accent: #b9532f;
-  --accent-ink: #fbf9f4;
-  --accent-soft: #f6e4da;
-  --green: #2f6b4f;
-  --green-soft: #e1ece4;
-  --ochre: #c08a2b;
-  --shadow: 0 1px 2px rgba(29,26,22,.05), 0 10px 28px -14px rgba(60,40,20,.18);
+  --bg: #ecebe6;
+  --paper: #f8f7f3;
+  --ink: #1c1b1f;
+  --ink-2: #45434a;
+  --muted: #75727a;
+  --faint: #a3a0a6;
+  --line: #dfddd6;
+  --line-2: #cbc8c0;
+  --dot: #d3d0c8;
+  --accent: #8a2c4a;
+  --accent-ink: #f8f7f3;
+  --accent-soft: #f1e2e7;
+  --green: #23706b;
+  --green-soft: #dcecea;
+  --ochre: #d49a12;
+  --shadow: 0 1px 2px rgba(28,27,31,.05), 0 10px 28px -14px rgba(40,30,45,.16);
   --sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -30,21 +30,21 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14120f;
-    --paper: #1c1915;
-    --ink: #efe8dc;
-    --ink-2: #cfc6b8;
-    --muted: #9b9184;
-    --faint: #6b6358;
-    --line: #2a2620;
-    --line-2: #3a342c;
-    --dot: #2c2822;
-    --accent: #e07a52;
-    --accent-ink: #14120f;
-    --accent-soft: rgba(224,122,82,.14);
-    --green: #7fb596;
-    --green-soft: rgba(127,181,150,.14);
-    --ochre: #e0b05a;
+    --bg: #121114;
+    --paper: #1a191d;
+    --ink: #ecebe6;
+    --ink-2: #c9c6cc;
+    --muted: #99959d;
+    --faint: #66636b;
+    --line: #29272d;
+    --line-2: #38353d;
+    --dot: #2a282e;
+    --accent: #e0789a;
+    --accent-ink: #121114;
+    --accent-soft: rgba(224,120,154,.14);
+    --green: #6fbab3;
+    --green-soft: rgba(111,186,179,.14);
+    --ochre: #eab43c;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -16px rgba(0,0,0,.6);
     color-scheme: dark;
   }
@@ -285,23 +285,23 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Contact ---------- */
 .contact { padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 6rem); }
-.contact-card { position: relative; overflow: hidden; border-radius: 28px; background: #1d1a16; color: #f3ede3; padding: clamp(2rem, 6vw, 4.5rem); isolation: isolate; }
+.contact-card { position: relative; overflow: hidden; border-radius: 28px; background: #1c1b1f; color: #f1efea; padding: clamp(2rem, 6vw, 4.5rem); isolation: isolate; }
 .contact-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.2px); background-size: 22px 22px; mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); }
 @media (prefers-color-scheme: dark) { .contact-card { background: var(--paper); border: 1px solid var(--line); } }
-.contact .label { color: #a59c90; }
-.contact .label .idx { color: #e07a52; }
+.contact .label { color: #a3a0a6; }
+.contact .label .idx { color: #eab43c; }
 .contact h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); letter-spacing: -.055em; margin: 1.25rem 0 1.25rem; max-width: 14ch; }
-.contact h2 span { color: #e07a52; }
-.contact p { color: #c2b9ab; max-width: 34rem; }
+.contact h2 span { color: #e0789a; }
+.contact p { color: #c0bdc4; max-width: 34rem; }
 .mail-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; margin: 2rem 0 2.25rem; }
 .mail { font-size: clamp(1.25rem, 3.2vw, 2rem); font-weight: 500; letter-spacing: -.03em; border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: .15rem; transition: border-color .2s, color .2s; overflow-wrap: anywhere; }
-.mail:hover { color: #e9a27f; border-color: #e9a27f; }
-.copy-btn { font: 500 .75rem var(--mono); padding: .4rem .8rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #d6cec1; cursor: pointer; }
+.mail:hover { color: #eab43c; border-color: #eab43c; }
+.copy-btn { font: 500 .75rem var(--mono); padding: .4rem .8rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #d4d1d7; cursor: pointer; }
 .copy-btn:hover { border-color: #fff; color: #fff; }
-.contact .btn { background: transparent; color: #f3ede3; border-color: rgba(255,255,255,.22); }
+.contact .btn { background: transparent; color: #f1efea; border-color: rgba(255,255,255,.22); }
 .contact .btn:hover { border-color: #fff; }
-.contact .btn.primary { background: #f3ede3; color: #1d1a16; border-color: #f3ede3; }
-.contact .btn.primary:hover { background: #e07a52; border-color: #e07a52; color: #14120f; }
+.contact .btn.primary { background: #f1efea; color: #1c1b1f; border-color: #f1efea; }
+.contact .btn.primary:hover { background: #e0789a; border-color: #e0789a; color: #121114; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.25rem; font: .78rem var(--mono); color: var(--muted); }

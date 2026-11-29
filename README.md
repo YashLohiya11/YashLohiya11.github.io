@@ -2,7 +2,7 @@
 
 Built with [Astro](https://astro.build) 5. Static output, no server needed.
 
-Design ("Graph"): a calm light canvas with a dot grid (dark mode follows the system), terracotta, deep green and ochre accents on warm paper, Geist for text and Geist Mono for labels and data. The hero is an interactive graph of projects, skills and education: nodes can be dragged, hovering highlights a node's connections, and project nodes open their case study. Motion is light: the graph draws in once, sections fade in on scroll, numbers count up, and each project has a small looping diagram. All motion turns off for visitors who prefer reduced motion.
+Design ("Graph"): a calm light canvas with a dot grid (dark mode follows the system), oxblood, teal and saffron accents on warm stone, Geist for text and Geist Mono for labels and data. The hero is an interactive graph of projects, skills and education: nodes can be dragged, hovering highlights a node's connections, and project nodes open their case study. Motion is light: the graph draws in once, sections fade in on scroll, numbers count up, and each project has a small looping diagram. All motion turns off for visitors who prefer reduced motion.
 
 ## Run it
 
