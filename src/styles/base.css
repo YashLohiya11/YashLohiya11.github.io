@@ -26,7 +26,10 @@
   --card-muted: #a9a7a0;
   --card-hi: #ffa25e;
   --card-hi2: #f2cb4c;
-  --shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 32px -16px rgba(0,0,0,.5);
+  --shadow: 0 0 0 1px var(--line-2);
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='520'%3E%3Ccircle cx='194' cy='78' r='1.2' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.62'/%3E%3Ccircle cx='56' cy='303' r='1.0' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.68'/%3E%3Ccircle cx='260' cy='36' r='0.5' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.55'/%3E%3Ccircle cx='496' cy='64' r='0.6' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.6'/%3E%3Ccircle cx='569' cy='300' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.28'/%3E%3Ccircle cx='28' cy='446' r='0.7' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.48'/%3E%3Ccircle cx='71' cy='160' r='1.2' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.66'/%3E%3Ccircle cx='343' cy='98' r='0.5' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.55'/%3E%3Ccircle cx='339' cy='322' r='0.8' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.62'/%3E%3Ccircle cx='466' cy='242' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.45'/%3E%3Ccircle cx='477' cy='363' r='0.6' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.3'/%3E%3Ccircle cx='315' cy='455' r='1.2' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.76'/%3E%3Ccircle cx='588' cy='61' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.34'/%3E%3Ccircle cx='91' cy='254' r='0.5' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.78'/%3E%3Ccircle cx='459' cy='298' r='0.7' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.44'/%3E%3Ccircle cx='357' cy='302' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.29'/%3E%3Ccircle cx='567' cy='247' r='1.2' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.62'/%3E%3Ccircle cx='388' cy='516' r='0.8' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.41'/%3E%3Ccircle cx='532' cy='180' r='0.8' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.45'/%3E%3Ccircle cx='70' cy='31' r='0.7' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.32'/%3E%3Ccircle cx='239' cy='477' r='0.8' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.29'/%3E%3Ccircle cx='241' cy='144' r='0.6' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.7'/%3E%3Ccircle cx='167' cy='216' r='0.7' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.63'/%3E%3Ccircle cx='575' cy='78' r='0.6' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.33'/%3E%3Ccircle cx='7' cy='432' r='0.6' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.39'/%3E%3Ccircle cx='87' cy='278' r='1.0' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.8'/%3E%3Ccircle cx='414' cy='268' r='1.0' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.83'/%3E%3Ccircle cx='274' cy='453' r='1.2' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.88'/%3E%3Ccircle cx='239' cy='205' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.6'/%3E%3Ccircle cx='114' cy='512' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.34'/%3E%3Ccircle cx='360' cy='53' r='1.0' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.65'/%3E%3Ccircle cx='569' cy='319' r='0.5' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.73'/%3E%3Ccircle cx='226' cy='330' r='0.7' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.58'/%3E%3Ccircle cx='74' cy='441' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.51'/%3E%3C/svg%3E");
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1' fill='%23232327'/%3E%3C/svg%3E");
+  --dots-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1' fill='rgba%28255%2C255%2C255%2C0.09%29'/%3E%3C/svg%3E");
   --sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -55,7 +58,7 @@
     --card-muted: #a9a7a0;
     --card-hi: #ffa25e;
     --card-hi2: #f2cb4c;
-    --shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 32px -16px rgba(0,0,0,.5);
+    --shadow: 0 0 0 1px var(--line-2);
     color-scheme: dark;
   }
 }
@@ -81,38 +84,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem .75rem; z-index: 200; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .muted { color: var(--muted); }
-.grid-bg { background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px; }
+.grid-bg { background-image: var(--dots); background-size: 22px 22px; }
 
 
-/* ---------- Starfield (fixed, behind everything) ---------- */
-body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; transform: translateZ(0); backface-visibility: hidden; }
-body::before {
-  background-image:
-    radial-gradient(1.2px 1.2px at 23px 41px, rgba(255,255,255,.75), transparent 70%),
-    radial-gradient(1px 1px at 131px 97px, rgba(255,255,255,.55), transparent 70%),
-    radial-gradient(1.2px 1.2px at 210px 12px, rgba(255,255,255,.65), transparent 70%),
-    radial-gradient(1px 1px at 77px 182px, rgba(255,255,255,.5), transparent 70%),
-    radial-gradient(1.3px 1.3px at 189px 211px, rgba(255,255,255,.7), transparent 70%),
-    radial-gradient(1px 1px at 251px 148px, rgba(255,255,255,.45), transparent 70%),
-    radial-gradient(1px 1px at 160px 160px, rgba(255,255,255,.4), transparent 70%);
-  background-size: 280px 240px;
-}
-body::after {
-  background-image:
-    radial-gradient(2px 2px at 60px 90px, rgba(255,255,255,.95), transparent 70%),
-    radial-gradient(1.6px 1.6px at 300px 260px, rgba(255,210,160,.9), transparent 70%),
-    radial-gradient(2px 2px at 420px 40px, rgba(255,255,255,.9), transparent 70%),
-    radial-gradient(1.6px 1.6px at 170px 380px, rgba(190,255,225,.85), transparent 70%),
-    radial-gradient(2px 2px at 480px 330px, rgba(255,255,255,.9), transparent 70%),
-    radial-gradient(1.4px 1.4px at 250px 150px, rgba(255,255,255,.8), transparent 70%);
-  background-size: 540px 460px;
-  will-change: opacity;
-  animation: twinkle 4s ease-in-out infinite alternate;
-}
-@keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
+/* ---------- Starfield ----------
+   One static SVG tile painted with the page (no fixed or animated layers),
+   plus a few tiny twinkling stars inside the hero only. */
+body { background-image: var(--stars); background-size: 600px 520px; }
+.twinkles { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.twinkles i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .2; animation: twinkle 3.6s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: .95; } }
 
 /* ---------- Header ---------- */
-.site-header { position: fixed; inset: 0 0 auto; z-index: 50; transform: translateZ(0); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
 .site-header.scrolled { background: rgba(5,5,6,.92); border-color: var(--line); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 1rem; }
 .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; letter-spacing: -.02em; font-size: 1rem; }
@@ -152,12 +136,12 @@ body::after {
 
 /* ---------- Hero ---------- */
 .hero { position: relative; padding: clamp(6.5rem, 12vw, 8.5rem) 0 0; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px; mask-image: linear-gradient(to bottom, #000 40%, transparent 95%); -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 95%); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--dots); background-size: 22px 22px; mask-image: linear-gradient(to bottom, #000 40%, transparent 95%); -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 95%); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 @media (max-width: 60rem) { .hero-grid { grid-template-columns: 1fr; } }
 .avail { display: inline-flex; align-items: center; gap: .55rem; font: 500 .8rem var(--mono); color: var(--ink-2); padding: .35rem .8rem .35rem .65rem; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); }
 .avail i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-.avail i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); will-change: transform, opacity; animation: ping 2.4s ease-out infinite; }
+.avail i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: ping 2.4s ease-out infinite; }
 @keyframes ping { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .hero h1 { font-size: clamp(3rem, 7.2vw, 5.4rem); letter-spacing: -.055em; line-height: .95; margin: 1.5rem 0 1.25rem; }
 .hero .role { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.45; color: var(--ink-2); max-width: 31rem; letter-spacing: -.015em; }
@@ -167,7 +151,7 @@ body::after {
 .hero .socials a:hover { color: var(--accent); }
 
 /* ---------- Graph panel ---------- */
-.graph { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+.graph { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
 .graph-bar, .graph-legend { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; font: .72rem var(--mono); color: var(--muted); letter-spacing: .02em; }
 .graph-bar { border-bottom: 1px solid var(--line); }
 .graph-title { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink-2); }
@@ -179,7 +163,7 @@ body::after {
 .lg-p { border: 1.5px solid var(--ink); border-radius: 3px; }
 .lg-s { border-radius: 50%; background: var(--ink); width: 7px; height: 7px; }
 .lg-e { background: var(--green); transform: rotate(45deg) scale(.8); }
-.graph-stage { position: relative; height: clamp(400px, 40vw, 520px); background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px; }
+.graph-stage { position: relative; height: clamp(400px, 40vw, 520px); background-image: var(--dots); background-size: 22px 22px; }
 @media (max-width: 40rem) { .graph-stage { height: 460px; } .graph-hint { display: none; } }
 .graph svg { width: 100%; height: 100%; overflow: visible; user-select: none; -webkit-user-select: none; }
 .ge { stroke: var(--line-2); stroke-width: 1.25; transition: stroke .25s, opacity .25s; }
@@ -223,8 +207,8 @@ body::after {
 
 /* ---------- Featured projects ---------- */
 .projects { display: grid; gap: 1.25rem; }
-.proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .3s, box-shadow .3s; }
-.proj:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .3s; }
+.proj:hover { border-color: var(--line-2); }
 @media (max-width: 56rem) { .proj { grid-template-columns: 1fr; } }
 .proj-text { padding: clamp(1.5rem, 3.5vw, 2.5rem); display: flex; flex-direction: column; gap: 1.1rem; }
 .proj-meta { display: flex; justify-content: space-between; gap: 1rem; }
@@ -236,7 +220,7 @@ body::after {
 .metric .l { font: .78rem var(--mono); color: var(--muted); }
 .proj .metric { margin-top: auto; padding-top: .5rem; }
 .proj-links { display: flex; gap: 1.25rem; font-size: .95rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.proj-vis { position: relative; min-height: 300px; display: grid; place-items: center; border-left: 1px solid var(--line); background-color: var(--bg); background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px; padding: 2rem 1.5rem; }
+.proj-vis { position: relative; min-height: 300px; display: grid; place-items: center; border-left: 1px solid var(--line); background-color: var(--bg); background-image: var(--dots); background-size: 22px 22px; padding: 2rem 1.5rem; }
 @media (max-width: 56rem) { .proj-vis { border-left: 0; border-top: 1px solid var(--line); min-height: 240px; } }
 .proj-vis .tag { position: absolute; top: .9rem; left: 1rem; font: .68rem var(--mono); color: var(--faint); letter-spacing: .04em; }
 
@@ -246,7 +230,7 @@ body::after {
 .vis-iot { width: min(92%, 25rem); display: grid; gap: .9rem; font: .7rem var(--mono); color: var(--muted); }
 .vis-iot .row { display: grid; grid-template-columns: 6.2rem 1fr 3.6rem; align-items: center; gap: .8rem; }
 .vis-iot .lane { height: 24px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); position: relative; overflow: hidden; }
-.vis-iot .lane::before { content: ""; position: absolute; inset: 5px 0; width: 200%; will-change: transform; animation: lane 10s linear infinite; }
+.vis-iot .lane::before { content: ""; position: absolute; inset: 5px 0; width: 200%; animation: lane 10s linear infinite; }
 .vis-iot .r1 .lane::before { background-image: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 7px, var(--ink) 7px 9px, transparent 9px 14px, var(--ink) 14px 16px, transparent 16px 96px); }
 .vis-iot .r2 .lane::before { background-image: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 30px); animation-duration: 13s; }
 .vis-iot .r3 .lane::before { background-image: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 6px, var(--ink) 6px 7px, transparent 7px 13px, var(--ink) 13px 15px, transparent 15px 19px); opacity: .7; animation-duration: 8s; }
@@ -268,7 +252,7 @@ body::after {
 .vis-kg .tick { fill: var(--faint); font-size: 10px; }
 /* The moving time marker is HTML so it animates on the GPU without repainting the SVG. */
 .kg-track { position: absolute; left: 5.88%; top: 89.13%; width: 79.41%; height: 0; }
-.kg-now { position: absolute; inset: 0; will-change: transform; animation: now 8s var(--ease) infinite; }
+.kg-now { position: absolute; inset: 0; animation: now 8s var(--ease) infinite; }
 .kg-now::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 @keyframes now { 0% { transform: translateX(0); } 85%, 100% { transform: translateX(100%); } }
 
@@ -279,9 +263,9 @@ body::after {
 .vis-chat .b:nth-child(1) { width: 80%; } .vis-chat .b:nth-child(2) { width: 55%; }
 .vis-chat .b:nth-child(3) { width: 92%; height: 30px; } .vis-chat .b:nth-child(4) { width: 45%; }
 .vis-chat .b:nth-child(5) { width: 70%; height: 20px; }
-.vis-chat .arrow { color: var(--accent); font-size: 1.4rem; will-change: transform; animation: nudge 3s var(--ease) infinite; }
+.vis-chat .arrow { color: var(--accent); font-size: 1.4rem; animation: nudge 3s var(--ease) infinite; }
 .vis-chat .docs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-.vis-chat .doc { aspect-ratio: 3 / 4; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); display: grid; place-items: end start; padding: .4rem; font: 600 .62rem var(--mono); color: var(--green); background-image: repeating-linear-gradient(var(--line) 0 1px, transparent 1px 7px); background-size: 64% 50%; background-repeat: no-repeat; background-position: 30% 28%; will-change: transform; animation: docs 6s var(--ease) infinite; }
+.vis-chat .doc { aspect-ratio: 3 / 4; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); display: grid; place-items: end start; padding: .4rem; font: 600 .62rem var(--mono); color: var(--green); background-image: repeating-linear-gradient(var(--line) 0 1px, transparent 1px 7px); background-size: 64% 50%; background-repeat: no-repeat; background-position: 30% 28%; animation: docs 6s var(--ease) infinite; }
 .vis-chat .doc:nth-child(2) { animation-delay: .25s; } .vis-chat .doc:nth-child(3) { animation-delay: .5s; } .vis-chat .doc:nth-child(4) { animation-delay: .75s; }
 @keyframes nudge { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
 @keyframes docs { 0%, 70%, 100% { transform: none; } 10%, 25% { transform: translateY(-4px); } }
@@ -289,8 +273,8 @@ body::after {
 /* ---------- Smaller projects ---------- */
 .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 56rem) { .more { grid-template-columns: 1fr; } }
-.more a { height: 100%; display: flex; flex-direction: column; gap: .55rem; padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .25s, transform .3s var(--ease), box-shadow .3s; }
-.more a:hover { border-color: var(--line-2); transform: translateY(-3px); box-shadow: var(--shadow); }
+.more a { height: 100%; display: flex; flex-direction: column; gap: .55rem; padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .25s, transform .3s var(--ease); }
+.more a:hover { border-color: var(--line-2); transform: translateY(-3px); }
 .more .n { font-size: 2rem; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
 .more .nl { font: .72rem var(--mono); color: var(--muted); }
 .more .t { font-weight: 600; font-size: 1.1rem; letter-spacing: -.02em; margin-top: .9rem; }
@@ -329,7 +313,7 @@ body::after {
 /* ---------- Contact ---------- */
 .contact { padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 6rem); }
 .contact-card { border: 1px solid var(--line); position: relative; overflow: hidden; border-radius: 28px; background: var(--card); color: var(--card-ink); padding: clamp(2rem, 6vw, 4.5rem); isolation: isolate; }
-.contact-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.2px); background-size: 22px 22px; mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); }
+.contact-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--dots-card); background-size: 22px 22px; mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); }
 @media (prefers-color-scheme: dark) { .contact-card { border: 1px solid var(--line); } }
 .contact .label { color: var(--card-muted); }
 .contact .label .idx { color: var(--card-hi2); }
@@ -354,7 +338,7 @@ body::after {
 
 /* ---------- Inner pages ---------- */
 .page-head { position: relative; padding: clamp(7.5rem, 14vw, 10rem) 0 clamp(2.5rem, 5vw, 3.5rem); }
-.page-head::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; z-index: -1; background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px; mask-image: linear-gradient(to bottom, #000 30%, transparent); -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); }
+/* (no full-width masked dot layer here: it was costly to paint while scrolling) */
 .crumb { font: .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-bottom: 1.25rem; }
 .crumb a { color: var(--muted); } .crumb a:hover { color: var(--accent); }
 .page-head h1 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); letter-spacing: -.05em; line-height: 1; max-width: 18ch; }
@@ -403,8 +387,8 @@ body::after {
 }
 
 /* ---------- Resume sheet ---------- */
-.cv { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 2rem; }
-.cv-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; flex-wrap: wrap; padding: clamp(1.75rem, 4vw, 3rem); border-bottom: 1px solid var(--line); background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px; }
+.cv { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; margin-bottom: 2rem; }
+.cv-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; flex-wrap: wrap; padding: clamp(1.75rem, 4vw, 3rem); border-bottom: 1px solid var(--line); background-image: var(--dots); background-size: 22px 22px; }
 .cv-top h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.05em; }
 .cv-top p { margin: .5rem 0 0; color: var(--muted); }
 .cv-contact { display: grid; gap: .35rem; font-size: .92rem; }
@@ -446,3 +430,9 @@ body::after {
 .cv-group .cv-meta { margin-top: 0; }
 .cv-side .tags li.used { border-color: color-mix(in srgb, var(--green) 45%, transparent); color: var(--green); }
 .cv-cert .link { font-size: .9rem; margin-top: .4rem; }
+
+/* ---------- Rendering budget ----------
+   Sections below the first screen are skipped by the browser until they
+   are about to scroll into view, which keeps scrolling light. */
+main > .section, .contact, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.proj, .more li, .toolkit, .cv { contain: layout paint; }
