@@ -7,9 +7,12 @@ root.classList.add('js');
 
 // Header gains a border once the page scrolls.
 const header = document.querySelector('.site-header');
-const onScroll = () => header?.classList.toggle('scrolled', scrollY > 8);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+// Uses an observer on a 1px marker instead of a scroll listener, so
+// scrolling runs no JavaScript at all.
+const marker = document.createElement('div');
+marker.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none';
+document.body.prepend(marker);
+new IntersectionObserver(([e]) => header?.classList.toggle('scrolled', !e.isIntersecting)).observe(marker);
 
 // Count-up for numbers like "99.3%" or "8.63".
 function countUp(el: HTMLElement) {

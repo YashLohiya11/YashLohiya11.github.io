@@ -28,8 +28,6 @@
   --card-hi2: #f2cb4c;
   --shadow: 0 0 0 1px var(--line-2);
   --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='520'%3E%3Ccircle cx='194' cy='78' r='1.2' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.62'/%3E%3Ccircle cx='56' cy='303' r='1.0' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.68'/%3E%3Ccircle cx='260' cy='36' r='0.5' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.55'/%3E%3Ccircle cx='496' cy='64' r='0.6' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.6'/%3E%3Ccircle cx='569' cy='300' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.28'/%3E%3Ccircle cx='28' cy='446' r='0.7' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.48'/%3E%3Ccircle cx='71' cy='160' r='1.2' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.66'/%3E%3Ccircle cx='343' cy='98' r='0.5' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.55'/%3E%3Ccircle cx='339' cy='322' r='0.8' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.62'/%3E%3Ccircle cx='466' cy='242' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.45'/%3E%3Ccircle cx='477' cy='363' r='0.6' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.3'/%3E%3Ccircle cx='315' cy='455' r='1.2' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.76'/%3E%3Ccircle cx='588' cy='61' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.34'/%3E%3Ccircle cx='91' cy='254' r='0.5' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.78'/%3E%3Ccircle cx='459' cy='298' r='0.7' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.44'/%3E%3Ccircle cx='357' cy='302' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.29'/%3E%3Ccircle cx='567' cy='247' r='1.2' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.62'/%3E%3Ccircle cx='388' cy='516' r='0.8' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.41'/%3E%3Ccircle cx='532' cy='180' r='0.8' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.45'/%3E%3Ccircle cx='70' cy='31' r='0.7' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.32'/%3E%3Ccircle cx='239' cy='477' r='0.8' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.29'/%3E%3Ccircle cx='241' cy='144' r='0.6' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.7'/%3E%3Ccircle cx='167' cy='216' r='0.7' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.63'/%3E%3Ccircle cx='575' cy='78' r='0.6' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.33'/%3E%3Ccircle cx='7' cy='432' r='0.6' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.39'/%3E%3Ccircle cx='87' cy='278' r='1.0' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.8'/%3E%3Ccircle cx='414' cy='268' r='1.0' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.83'/%3E%3Ccircle cx='274' cy='453' r='1.2' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.88'/%3E%3Ccircle cx='239' cy='205' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.6'/%3E%3Ccircle cx='114' cy='512' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.34'/%3E%3Ccircle cx='360' cy='53' r='1.0' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.65'/%3E%3Ccircle cx='569' cy='319' r='0.5' fill='rgb%28190%2C255%2C225%29' fill-opacity='0.73'/%3E%3Ccircle cx='226' cy='330' r='0.7' fill='rgb%28255%2C214%2C170%29' fill-opacity='0.58'/%3E%3Ccircle cx='74' cy='441' r='0.8' fill='rgb%28255%2C255%2C255%29' fill-opacity='0.51'/%3E%3C/svg%3E");
-  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1' fill='%23232327'/%3E%3C/svg%3E");
-  --dots-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1' fill='rgba%28255%2C255%2C255%2C0.09%29'/%3E%3C/svg%3E");
   --sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -84,16 +82,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem .75rem; z-index: 200; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .muted { color: var(--muted); }
-.grid-bg { background-image: var(--dots); background-size: 22px 22px; }
 
 
 /* ---------- Starfield ----------
    One static SVG tile painted with the page (no fixed or animated layers),
    plus a few tiny twinkling stars inside the hero only. */
 body { background-image: var(--stars); background-size: 600px 520px; }
-.twinkles { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.twinkles i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .2; animation: twinkle 3.6s ease-in-out infinite alternate; }
-@keyframes twinkle { to { opacity: .95; } }
+/* Twinkling stars: one low-resolution canvas redrawn ~12 times a second,
+   paused while scrolling and when the tab is hidden (src/scripts/sky.ts). */
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
@@ -136,7 +133,6 @@ body { background-image: var(--stars); background-size: 600px 520px; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; padding: clamp(6.5rem, 12vw, 8.5rem) 0 0; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--dots); background-size: 22px 22px; mask-image: linear-gradient(to bottom, #000 40%, transparent 95%); -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 95%); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 @media (max-width: 60rem) { .hero-grid { grid-template-columns: 1fr; } }
 .avail { display: inline-flex; align-items: center; gap: .55rem; font: 500 .8rem var(--mono); color: var(--ink-2); padding: .35rem .8rem .35rem .65rem; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); }
@@ -163,7 +159,7 @@ body { background-image: var(--stars); background-size: 600px 520px; }
 .lg-p { border: 1.5px solid var(--ink); border-radius: 3px; }
 .lg-s { border-radius: 50%; background: var(--ink); width: 7px; height: 7px; }
 .lg-e { background: var(--green); transform: rotate(45deg) scale(.8); }
-.graph-stage { position: relative; height: clamp(400px, 40vw, 520px); background-image: var(--dots); background-size: 22px 22px; }
+.graph-stage { position: relative; height: clamp(400px, 40vw, 520px); }
 @media (max-width: 40rem) { .graph-stage { height: 460px; } .graph-hint { display: none; } }
 .graph svg { width: 100%; height: 100%; overflow: visible; user-select: none; -webkit-user-select: none; }
 .ge { stroke: var(--line-2); stroke-width: 1.25; transition: stroke .25s, opacity .25s; }
@@ -220,7 +216,7 @@ body { background-image: var(--stars); background-size: 600px 520px; }
 .metric .l { font: .78rem var(--mono); color: var(--muted); }
 .proj .metric { margin-top: auto; padding-top: .5rem; }
 .proj-links { display: flex; gap: 1.25rem; font-size: .95rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.proj-vis { position: relative; min-height: 300px; display: grid; place-items: center; border-left: 1px solid var(--line); background-color: var(--bg); background-image: var(--dots); background-size: 22px 22px; padding: 2rem 1.5rem; }
+.proj-vis { position: relative; min-height: 300px; display: grid; place-items: center; border-left: 1px solid var(--line); background-color: var(--bg); padding: 2rem 1.5rem; }
 @media (max-width: 56rem) { .proj-vis { border-left: 0; border-top: 1px solid var(--line); min-height: 240px; } }
 .proj-vis .tag { position: absolute; top: .9rem; left: 1rem; font: .68rem var(--mono); color: var(--faint); letter-spacing: .04em; }
 
@@ -313,7 +309,6 @@ body { background-image: var(--stars); background-size: 600px 520px; }
 /* ---------- Contact ---------- */
 .contact { padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 6rem); }
 .contact-card { border: 1px solid var(--line); position: relative; overflow: hidden; border-radius: 28px; background: var(--card); color: var(--card-ink); padding: clamp(2rem, 6vw, 4.5rem); isolation: isolate; }
-.contact-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--dots-card); background-size: 22px 22px; mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); }
 @media (prefers-color-scheme: dark) { .contact-card { border: 1px solid var(--line); } }
 .contact .label { color: var(--card-muted); }
 .contact .label .idx { color: var(--card-hi2); }
@@ -388,7 +383,7 @@ body { background-image: var(--stars); background-size: 600px 520px; }
 
 /* ---------- Resume sheet ---------- */
 .cv { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; margin-bottom: 2rem; }
-.cv-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; flex-wrap: wrap; padding: clamp(1.75rem, 4vw, 3rem); border-bottom: 1px solid var(--line); background-image: var(--dots); background-size: 22px 22px; }
+.cv-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; flex-wrap: wrap; padding: clamp(1.75rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
 .cv-top h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.05em; }
 .cv-top p { margin: .5rem 0 0; color: var(--muted); }
 .cv-contact { display: grid; gap: .35rem; font-size: .92rem; }

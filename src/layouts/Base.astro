@@ -28,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <canvas class="sky" aria-hidden="true"></canvas>
     <Header />
     <slot name="hero" />
     <main id="main">
@@ -35,6 +36,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     {contact && <Contact />}
     <Footer />
-    <script>import '../scripts/motion';</script>
+    <script>
+      import '../scripts/motion';
+      import { startSky } from '../scripts/sky';
+      const sky = document.querySelector<HTMLCanvasElement>('canvas.sky');
+      if (sky) startSky(sky);
+    </script>
   </body>
 </html>
