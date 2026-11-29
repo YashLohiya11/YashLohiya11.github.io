@@ -1,51 +1,61 @@
 /* ------------------------------------------------------------------
-   "Graph": a calm, light canvas with a dot grid, one cobalt accent,
+   "Graph": a deep emerald canvas with a dot grid, three accents (see :root),
    Geist for everything and Geist Mono for labels and data.
    ------------------------------------------------------------------ */
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
 
 :root {
-  --bg: #efe8dc;
-  --paper: #faf6ef;
-  --ink: #221c18;
-  --ink-2: #4a413a;
-  --muted: #7b7067;
-  --faint: #ab9f93;
-  --line: #e2d9cb;
-  --line-2: #cfc3b1;
-  --dot: #d6cab8;
-  --accent: #8a2c4a;
-  --accent-ink: #faf6ef;
-  --accent-soft: #f1e2e7;
-  --green: #23706b;
-  --green-soft: #dcecea;
-  --ochre: #d49a12;
-  --shadow: 0 1px 2px rgba(34,28,24,.05), 0 10px 28px -14px rgba(60,40,25,.16);
+  --bg: #08231d;
+  --paper: #0d2e26;
+  --ink: #e6f5ef;
+  --ink-2: #c0dcd2;
+  --muted: #8db3a6;
+  --faint: #557a6e;
+  --line: #16392f;
+  --line-2: #21493d;
+  --dot: #173a30;
+  --accent: #ff9350;
+  --accent-ink: #0d2e26;
+  --accent-soft: rgba(255,147,80,.14);
+  --green: #5fd3a2;
+  --green-soft: rgba(95,211,162,.14);
+  --ochre: #f2cb4c;
+  --card: #0f352c;
+  --card-ink: #ecf8f3;
+  --card-muted: #a9cbbf;
+  --card-hi: #ffa25e;
+  --card-hi2: #f2cb4c;
+  --shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 32px -16px rgba(0,0,0,.5);
   --sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --radius: 16px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #16120f;
-    --paper: #1f1a16;
-    --ink: #efe7da;
-    --ink-2: #cdc3b6;
-    --muted: #9d9285;
-    --faint: #6a6157;
-    --line: #2c251f;
-    --line-2: #3c342c;
-    --dot: #2e2720;
-    --accent: #e0789a;
-    --accent-ink: #16120f;
-    --accent-soft: rgba(224,120,154,.14);
-    --green: #6fbab3;
-    --green-soft: rgba(111,186,179,.14);
-    --ochre: #eab43c;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -16px rgba(0,0,0,.6);
+    --bg: #08231d;
+    --paper: #0d2e26;
+    --ink: #e6f5ef;
+    --ink-2: #c0dcd2;
+    --muted: #8db3a6;
+    --faint: #557a6e;
+    --line: #16392f;
+    --line-2: #21493d;
+    --dot: #173a30;
+    --accent: #ff9350;
+    --accent-ink: #0d2e26;
+    --accent-soft: rgba(255,147,80,.14);
+    --green: #5fd3a2;
+    --green-soft: rgba(95,211,162,.14);
+    --ochre: #f2cb4c;
+    --card: #0f352c;
+    --card-ink: #ecf8f3;
+    --card-muted: #a9cbbf;
+    --card-hi: #ffa25e;
+    --card-hi2: #f2cb4c;
+    --shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 32px -16px rgba(0,0,0,.5);
     color-scheme: dark;
   }
 }
@@ -285,23 +295,23 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Contact ---------- */
 .contact { padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 6rem); }
-.contact-card { position: relative; overflow: hidden; border-radius: 28px; background: #221c18; color: #f3ece1; padding: clamp(2rem, 6vw, 4.5rem); isolation: isolate; }
+.contact-card { border: 1px solid var(--line); position: relative; overflow: hidden; border-radius: 28px; background: var(--card); color: var(--card-ink); padding: clamp(2rem, 6vw, 4.5rem); isolation: isolate; }
 .contact-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.2px); background-size: 22px 22px; mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 75%); }
-@media (prefers-color-scheme: dark) { .contact-card { background: var(--paper); border: 1px solid var(--line); } }
-.contact .label { color: #ab9f93; }
-.contact .label .idx { color: #eab43c; }
+@media (prefers-color-scheme: dark) { .contact-card { border: 1px solid var(--line); } }
+.contact .label { color: var(--card-muted); }
+.contact .label .idx { color: var(--card-hi2); }
 .contact h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); letter-spacing: -.055em; margin: 1.25rem 0 1.25rem; max-width: 14ch; }
-.contact h2 span { color: #e0789a; }
-.contact p { color: #c6bbae; max-width: 34rem; }
+.contact h2 span { color: var(--card-hi); }
+.contact p { color: var(--card-muted); max-width: 34rem; }
 .mail-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; margin: 2rem 0 2.25rem; }
 .mail { font-size: clamp(1.25rem, 3.2vw, 2rem); font-weight: 500; letter-spacing: -.03em; border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: .15rem; transition: border-color .2s, color .2s; overflow-wrap: anywhere; }
-.mail:hover { color: #eab43c; border-color: #eab43c; }
-.copy-btn { font: 500 .75rem var(--mono); padding: .4rem .8rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #d8cfc3; cursor: pointer; }
+.mail:hover { color: var(--card-hi2); border-color: var(--card-hi2); }
+.copy-btn { font: 500 .75rem var(--mono); padding: .4rem .8rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: var(--card-muted); cursor: pointer; }
 .copy-btn:hover { border-color: #fff; color: #fff; }
-.contact .btn { background: transparent; color: #f3ece1; border-color: rgba(255,255,255,.22); }
+.contact .btn { background: transparent; color: var(--card-ink); border-color: rgba(255,255,255,.22); }
 .contact .btn:hover { border-color: #fff; }
-.contact .btn.primary { background: #f3ece1; color: #221c18; border-color: #f3ece1; }
-.contact .btn.primary:hover { background: #e0789a; border-color: #e0789a; color: #16120f; }
+.contact .btn.primary { background: var(--card-ink); color: var(--card); border-color: var(--card-ink); }
+.contact .btn.primary:hover { background: var(--card-hi); border-color: var(--card-hi); color: var(--card); }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.25rem; font: .78rem var(--mono); color: var(--muted); }
