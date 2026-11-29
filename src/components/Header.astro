@@ -1,0 +1,20 @@
+---
+import { nav, profile } from '../data/site';
+const path = Astro.url.pathname;
+const bars = [6, 12, 4, 14, 8];
+---
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+      <span class="brand-mark" aria-hidden="true">{bars.map((h) => <i style={`height:${h}px`}></i>)}</span>
+      {profile.name}
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={!item.href.includes('#') && path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

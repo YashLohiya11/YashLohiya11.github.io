@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { projects: CollectionEntry<'projects'>[]; }
+const { projects } = Astro.props;
+const kind = { research: 'Research', ml: 'Machine learning', software: 'Software' } as const;
+const status = { ongoing: 'In progress', shipped: 'Shipped', complete: 'Complete' } as const;
+---
+<ol class="work">
+  {projects.map((p) => {
+    const d = p.data;
+    return (
+      <li class="work-row reveal">
+        <div class="big">
+          <span class="n">{d.headline.value}</span>
+          <span class="l">{d.headline.label}</span>
+        </div>
+        <div class="work-body">
+          <span class="label">{kind[d.kind]} · {status[d.status]}</span>
+          <h3><a href={`/work/${p.id}/`}>{d.title} <span class="arr" aria-hidden="true">↗</span></a></h3>
+          <p>{d.summary}</p>
+          <div class="work-meta">
+            <ul class="tags" aria-label="Stack">{d.stack.map((s) => <li>{s}</li>)}</ul>
+            {d.repo && <span class="links"><a href={d.repo}>Code</a></span>}
+          </div>
+        </div>
+      </li>
+    );
+  })}
+</ol>

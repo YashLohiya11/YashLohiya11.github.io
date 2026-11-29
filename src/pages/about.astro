@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, education, skills, certifications } from '../data/site';
+---
+<Base title="About" description="About Yash Lohiya: education, skills and certifications.">
+  <div class="page-head" slot="band">
+    <p class="crumb"><a href="/">Home</a> / About</p>
+    <h1>About me</h1>
+    <!-- TODO(Yash): rewrite in your own words. -->
+    <p class="lede">I'm {profile.name}, a Computer Science student at VIT Vellore focused on AI and ML. I build models and the software around them.</p>
+  </div>
+  <div class="article">
+    <div class="prose">
+      <h2>What I do</h2>
+      <p>My strongest project identifies smart-home devices from the timing of their encrypted traffic, reaching 99.3% test accuracy, with a Variational Autoencoder that flags devices it has never seen. I also shipped AI Chat Exporter, a Firefox extension with a tested release pipeline, and I'm co-authoring a review of temporal knowledge graph completion models.</p>
+      <h2>Education</h2>
+      <dl class="kv">
+        <dt>University</dt><dd>{education.school}, {education.place}</dd>
+        <dt>Degree</dt><dd>{education.degree}</dd>
+        <dt>Graduating</dt><dd>{education.expected}</dd>
+        <dt>CGPA</dt><dd>{education.cgpa}</dd>
+        <dt>Coursework</dt><dd>{education.coursework.join(', ')}</dd>
+      </dl>
+      <h2>Skills</h2>
+      <dl class="kv">{skills.map((g) => (<><dt>{g.group}</dt><dd>{g.items.map((s) => s.name).join(', ')}</dd></>))}</dl>
+      <h2>Certifications</h2>
+      {certifications.map((c) => (<p><strong>{c.name}</strong><br />{c.issuer}, {c.date} · <a href={c.url}>Verify credential</a></p>))}
+    </div>
+    <aside>
+      <dl class="stats">
+        <div><dt>CGPA</dt><dd>{education.cgpa}</dd></div>
+        <div><dt>Graduating</dt><dd>{education.expected}</dd></div>
+        <div><dt>Projects on this site</dt><dd>6</dd></div>
+      </dl>
+    </aside>
+  </div>
+</Base>

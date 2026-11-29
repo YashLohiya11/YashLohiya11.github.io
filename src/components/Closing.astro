@@ -1,0 +1,26 @@
+---
+import { profile } from '../data/site';
+---
+<section class="container" aria-labelledby="closing-h">
+  <span class="label" style="color:var(--on-cobalt-muted)">Contact</span>
+  <h2 id="closing-h">Hiring for an ML or software role? Let's talk.</h2>
+  <p>{profile.lookingFor} Email is the fastest way to reach me.</p>
+  <span class="copy">
+    <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <button type="button" data-copy={profile.email}>Copy</button>
+  </span>
+  <div class="actions">
+    <a class="btn solid" href={profile.resumePdf}>Download resume <span class="arr" aria-hidden="true">↓</span></a>
+    <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
+    <a class="btn" href={profile.links.github}>GitHub</a>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copy ?? ''); btn.textContent = 'Copied'; }
+      catch { btn.textContent = 'Select and copy'; }
+      setTimeout(() => (btn.textContent = 'Copy'), 2000);
+    });
+  });
+</script>

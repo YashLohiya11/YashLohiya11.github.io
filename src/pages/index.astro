@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SignalStrip from '../components/SignalStrip.astro';
+import WorkList from '../components/WorkList.astro';
+import MoreList from '../components/MoreList.astro';
+import { profile, education, skills, certifications } from '../data/site';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured);
+const more = all.filter((p) => !p.data.featured);
+---
+<Base>
+  <Fragment slot="band">
+    <section class="hero" aria-labelledby="hero-h">
+      <p class="status fade-in"><span class="dot" aria-hidden="true"></span>{profile.lookingFor.replace(/\.$/, '')}</p>
+      <h1 id="hero-h"><span class="line"><span>Yash</span></span><span class="line"><span>Lohiya</span></span></h1>
+      <div class="hero-grid fade-in">
+        <p class="role"><strong>Computer Science student</strong> at VIT Vellore, focused on AI and ML. I build models that work and the software that ships them.</p>
+        <div class="hero-side">
+          <div class="actions">
+            <a class="btn solid" href={`mailto:${profile.email}`}>Email me <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn" href={profile.resumePdf}>Resume</a>
+            <a class="btn" href={profile.links.github}>GitHub</a>
+          </div>
+          <ul class="facts">
+            <li>B.Tech CSE <b>'28</b></li>
+            <li>CGPA <b>{education.cgpa}</b></li>
+            <li>Oracle Certified <b>GenAI Professional</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <SignalStrip />
+  </Fragment>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <span class="label">Selected work</span>
+      <h2 id="work-h">Results first.</h2>
+      <a href="/work/">All projects →</a>
+    </div>
+    <WorkList projects={featured} />
+  </section>
+
+  <section class="section" aria-labelledby="more-h">
+    <div class="section-head">
+      <span class="label">Also built</span>
+      <h2 id="more-h">Smaller projects, fully tested.</h2>
+    </div>
+    <MoreList projects={more} />
+  </section>
+
+  <section class="section" aria-labelledby="tk-h">
+    <div class="section-head">
+      <span class="label">Toolkit</span>
+      <h2 id="tk-h">What I work with.</h2>
+      <p>Linked items open a project where I used them.</p>
+    </div>
+    <div class="toolkit reveal">
+      {skills.map((g) => (
+        <div>
+          <h3>{g.group}</h3>
+          <ul>
+            {g.items.map((s) => (
+              <li>
+                {s.projects?.length ? <a href={`/work/${s.projects[0]}/`}>{s.name}</a> : <span>{s.name}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="section-head">
+      <span class="label">About</span>
+      <h2 id="about-h">Hi, I'm Yash.</h2>
+    </div>
+    <div class="about">
+      <div class="reveal">
+        <!-- TODO(Yash): rewrite in your own words. -->
+        <p class="lede">I like problems where the data is messy and the answer has to hold up. My best work so far identifies smart-home devices from encrypted traffic without reading a single byte of it.</p>
+        <p class="muted">I'm a third-year B.Tech Computer Science student at VIT Vellore. Alongside machine learning, I build the software around it: my Firefox extension AI Chat Exporter ships with tests and a release pipeline. I'm looking for an internship where I can do both.</p>
+        <p><a href="/about/">More about me →</a></p>
+      </div>
+      <dl class="spec reveal">
+        <div><dt>University</dt><dd>{education.school}</dd></div>
+        <div><dt>Degree</dt><dd>{education.degree}</dd></div>
+        <div><dt>Graduating</dt><dd>{education.expected}</dd></div>
+        <div><dt>CGPA</dt><dd>{education.cgpa}</dd></div>
+        <div><dt>Certified</dt><dd>{certifications[0].name.replace('Oracle Cloud Infrastructure 2025 Certified ', 'OCI ')} ({certifications[0].date})</dd></div>
+        <div><dt>Based in</dt><dd>{profile.location}</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

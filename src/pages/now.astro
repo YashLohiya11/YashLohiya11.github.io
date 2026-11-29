@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { now } from '../data/site';
+---
+<Base title="Now" description="What Yash Lohiya is focused on right now.">
+  <div class="page-head" slot="band">
+    <p class="crumb"><a href="/">Home</a> / Now · updated {now.updated}</p>
+    <h1>What I'm doing now</h1>
+  </div>
+  <div class="prose panel"><ul>{now.items.map((i) => <li>{i}</li>)}</ul></div>
+</Base>

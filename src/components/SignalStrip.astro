@@ -1,0 +1,124 @@
+---
+// Signature visual: packet-timing fingerprints. Each row is one device's
+// encrypted traffic, drawn only as *when* packets arrive. Each device has
+// its own rhythm, which is what the IoT fingerprinting model learns.
+// The patterns are illustrative, not real captures.
+---
+<div class="signal fade-in">
+  <div class="signal-head">
+    <span class="live">Encrypted traffic, timing only</span>
+    <span>Illustration of my IoT fingerprinting model</span>
+  </div>
+  <canvas id="signal" aria-label="Animated illustration: four rows of packet arrival ticks. Amazon Echo sends bursts, Philips Hue a steady beat, Samsung Camera a dense stream, and an unknown device an irregular pattern that the model flags as unseen." role="img"></canvas>
+  <p>Every smart-home device talks in its own rhythm, even when its traffic is encrypted. <a href="/work/iot-fingerprinting/">My model</a> identifies devices from these timings alone, with 99.3% test accuracy, and flags devices it has never seen.</p>
+</div>
+
+<script>
+  const canvas = document.getElementById('signal') as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext('2d')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const L = 2400; // pattern period in px
+
+    // Small seeded PRNG so the picture is the same on every visit.
+    const rng = (seed: number) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+    type Row = { name: string; verdict: string; unseen?: boolean; ticks: number[] };
+    const build = (fn: (r: () => number) => number[], seed: number) => fn(rng(seed));
+    const rows: Row[] = [
+      { name: 'Amazon Echo', verdict: 'identified', ticks: build((r) => {
+          const t: number[] = [];
+          for (let x = 20; x < L; x += 140 + r() * 30) { for (let k = 0; k < 4; k++) t.push(x + k * 6); if (r() > 0.6) t.push(x + 70); }
+          return t; }, 7) },
+      { name: 'Philips Hue', verdict: 'identified', ticks: build((r) => {
+          const t: number[] = []; for (let x = 10; x < L; x += 38) t.push(x + (r() - 0.5) * 3); return t; }, 11) },
+      { name: 'Samsung Camera', verdict: 'identified', ticks: build((r) => {
+          const t: number[] = []; let x = 0;
+          while (x < L) { const run = 120 + r() * 160; const end = x + run; while (x < end && x < L) { t.push(x); x += 5 + r() * 6; } x += 30 + r() * 40; }
+          return t; }, 23) },
+      { name: 'Unknown device', verdict: 'unseen, flagged', unseen: true, ticks: build((r) => {
+          const t: number[] = []; for (let x = 0; x < L; x += 12 + r() * 95) t.push(x); return t; }, 41) },
+    ];
+
+    let w = 0, h = 0, dpr = 1, narrow = false;
+    const resize = () => {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      const rect = canvas.getBoundingClientRect();
+      w = rect.width; h = rect.height; narrow = w < 560;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const paper = 'rgba(243,244,241,';
+    const signal = '#ff6a3d';
+    const draw = (offset: number) => {
+      ctx.clearRect(0, 0, w, h);
+      const rowH = h / rows.length;
+      const left = narrow ? 0 : 150;
+      const right = narrow ? w : w - 150;
+      const head = left + (right - left) * 0.22; // the "read head"
+      ctx.font = `500 ${narrow ? 10 : 12}px "JetBrains Mono", monospace`;
+      ctx.textBaseline = 'middle';
+
+      rows.forEach((row, i) => {
+        const y0 = i * rowH;
+        const cy = y0 + rowH / 2 + (narrow ? 6 : 0);
+        const tickH = rowH * (narrow ? 0.34 : 0.42);
+        // baseline
+        ctx.fillStyle = paper + '0.14)';
+        ctx.fillRect(left, cy, right - left, 1);
+        // ticks
+        for (const t of row.ticks) {
+          const xx = left + (((t - offset) % L) + L) % L;
+          if (xx > right) continue;
+          const near = Math.max(0, 1 - Math.abs(xx - head) / 60);
+          const a = 0.35 + near * 0.6;
+          ctx.fillStyle = row.unseen ? `rgba(255,106,61,${a})` : paper + a + ')';
+          ctx.fillRect(Math.round(xx), cy - tickH / 2, 1.5, tickH);
+        }
+        // labels
+        if (narrow) {
+          ctx.fillStyle = row.unseen ? signal : paper + '0.85)';
+          ctx.textAlign = 'left';
+          ctx.fillText(row.name, 0, y0 + 9);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = row.unseen ? signal : paper + '0.6)';
+          ctx.fillText(row.verdict, w, y0 + 9);
+        } else {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = row.unseen ? signal : paper + '0.9)';
+          ctx.fillText(row.name, 0, cy);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = row.unseen ? signal : paper + '0.6)';
+          ctx.fillText((row.unseen ? '● ' : '✓ ') + row.verdict, w, cy);
+        }
+        if (i < rows.length - 1) { ctx.fillStyle = paper + '0.08)'; ctx.fillRect(0, y0 + rowH, w, 1); }
+      });
+      // read head: one short segment per row, clear of the labels
+      ctx.fillStyle = paper + '0.55)';
+      rows.forEach((_, i) => {
+        const cy = i * rowH + rowH / 2 + (narrow ? 6 : 0);
+        const seg = rowH * (narrow ? 0.5 : 0.7);
+        ctx.fillRect(Math.round(head), cy - seg / 2, 1, seg);
+      });
+    };
+
+    let offset = 0, last = 0, running = false, visible = true;
+    const speed = 28; // px per second: slow, ambient
+    const loop = (now: number) => {
+      if (!running) return;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+      offset = (offset + dt * speed) % L;
+      draw(offset);
+      requestAnimationFrame(loop);
+    };
+    const start = () => { if (reduce || running || !visible || document.hidden) return; running = true; last = 0; requestAnimationFrame(loop); };
+    const stop = () => { running = false; };
+
+    const init = () => { resize(); draw(offset); start(); };
+    (document.fonts?.ready ?? Promise.resolve()).then(init);
+    window.addEventListener('resize', () => { resize(); draw(offset); });
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(canvas);
+  }
+</script>
