@@ -3,12 +3,12 @@ import { profile } from '../data/site';
 ---
 <footer class="site-footer">
   <div class="container">
-    <span>© {new Date().getFullYear()} {profile.name} · Vellore, India</span>
-    <span>
-      <a href={profile.links.github}>GitHub</a> ·
-      <a href={profile.links.linkedin}>LinkedIn</a> ·
-      <a href="/now/">Now</a> ·
+    <span>© {new Date().getFullYear()} {profile.name} · {profile.location}</span>
+    <nav aria-label="Footer">
+      <a href={profile.links.github}>GitHub</a>
+      <a href={profile.links.linkedin}>LinkedIn</a>
+      <a href="/now/">Now</a>
       <a href={profile.resumePdf}>Resume</a>
-    </span>
+    </nav>
   </div>
 </footer>

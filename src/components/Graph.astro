@@ -1,0 +1,70 @@
+---
+// Interactive map of Yash's work. Rendered as static SVG first, then
+// src/scripts/graph.ts measures the real size, settles the layout and
+// adds dragging and hover highlighting.
+import { nodes, edges } from '../data/graph';
+
+const W = 560, H = 500;
+const size = (n: (typeof nodes)[number]) => {
+  if (n.kind === 'project') return Math.max(n.label.length * 7.3, (n.sub ?? '').length * 6.6) + 30;
+  if (n.kind === 'me') return n.label.length * 7.7 + 34;
+  return n.label.length * 6.6;
+};
+const pos = Object.fromEntries(nodes.map((n) => [n.id, { x: n.x * W, y: n.y * H }]));
+---
+<figure class="graph" aria-label="Map of my projects and the skills behind them">
+  <div class="graph-bar">
+    <span class="graph-title"><span class="live" aria-hidden="true"></span>Graph view</span>
+    <span class="graph-hint">Drag a node · click a project</span>
+  </div>
+  <div class="graph-stage">
+    <svg id="graph" viewBox={`0 0 ${W} ${H}`} data-w={W} data-h={H} role="group">
+      <g class="edges">
+        {edges.map(([a, b], i) => (
+          <line class="ge" data-a={a} data-b={b} pathLength="1" style={`--d:${0.15 + i * 0.05}s`}
+            x1={pos[a].x} y1={pos[a].y} x2={pos[b].x} y2={pos[b].y} />
+        ))}
+      </g>
+      <g class="nodes">
+        {nodes.map((n, i) => {
+          const w = size(n);
+          const t = `translate(${pos[n.id].x} ${pos[n.id].y})`;
+          const style = `--d:${0.05 + i * 0.04}s`;
+          if (n.kind === 'project') return (
+            <g class={`gn ${n.kind}`} data-id={n.id} data-fx={n.x} data-fy={n.y} transform={t} style={style}>
+              <a href={n.href} aria-label={`${n.label}, ${n.sub}`}>
+                <rect x={-w / 2} y="-23" width={w} height="46" rx="10" />
+                <text class="tl" y="-3">{n.label}</text>
+                <text class="ts" y="13">{n.sub}</text>
+              </a>
+            </g>
+          );
+          if (n.kind === 'me') return (
+            <g class={`gn ${n.kind}`} data-id={n.id} data-fx={n.x} data-fy={n.y} transform={t} style={style}>
+              <rect x={-w / 2} y="-19" width={w} height="38" rx="19" />
+              <text class="tl" y="4.5">{n.label}</text>
+            </g>
+          );
+          return (
+            <g class={`gn ${n.kind}`} data-id={n.id} data-fx={n.x} data-fy={n.y} transform={t} style={style}>
+              {n.kind === 'skill' ? <circle r="4.5" /> : <rect class="dia" x="-4.5" y="-4.5" width="9" height="9" transform="rotate(45)" />}
+              <text class="tk" y="20">{n.label}</text>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  </div>
+  <figcaption class="graph-legend">
+    <span><i class="lg lg-p"></i>Project</span>
+    <span><i class="lg lg-s"></i>Skill</span>
+    <span><i class="lg lg-e"></i>Education</span>
+    <span class="count">{nodes.length} nodes · {edges.length} edges</span>
+  </figcaption>
+</figure>
+
+<script>
+  import { startGraph } from '../scripts/graph';
+  const svg = document.getElementById('graph') as SVGSVGElement | null;
+  if (svg) startGraph(svg);
+</script>

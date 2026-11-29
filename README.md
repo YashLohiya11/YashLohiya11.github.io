@@ -2,7 +2,7 @@
 
 Built with [Astro](https://astro.build) 5. Static output, no server needed.
 
-Design ("Latent"): a dark, warm palette (ink on near-black, champagne gold and a soft teal), Instrument Serif for display type, Geist for text and Geist Mono for data. The hero draws the name with particles that "denoise" out of random noise, like a diffusion model sampling an image, and the particles push away from the cursor. The rest of the motion: smooth scrolling (Lenis), a two-row skills marquee, a statement whose words light up as you scroll, sticky stacked project cards with live CSS visuals, count-up numbers, magnetic buttons, tilt cards and a custom cursor. All motion turns off for visitors who prefer reduced motion.
+Design ("Graph"): a calm light canvas with a dot grid (dark mode follows the system), one cobalt accent, Geist for text and Geist Mono for labels and data. The hero is an interactive graph of projects, skills and education: nodes can be dragged, hovering highlights a node's connections, and project nodes open their case study. Motion is light: the graph draws in once, sections fade in on scroll, numbers count up, and each project has a small looping diagram. All motion turns off for visitors who prefer reduced motion.
 
 ## Run it
 
@@ -22,9 +22,9 @@ npm run build    # outputs to dist/
 | Resume PDF served at `/Yash-Lohiya-Resume.pdf` | `public/` |
 | Shared page shell, header, footer | `src/layouts/Base.astro`, `src/components/` |
 | All styles | `src/styles/base.css` |
-| Hero particle animation | `src/scripts/diffusion.ts` |
-| Scroll, cursor, reveal and count-up motion | `src/scripts/motion.ts` |
-| Project stack, project visuals, more projects, contact | `src/components/WorkStack.astro`, `src/components/Visual.astro`, `src/components/MoreList.astro`, `src/components/Contact.astro` |
+| Hero graph (nodes, edges, layout and dragging) | `src/data/graph.ts`, `src/components/Graph.astro`, `src/scripts/graph.ts` |
+| Fade-in, count-up and copy button | `src/scripts/motion.ts` |
+| Project stack, project visuals, more projects, contact | `src/components/Projects.astro`, `src/components/Visual.astro`, `src/components/MoreList.astro`, `src/components/Contact.astro` |
 
 ## Pages
 

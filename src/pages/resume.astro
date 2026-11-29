@@ -8,8 +8,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <div class="container">
     <div class="page-head">
       <p class="crumb"><a href="/">Home</a> / Resume</p>
-      <h1 class="split"><span class="ln"><span><em>Resume.</em></span></span></h1>
-      <div class="actions reveal"><a class="btn gold" href={profile.resumePdf} data-magnetic>Download PDF <span class="arr" aria-hidden="true">↓</span></a><a class="btn" href={`mailto:${profile.email}`} data-magnetic>Email me</a></div>
+      <h1 class="rise">Resume.</h1>
+      <div class="actions reveal"><a class="btn primary" href={profile.resumePdf}>Download PDF <span class="arr" aria-hidden="true">↓</span></a><a class="btn" href={`mailto:${profile.email}`}>Email me</a></div>
     </div>
     <div class="prose reveal">
       <h2>Education</h2>

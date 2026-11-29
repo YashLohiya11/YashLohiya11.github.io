@@ -5,13 +5,13 @@ const { projects } = Astro.props;
 ---
 <ul class="more">
   {projects.map((p, i) => (
-    <li class="reveal" style={`--d:${i * 0.1}s`}>
-      <a class="tilt" href={`/work/${p.id}/`}>
+    <li class="reveal" style={`--d:${i * 0.08}s`}>
+      <a href={`/work/${p.id}/`}>
         <span class="n">{p.data.headline.value}</span>
         <span class="nl">{p.data.headline.label}</span>
         <span class="t">{p.data.title}</span>
         <span class="s">{p.data.summary}</span>
-        <span class="st">{p.data.stack.join(' · ')} ↗</span>
+        <span class="st"><span>{p.data.stack.join(' · ')}</span><span aria-hidden="true">→</span></span>
       </a>
     </li>
   ))}

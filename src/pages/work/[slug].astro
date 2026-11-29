@@ -19,20 +19,20 @@ const next = all[(idx + 1) % all.length];
   <div class="container">
     <div class="page-head">
       <p class="crumb"><a href="/work/">Work</a> / {kind} · {status}</p>
-      <h1 class="split"><span class="ln"><span>{d.title}</span></span></h1>
-      <p class="lede reveal">{d.summary}</p>
-      <div class="metric reveal"><span class="n" data-count={d.headline.value}>{d.headline.value}</span><span class="l">{d.headline.label}</span></div>
-      <div class="actions reveal">
-        {d.repo && <a class="btn gold" href={d.repo} data-magnetic>View the code <span class="arr" aria-hidden="true">↗</span></a>}
-        {d.link && <a class="btn" href={d.link} data-magnetic>Try it</a>}
+      <h1 class="rise">{d.title}</h1>
+      <p class="lede rise" style="--d:.08s">{d.summary}</p>
+      <div class="metric rise" style="--d:.14s"><span class="n" data-count={d.headline.value}>{d.headline.value}</span><span class="l">{d.headline.label}</span></div>
+      <div class="actions rise" style="--d:.2s">
+        {d.repo && <a class="btn primary" href={d.repo}>View the code <span class="arr" aria-hidden="true">↗</span></a>}
+        {d.link && <a class="btn" href={d.link}>Try it</a>}
       </div>
     </div>
     <div class="article">
       <div class="prose reveal"><Content /></div>
       <aside class="reveal" style="--d:.1s">
         {d.metrics.length > 0 && (<dl class="stats">{d.metrics.map((m) => (<div><dt>{m.label}</dt><dd>{m.value}</dd></div>))}</dl>)}
-        <div><p class="label" style="margin-bottom:.6rem">Stack</p><ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul></div>
-        <a class="next-proj" href={`/work/${next.id}/`}><span class="label">Next project</span><span>{next.data.title} →</span></a>
+        <div><p class="side-label">Stack</p><ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul></div>
+        <a class="next-proj" href={`/work/${next.id}/`}><span class="side-label" style="margin:0">Next project</span><span class="t">{next.data.title} →</span></a>
       </aside>
     </div>
   </div>

@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Visual from './Visual.astro';
+interface Props { projects: CollectionEntry<'projects'>[]; }
+const { projects } = Astro.props;
+const kind = { research: 'Research', ml: 'Machine learning', software: 'Software' } as const;
+const status = { ongoing: 'In progress', shipped: 'Shipped', complete: 'Complete' } as const;
+const fig = { 'iot-fingerprinting': 'fig. packet timing per device', 'tkgc-review': 'fig. predicting a missing link at t4', 'ai-chat-exporter': 'fig. one chat, four formats' } as Record<string, string>;
+---
+<div class="projects">
+  {projects.map((p, i) => {
+    const d = p.data;
+    return (
+      <article class="proj reveal">
+        <div class="proj-text">
+          <div class="proj-meta">
+            <span class="label"><span class="idx">{String(i + 1).padStart(2, '0')}</span>{kind[d.kind]}</span>
+            <span class="label">{status[d.status]}</span>
+          </div>
+          <h3><a href={`/work/${p.id}/`}>{d.title}</a></h3>
+          <p>{d.summary}</p>
+          <ul class="tags" aria-label="Stack">{d.stack.map((s) => <li>{s}</li>)}</ul>
+          <div class="metric"><span class="n" data-count={d.headline.value}>{d.headline.value}</span><span class="l">{d.headline.label}</span></div>
+          <div class="proj-links">
+            <a class="link" href={`/work/${p.id}/`}>Case study <span aria-hidden="true">→</span></a>
+            {d.repo && <a class="link" href={d.repo}>Code <span aria-hidden="true">↗</span></a>}
+          </div>
+        </div>
+        <div class="proj-vis">
+          {fig[p.id] && <span class="tag">{fig[p.id]}</span>}
+          <Visual id={p.id} />
+        </div>
+      </article>
+    );
+  })}
+</div>
