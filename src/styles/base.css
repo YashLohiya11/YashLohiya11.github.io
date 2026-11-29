@@ -1,29 +1,29 @@
 /* ------------------------------------------------------------------
-   "Graph": a deep emerald canvas with a dot grid, three accents (see :root),
+   "Graph": a deep black canvas with a starfield with a dot grid, three accents (see :root),
    Geist for everything and Geist Mono for labels and data.
    ------------------------------------------------------------------ */
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
 
 :root {
-  --bg: #08231d;
-  --paper: #0d2e26;
-  --ink: #e6f5ef;
-  --ink-2: #c0dcd2;
-  --muted: #8db3a6;
-  --faint: #557a6e;
-  --line: #16392f;
-  --line-2: #21493d;
-  --dot: #173a30;
+  --bg: #050506;
+  --paper: #0e0e10;
+  --ink: #f2f1ec;
+  --ink-2: #cfcdc6;
+  --muted: #8f8d87;
+  --faint: #5b5a56;
+  --line: #1d1d20;
+  --line-2: #2b2b2f;
+  --dot: #232327;
   --accent: #ff9350;
-  --accent-ink: #0d2e26;
+  --accent-ink: #050506;
   --accent-soft: rgba(255,147,80,.14);
   --green: #5fd3a2;
   --green-soft: rgba(95,211,162,.14);
   --ochre: #f2cb4c;
-  --card: #0f352c;
-  --card-ink: #ecf8f3;
-  --card-muted: #a9cbbf;
+  --card: #0d0d0f;
+  --card-ink: #f2f1ec;
+  --card-muted: #a9a7a0;
   --card-hi: #ffa25e;
   --card-hi2: #f2cb4c;
   --shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 32px -16px rgba(0,0,0,.5);
@@ -35,24 +35,24 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #08231d;
-    --paper: #0d2e26;
-    --ink: #e6f5ef;
-    --ink-2: #c0dcd2;
-    --muted: #8db3a6;
-    --faint: #557a6e;
-    --line: #16392f;
-    --line-2: #21493d;
-    --dot: #173a30;
+    --bg: #050506;
+    --paper: #0e0e10;
+    --ink: #f2f1ec;
+    --ink-2: #cfcdc6;
+    --muted: #8f8d87;
+    --faint: #5b5a56;
+    --line: #1d1d20;
+    --line-2: #2b2b2f;
+    --dot: #232327;
     --accent: #ff9350;
-    --accent-ink: #0d2e26;
+    --accent-ink: #050506;
     --accent-soft: rgba(255,147,80,.14);
     --green: #5fd3a2;
     --green-soft: rgba(95,211,162,.14);
     --ochre: #f2cb4c;
-    --card: #0f352c;
-    --card-ink: #ecf8f3;
-    --card-muted: #a9cbbf;
+    --card: #0d0d0f;
+    --card-ink: #f2f1ec;
+    --card-muted: #a9a7a0;
     --card-hi: #ffa25e;
     --card-hi2: #f2cb4c;
     --shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 32px -16px rgba(0,0,0,.5);
@@ -82,6 +82,33 @@ ul { margin: 0; padding: 0; list-style: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .muted { color: var(--muted); }
 .grid-bg { background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px; }
+
+
+/* ---------- Starfield (fixed, behind everything) ---------- */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before {
+  background-image:
+    radial-gradient(1.2px 1.2px at 23px 41px, rgba(255,255,255,.75), transparent 70%),
+    radial-gradient(1px 1px at 131px 97px, rgba(255,255,255,.55), transparent 70%),
+    radial-gradient(1.2px 1.2px at 210px 12px, rgba(255,255,255,.65), transparent 70%),
+    radial-gradient(1px 1px at 77px 182px, rgba(255,255,255,.5), transparent 70%),
+    radial-gradient(1.3px 1.3px at 189px 211px, rgba(255,255,255,.7), transparent 70%),
+    radial-gradient(1px 1px at 251px 148px, rgba(255,255,255,.45), transparent 70%),
+    radial-gradient(1px 1px at 160px 160px, rgba(255,255,255,.4), transparent 70%);
+  background-size: 280px 240px;
+}
+body::after {
+  background-image:
+    radial-gradient(2px 2px at 60px 90px, rgba(255,255,255,.95), transparent 70%),
+    radial-gradient(1.6px 1.6px at 300px 260px, rgba(255,210,160,.9), transparent 70%),
+    radial-gradient(2px 2px at 420px 40px, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(1.6px 1.6px at 170px 380px, rgba(190,255,225,.85), transparent 70%),
+    radial-gradient(2px 2px at 480px 330px, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(1.4px 1.4px at 250px 150px, rgba(255,255,255,.8), transparent 70%);
+  background-size: 540px 460px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
 
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
