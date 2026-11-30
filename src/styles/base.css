@@ -88,6 +88,20 @@ ul { margin: 0; padding: 0; list-style: none; }
    so the stars stay put while the page scrolls. */
 .sky { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
 
+/* ---------- Page transitions ----------
+   Cross-document view transitions: moving between pages crossfades while the
+   header and the starfield stay put. Browsers without support just navigate. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: header; }
+.sky { view-transition-name: sky; }
+::view-transition-group(header), ::view-transition-group(sky) { animation: none; }
+::view-transition-old(sky), ::view-transition-new(sky) { animation-duration: .45s; }
+::view-transition-old(root) { animation: vt-out .22s cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(root) { animation: vt-in .38s cubic-bezier(.16,1,.3,1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
 .site-header.scrolled, .site-header.open { background: var(--bg); border-color: var(--line); }
@@ -328,6 +342,20 @@ ul { margin: 0; padding: 0; list-style: none; }
 .contact :is(h1,h2) { font-size: clamp(2.4rem, 6vw, 4.4rem); letter-spacing: -.055em; margin: 1.25rem 0 1.25rem; max-width: 14ch; }
 .contact :is(h1,h2) span { color: var(--card-hi); }
 .contact p { color: var(--card-muted); max-width: 34rem; }
+.contact-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.now-panel { border-left: 1px solid rgba(255,255,255,.1); padding-left: clamp(1.5rem, 3vw, 2.5rem); margin-top: .25rem; }
+.now-head { display: flex; align-items: center; gap: .6rem; font: 500 .74rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--card-muted); margin: 0 0 1.25rem; }
+.now-head .live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(95,211,162,.15); }
+.now-panel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.now-panel li { display: grid; gap: .3rem; padding: 1rem 0; border-top: 1px solid rgba(255,255,255,.08); }
+.now-panel li:first-child { border-top: 0; padding-top: 0; }
+.now-panel .w { font-weight: 500; color: var(--card-ink); letter-spacing: -.01em; }
+.now-panel .d { font-size: .92rem; color: var(--card-muted); line-height: 1.45; }
+.contact .now-foot { font: .74rem var(--mono); color: var(--faint); margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.08); }
+.now-foot a { color: var(--card-muted); display: inline-block; padding: .4rem 0; margin: -.4rem 0; }
+.now-foot a:hover { color: var(--card-hi); }
+.contact-card.solo { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 60rem) { .contact-card { grid-template-columns: minmax(0, 1fr); } .now-panel { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.1); padding-top: 2rem; margin-top: 0; } }
 .mail-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; margin: 2rem 0 2.25rem; }
 .mail { font-size: clamp(1.25rem, 3.2vw, 2rem); font-weight: 500; letter-spacing: -.03em; border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: .15rem; transition: border-color .2s, color .2s; overflow-wrap: anywhere; }
 .mail:hover { color: var(--card-hi2); border-color: var(--card-hi2); }
@@ -340,7 +368,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.25rem; font: .78rem var(--mono); color: var(--muted); }
-.site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; }
+.site-footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 2rem; }
 .site-footer nav { display: flex; gap: 0 1.25rem; flex-wrap: wrap; }
 .site-footer nav a { display: inline-block; padding: .5rem 0; }
 .site-footer a:hover { color: var(--ink); }

@@ -100,11 +100,18 @@ export const now = {
     'Keeping AI Chat Exporter up to date on Firefox Add-ons as Claude, ChatGPT and Gemini change their pages. It is on v1.3.1.',
     'Third year of B.Tech Computer Science at VIT Vellore, and looking for an ML or software internship for summer 2027.',
   ],
+  // Short versions for the "Right now" panel in the Get in touch section.
+  short: [
+    { what: 'Training ML models', detail: 'IoT device fingerprinting from encrypted traffic' },
+    { what: 'Co-authoring a review', detail: 'Temporal knowledge graph completion, in progress' },
+    { what: 'Maintaining', detail: 'AI Chat Exporter on Firefox Add-ons, v1.3.1' },
+    { what: 'Looking for', detail: 'An ML or software internship, summer 2027' },
+  ],
 };
 
 export const nav = [
   { href: '/work/', label: 'Work' },
   { href: '/about/', label: 'About' },
   { href: '/resume/', label: 'Resume' },
-  { href: '/contact/', label: 'Contact' },
+  { href: '/now/', label: 'Now' },
 ];
