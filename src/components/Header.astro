@@ -1,5 +1,6 @@
 ---
 import { nav, profile } from '../data/site';
+import StarBorder from './bits/StarBorder';
 interface Props { contactHere?: boolean; }
 const { contactHere = true } = Astro.props;
 const path = Astro.url.pathname;
@@ -16,7 +17,7 @@ const path = Astro.url.pathname;
           <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
-      <a class="cta" href={contactHere ? '#contact' : '/contact/'}>Get in touch</a>
+      <StarBorder client:media="(hover: hover)" as="a" className="cta" href={contactHere ? '#contact' : '/contact/'} color="#ff9350" hover="reveal" radius={99} thickness={1.5} duration={2.6} glow={0.7} borderColor="transparent" backgroundColor="var(--ink)" textColor="var(--bg)">Get in touch</StarBorder>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span aria-hidden="true"></span>
       </button>
