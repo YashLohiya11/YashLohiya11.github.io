@@ -52,6 +52,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script>
       import '../scripts/motion';
       import { startSky } from '../scripts/sky';
+      import { startSpotlight } from '../scripts/spotlight';
+      startSpotlight();
       const sky = document.querySelector<HTMLCanvasElement>('canvas.sky');
       if (sky) startSky(sky);
     </script>

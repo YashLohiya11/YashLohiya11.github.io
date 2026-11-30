@@ -1,6 +1,5 @@
 ---
 import { profile, now } from '../data/site';
-import SpotlightCard from './bits/SpotlightCard';
 import StarBorder from './bits/StarBorder';
 import ShinyText from './bits/ShinyText';
 interface Props { idx?: string; page?: boolean; }
@@ -11,8 +10,7 @@ const updated = new Date(now.updated + 'T00:00:00Z').toLocaleDateString('en-GB',
 ---
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="container">
-    <SpotlightCard client:media="(hover: hover)" className={`spot contact-spot reveal`} spotlightColor="#f2cb4c" intensity={0.12} spotlightSize={440} borderGlow={0.45} proximity={0} flare={false}>
-    <div class={`contact-card${showNow ? '' : ' solo'}`}>
+    <div class={`contact-card reveal${showNow ? '' : ' solo'}`}>
       <div class="contact-main">
         <p class="label">{idx && <span class="idx">{idx}</span>}Contact</p>
         <H id="contact-h">Let's build something <ShinyText client:media="(hover: hover)" trigger="hover" color="#ffa25e" shineColor="#fff1dc" speed={2.4} shineWidth={34} className="hl">together.</ShinyText></H>
@@ -36,6 +34,5 @@ const updated = new Date(now.updated + 'T00:00:00Z').toLocaleDateString('en-GB',
         <p class="now-foot">Updated {updated} · <a href="/now/">More on the Now page <span aria-hidden="true">→</span></a></p>
       </aside>}
     </div>
-    </SpotlightCard>
   </div>
 </section>
