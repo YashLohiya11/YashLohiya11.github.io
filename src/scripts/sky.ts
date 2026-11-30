@@ -1,94 +1,118 @@
-// Twinkling stars drawn on one canvas at 1x resolution, ~25 fps.
-// Each star has its own random rhythm: some breathe slowly, others sit dim
-// and then flare up at random moments. Drawing pauses while the page
-// scrolls or the tab is hidden, so it never competes with scrolling.
+// The whole starfield lives on one canvas fixed to the screen, so no star
+// moves when the page scrolls. A layer of faint static stars is painted
+// once; on top of it, every visible star "breathes": it swells and fades
+// on its own slow, eased rhythm (4–12 s), and now and then a star rises
+// into a long, soft glow. Drawing runs at ~30 fps and stops while the
+// page scrolls or the tab is hidden, so it never competes with scrolling.
 export function startSky(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+  const TAU = Math.PI * 2;
 
-  // Pre-rendered star sprites (one per colour), drawn with drawImage,
-  // which is much cheaper per frame than building paths.
+  // Pre-rendered soft star sprites (one per tint).
   const sprite = (rgb: string) => {
-    const c = document.createElement('canvas'); c.width = c.height = 16;
+    const c = document.createElement('canvas'); c.width = c.height = 32;
     const g = c.getContext('2d')!;
-    const grad = g.createRadialGradient(8, 8, 0, 8, 8, 8);
-    grad.addColorStop(0, `rgba(${rgb},1)`); grad.addColorStop(0.18, `rgba(${rgb},1)`);
-    grad.addColorStop(0.35, `rgba(${rgb},.35)`); grad.addColorStop(1, `rgba(${rgb},0)`);
-    g.fillStyle = grad; g.fillRect(0, 0, 16, 16);
+    const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    grad.addColorStop(0, `rgba(${rgb},1)`);
+    grad.addColorStop(0.12, `rgba(${rgb},.95)`);
+    grad.addColorStop(0.3, `rgba(${rgb},.28)`);
+    grad.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = grad; g.fillRect(0, 0, 32, 32);
     return c;
   };
-  const sprites: Record<string, HTMLCanvasElement> = {};
-  for (const k of ['255,255,255', '255,214,172', '200,255,232']) sprites[k] = sprite(k);
+  const tints = ['255,255,255', '255,224,190', '205,255,236'];
+  const sprites = tints.map(sprite);
 
   type Star = {
-    x: number; y: number; r: number; c: string; img?: HTMLCanvasElement; d?: number;
-    base: number; peak: number;
-    // flare timing (ms)
-    start: number; dur: number;
-    // gentle breathing
-    ph: number; sp: number;
+    x: number; y: number; size: number; img: HTMLCanvasElement;
+    lo: number; hi: number; period: number; phase: number;   // breathing
+    swellAt: number; swellDur: number; swellPeak: number;    // occasional glow
   };
   let stars: Star[] = [];
-  let W = 0, H = 0;
+  let backdrop: HTMLCanvasElement | null = null;
+  let W = 0, H = 0, dpr = 1;
 
-  const schedule = (s: Star, now: number, first = false) => {
-    s.dur = rnd(700, 2600);
-    s.start = now + (first ? rnd(-s.dur, 4000) : rnd(400, 5500));
-    s.peak = rnd(0.55, 1);
+  const pickTint = () => { const r = Math.random(); return r < 0.72 ? 0 : r < 0.9 ? 1 : 2; };
+  const nextSwell = (s: Star, now: number, first = false) => {
+    s.swellDur = rnd(3500, 7000);
+    s.swellAt = now + (first ? rnd(-s.swellDur, 12000) : rnd(6000, 22000));
+    s.swellPeak = rnd(0.85, 1);
   };
 
   function size() {
-    W = canvas.width = Math.round(innerWidth);
-    H = canvas.height = Math.round(innerHeight);
-    const count = Math.max(24, Math.round((W * H) / 15000)); // ~85 on desktop, ~24 on phones
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = innerWidth; H = innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Faint static stars, painted once into an offscreen canvas.
+    backdrop = document.createElement('canvas');
+    backdrop.width = canvas.width; backdrop.height = canvas.height;
+    const b = backdrop.getContext('2d')!;
+    b.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const faint = Math.round((W * H) / 5200);
+    for (let i = 0; i < faint; i++) {
+      const d = rnd(1.6, 3.2);
+      b.globalAlpha = rnd(0.12, 0.42);
+      b.drawImage(sprites[pickTint()], rnd(0, W) - d / 2, rnd(0, H) - d / 2, d, d);
+    }
+
+    // Breathing stars.
+    const count = Math.max(30, Math.round((W * H) / 11000)); // ~120 desktop, ~30 phone
     const now = performance.now();
     stars = Array.from({ length: count }, () => {
+      const big = Math.random() < 0.18;
       const s: Star = {
-        x: Math.random() * W, y: Math.random() * H,
-        r: Math.random() < 0.15 ? rnd(1.2, 1.7) : rnd(0.6, 1.1),
-        c: Math.random() < 0.18 ? '255,214,172' : Math.random() < 0.1 ? '200,255,232' : '255,255,255',
-        base: rnd(0.08, 0.3), peak: 1, start: 0, dur: 1,
-        ph: rnd(0, Math.PI * 2), sp: rnd(0.25, 0.9),
+        x: rnd(0, W), y: rnd(0, H),
+        size: big ? rnd(5, 7.5) : rnd(2.6, 4.4),
+        img: sprites[pickTint()],
+        lo: rnd(0.06, 0.22), hi: rnd(0.45, big ? 0.95 : 0.75),
+        period: rnd(4000, 12000), phase: rnd(0, TAU),
+        swellAt: 0, swellDur: 0, swellPeak: 1,
       };
-      s.img = sprites[s.c]; s.d = s.r * 5.5; // sprite size in px
-      schedule(s, now, true);
+      nextSwell(s, now, true);
       return s;
     });
   }
 
-  // Smooth bell curve 0 → 1 → 0 over p in [0, 1].
-  const bell = (p: number) => { const x = Math.sin(Math.PI * p); return x * x; };
+  // Smooth, symmetric easing (0→1→0) used for the slow swells.
+  const swell = (p: number) => { const x = Math.sin(Math.PI * p); return x * x * (3 - 2 * x); };
 
   function draw(t: number) {
     ctx!.clearRect(0, 0, W, H);
+    if (backdrop) ctx!.drawImage(backdrop, 0, 0, W, H);
     for (const s of stars) {
-      let a = s.base * (0.75 + 0.25 * Math.sin(s.ph + (t / 1000) * s.sp));
+      // Breathing: an eased sine between lo and hi.
+      const k = 0.5 - 0.5 * Math.cos(s.phase + (t / s.period) * TAU);
+      let a = s.lo + (s.hi - s.lo) * (k * k * (3 - 2 * k));
+      let grow = 1;
       if (!reduce) {
-        const p = (t - s.start) / s.dur;
-        if (p >= 1) schedule(s, t);
-        else if (p > 0) a += (s.peak - a) * bell(p);
+        const p = (t - s.swellAt) / s.swellDur;
+        if (p >= 1) nextSwell(s, t);
+        else if (p > 0) { const e = swell(p); a += (s.swellPeak - a) * e; grow = 1 + 0.6 * e; }
       }
-      ctx!.globalAlpha = a > 1 ? 1 : a;
-      ctx!.drawImage(s.img!, s.x - s.d! / 2, s.y - s.d! / 2, s.d!, s.d!);
+      const d = s.size * grow;
+      ctx!.globalAlpha = a;
+      ctx!.drawImage(s.img, s.x - d / 2, s.y - d / 2, d, d);
     }
     ctx!.globalAlpha = 1;
   }
 
-  // Run ~25 fps; stop completely while the user scrolls (no rAF at all),
-  // and restart 400 ms after the last scroll, wheel or touch.
   let last = 0, raf = 0, timer = 0;
   const loop = (t: number) => {
-    if (t - last >= 40) { last = t; draw(t); }
+    if (t - last >= 33) { last = t; draw(t); }
     raf = requestAnimationFrame(loop);
   };
   const start = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  const busy = () => { stop(); clearTimeout(timer); timer = window.setTimeout(start, 400); };
+  const busy = () => { stop(); clearTimeout(timer); timer = window.setTimeout(start, 250); };
   for (const ev of ['scroll', 'wheel', 'touchmove']) addEventListener(ev, busy, { passive: true });
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  addEventListener('resize', () => { size(); draw(performance.now()); });
+  let rz = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { size(); draw(performance.now()); }, 150); });
   size(); draw(performance.now());
   if (!reduce) start();
 }
