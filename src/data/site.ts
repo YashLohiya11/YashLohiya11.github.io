@@ -4,10 +4,9 @@
 export const profile = {
   name: 'Yash Lohiya',
   role: 'Computer Science student, focused on AI and ML',
-  // One-line pitch shown at the top of the home page. TODO(Yash): confirm wording.
+  // Short description used for search results and link previews.
   pitch:
-    'B.Tech CSE at VIT Vellore. I build machine learning models and the software around them, from PyTorch pipelines to a Firefox extension people install.',
-  // TODO(Yash): confirm what you are looking for, and from when.
+    'Computer Science student at VIT Vellore. I train machine learning models that work on messy, real data, and I ship the software around them.',
   lookingFor: 'Open to ML and software engineering internships for summer 2027.',
   location: 'Vellore, India',
   email: 'yashlohiya75@gmail.com',
@@ -92,13 +91,14 @@ export const certifications = [
   },
 ];
 
-// /now page. TODO(Yash): rewrite in your own words; update monthly.
+// /now page. Update this every month or so.
 export const now = {
-  updated: '2026-11-29',
+  updated: '2026-11-30',
   items: [
-    'Co-authoring a review paper on temporal knowledge graph completion.',
-    'Maintaining AI Chat Exporter, a Firefox extension (v1.3.1).',
-    'Third year of B.Tech CSE at VIT Vellore.',
+    'Training and tuning ML models. Most of my time goes into the IoT fingerprinting project: a classifier that names smart-home devices from the timing of their encrypted traffic (99.3% test accuracy), plus a Variational Autoencoder that flags devices it has never seen.',
+    'Co-authoring a review of temporal knowledge graph completion, comparing models across six benchmark datasets on MRR and Hits@K. Still in progress.',
+    'Keeping AI Chat Exporter up to date on Firefox Add-ons as Claude, ChatGPT and Gemini change their pages. It is on v1.3.1.',
+    'Third year of B.Tech Computer Science at VIT Vellore, and looking for an ML or software internship for summer 2027.',
   ],
 };
 

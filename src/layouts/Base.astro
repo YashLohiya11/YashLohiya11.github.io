@@ -5,8 +5,10 @@ import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 import { profile } from '../data/site';
 
-interface Props { title?: string; description?: string; contact?: boolean; }
-const { title, description = profile.pitch, contact = true } = Astro.props;
+interface Props { title?: string; description?: string; contact?: boolean; noindex?: boolean; }
+const { title, description = profile.pitch, contact = true, noindex = false } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+const ogImage = new URL('/og.png', Astro.site);
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · CS student, AI & ML`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -25,16 +27,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    {noindex && <meta name="robots" content="noindex" />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <canvas class="sky" aria-hidden="true"></canvas>
-    <Header />
+    <Header contactHere={contact} />
     <slot name="hero" />
     <main id="main">
       <slot />
     </main>
-    {contact && <Contact />}
+    {contact && <Contact idx={isHome ? '05' : undefined} />}
     <Footer />
     <script>
       import '../scripts/motion';

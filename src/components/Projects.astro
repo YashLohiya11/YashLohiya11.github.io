@@ -1,8 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
-interface Props { projects: CollectionEntry<'projects'>[]; }
-const { projects } = Astro.props;
+interface Props { projects: CollectionEntry<'projects'>[]; level?: 2 | 3; }
+const { projects, level = 3 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
 const kind = { research: 'Research', ml: 'Machine learning', software: 'Software' } as const;
 const status = { ongoing: 'In progress', shipped: 'Shipped', complete: 'Complete' } as const;
 const fig = { 'iot-fingerprinting': 'fig. packet timing per device', 'tkgc-review': 'fig. predicting a missing link at t4', 'ai-chat-exporter': 'fig. one chat, four formats' } as Record<string, string>;
@@ -17,13 +18,14 @@ const fig = { 'iot-fingerprinting': 'fig. packet timing per device', 'tkgc-revie
             <span class="label"><span class="idx">{String(i + 1).padStart(2, '0')}</span>{kind[d.kind]}</span>
             <span class="label">{status[d.status]}</span>
           </div>
-          <h3><a href={`/work/${p.id}/`}>{d.title}</a></h3>
+          <H class="proj-title"><a href={`/work/${p.id}/`}>{d.title}</a></H>
           <p>{d.summary}</p>
           <ul class="tags" aria-label="Stack">{d.stack.map((s) => <li>{s}</li>)}</ul>
           <div class="metric"><span class="n" data-count={d.headline.value}>{d.headline.value}</span><span class="l">{d.headline.label}</span></div>
           <div class="proj-links">
             <a class="link" href={`/work/${p.id}/`}>Case study <span aria-hidden="true">→</span></a>
             {d.repo && <a class="link" href={d.repo}>Code <span aria-hidden="true">↗</span></a>}
+            {d.link && <a class="link" href={d.link}>Get it on Firefox <span aria-hidden="true">↗</span></a>}
           </div>
         </div>
         <div class="proj-vis">

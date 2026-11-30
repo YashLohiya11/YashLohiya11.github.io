@@ -12,6 +12,7 @@ metrics:
   - { label: Export formats, value: "4" }
   - { label: Runtime dependencies, value: "0" }
 repo: https://github.com/YashLohiya11/ai-chat-exporter
+link: https://addons.mozilla.org/en-US/firefox/addon/ai-chat-exporter-pdf-word-zip/
 featured: true
 order: 2
 ---
@@ -27,4 +28,4 @@ Chat assistants are where a lot of real work now happens, but getting a full con
 - The DOCX and ZIP builder is written from scratch with **zero runtime dependencies**.
 - A GitHub Actions pipeline runs a jsdom test suite, Mozilla's `web-ext lint` and a packaged build on every push.
 
-<!-- TODO(Yash): add the Firefox Add-ons listing link (as `link:` above), a screenshot or short GIF, and user numbers if you have them. -->
+

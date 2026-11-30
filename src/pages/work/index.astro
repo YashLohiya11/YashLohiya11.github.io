@@ -15,7 +15,7 @@ const more = all.filter((p) => !p.data.featured);
       <h1 class="rise">Selected work.</h1>
       <p class="lede rise" style="--d:.08s">Machine learning and software I've built, each with the number that matters most.</p>
     </div>
-    <Projects projects={featured} />
+    <Projects projects={featured} level={2} />
     <section class="section" style="padding-bottom:2rem">
       <div class="section-head"><div><p class="label"><span class="idx">02</span>Also built</p><h2>Smaller projects. <span>Fully tested.</span></h2></div></div>
       <MoreList projects={more} />

@@ -24,7 +24,7 @@ const next = all[(idx + 1) % all.length];
       <div class="metric rise" style="--d:.14s"><span class="n" data-count={d.headline.value}>{d.headline.value}</span><span class="l">{d.headline.label}</span></div>
       <div class="actions rise" style="--d:.2s">
         {d.repo && <a class="btn primary" href={d.repo}>View the code <span class="arr" aria-hidden="true">↗</span></a>}
-        {d.link && <a class="btn" href={d.link}>Try it</a>}
+        {d.link && <a class="btn" href={d.link}>{d.link.includes("mozilla.org") ? "Get it on Firefox" : "Try it"}</a>}
       </div>
     </div>
     <div class="article">

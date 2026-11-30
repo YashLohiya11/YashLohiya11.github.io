@@ -1,5 +1,7 @@
 ---
 import { nav, profile } from '../data/site';
+interface Props { contactHere?: boolean; }
+const { contactHere = true } = Astro.props;
 const path = Astro.url.pathname;
 ---
 <header class="site-header">
@@ -9,12 +11,29 @@ const path = Astro.url.pathname;
       <span class="name">{profile.name}</span>
     </a>
     <nav aria-label="Main">
-      <ul>
+      <ul id="nav-links" class="nav-links">
         {nav.map((item) => (
-          <li class={item.href === '/resume/' || item.href === '/contact/' ? 'hide-sm' : ''}><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
-        <li><a class="cta" href="#contact">Get in touch</a></li>
       </ul>
+      <a class="cta" href={contactHere ? '#contact' : '/contact/'}>Get in touch</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span aria-hidden="true"></span>
+      </button>
     </nav>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const btn = header?.querySelector<HTMLButtonElement>('.menu-btn');
+  const set = (open: boolean) => {
+    header?.classList.toggle('open', open);
+    btn?.setAttribute('aria-expanded', String(open));
+    btn?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn?.addEventListener('click', () => set(!header?.classList.contains('open')));
+  header?.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', (e) => { if (!header?.contains(e.target as Node)) set(false); });
+</script>
