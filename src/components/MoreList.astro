@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import SpotlightCard from './bits/SpotlightCard';
 interface Props { projects: CollectionEntry<'projects'>[]; }
 const { projects } = Astro.props;
 ---
 <ul class="more">
   {projects.map((p, i) => (
     <li class="reveal" style={`--d:${i * 0.08}s`}>
+      <SpotlightCard client:media="(hover: hover)" className="spot more-spot" spotlightColor="#5fd3a2" intensity={0.16} spotlightSize={240} borderGlow={0.5} proximity={0} flare={false}>
       <a href={`/work/${p.id}/`}>
         <span class="n">{p.data.headline.value}</span>
         <span class="nl">{p.data.headline.label}</span>
@@ -13,6 +15,7 @@ const { projects } = Astro.props;
         <span class="s">{p.data.summary}</span>
         <span class="st"><span>{p.data.stack.join(' · ')}</span><span aria-hidden="true">→</span></span>
       </a>
+      </SpotlightCard>
     </li>
   ))}
 </ul>

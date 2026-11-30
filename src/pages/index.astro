@@ -5,6 +5,7 @@ import Graph from '../components/Graph.astro';
 import Projects from '../components/Projects.astro';
 import MoreList from '../components/MoreList.astro';
 import { profile, education, skills, certifications } from '../data/site';
+import StarBorder from '../components/bits/StarBorder';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured);
@@ -20,7 +21,7 @@ const short: Record<string, string> = { 'iot-fingerprinting': 'IoT', 'tkgc-revie
           <h1 id="hero-h" class="rise" style="--d:.06s">{profile.name}</h1>
           <p class="role rise" style="--d:.12s"><strong>Computer Science student</strong> at VIT Vellore. I train machine learning models on messy, real data and build the software that puts them to use.</p>
           <div class="actions rise" style="--d:.18s">
-            <a class="btn primary" href="#work">See my work <span class="arr down" aria-hidden="true">↓</span></a>
+            <StarBorder client:media="(hover: hover)" as="a" href="#work" className="btn primary" color="#ff9350" hover="reveal" radius={99} thickness={1.5} duration={2.6} glow={0.7} borderColor="transparent" backgroundColor="var(--ink)" textColor="var(--bg)">See my work <span class="arr down" aria-hidden="true">↓</span></StarBorder>
             <a class="btn" href={profile.resumePdf}>Download resume</a>
           </div>
           <div class="socials rise" style="--d:.24s">
