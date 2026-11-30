@@ -431,7 +431,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .cv-contact { display: grid; gap: .35rem; font-size: .92rem; }
 .cv-contact li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; }
 .cv-contact span { font: .72rem var(--mono); color: var(--faint); letter-spacing: .04em; text-transform: uppercase; padding-top: .2rem; }
-.cv-contact a { overflow-wrap: anywhere; } .cv-contact a:hover { color: var(--accent); }
+.cv-contact a { overflow-wrap: anywhere; display: inline-block; padding: .2rem 0; margin: -.2rem 0; } .cv-contact a:hover { color: var(--accent); }
 .cv-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
 @media (max-width: 56rem) { .cv-body { grid-template-columns: 1fr; } }
 .cv-main { padding: clamp(1.75rem, 4vw, 3rem); }

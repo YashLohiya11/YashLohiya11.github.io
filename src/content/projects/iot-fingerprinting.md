@@ -27,4 +27,3 @@ Smart-home traffic is encrypted, so you can't read what a device sends. But *whe
 - Random Forest classifiers that reach **99.3% test accuracy (0.99 macro-F1)**. Splits are by time block, and scaling is fit on training data only, to rule out data leakage.
 - A **Variational Autoencoder** for open-set detection. It flags devices the classifier was never trained on, with a 0.9% false-positive rate on known devices. Combined, the engine verifies known devices at 94.2% accuracy.
 
-<!-- TODO(Yash): add a figure (confusion matrix or VAE reconstruction-error histogram), the dataset name, and what you'd try next. -->

@@ -24,4 +24,3 @@ A knowledge graph stores facts as (subject, relation, object). A *temporal* know
 - Analysing research from 2025 to 2026 and comparing framework performance using **MRR and Hits@K** across six benchmark datasets, including ICEWS, GDELT, YAGO and WIKI.
 - Documenting how tensor decomposition models and temporal logical rule models are implemented, to identify where graph reasoning is advancing.
 
-<!-- TODO(Yash): your co-authors and supervisor (with permission), the taxonomy figure, and the preprint link once it's public. -->
