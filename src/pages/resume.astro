@@ -16,7 +16,7 @@ const li = profile.links.linkedin.replace('https://www.', '').replace(/\/$/, '')
       <p class="lede rise" style="--d:.08s">Everything on one page. Read it here or take the PDF with you.</p>
       <div class="actions rise" style="--d:.14s">
         <a class="btn primary" href={profile.resumePdf} download>Download PDF <span class="arr down" aria-hidden="true">↓</span></a>
-        <a class="btn" href={profile.resumePdf}>Open in browser</a>
+        <a class="btn" href={profile.resumeDrive} target="_blank" rel="noopener">Open in browser <span aria-hidden="true">↗</span></a>
         <a class="btn" href={`mailto:${profile.email}`}>Email me</a>
       </div>
     </div>
