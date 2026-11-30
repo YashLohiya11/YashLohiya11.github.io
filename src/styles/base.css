@@ -102,6 +102,23 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes vt-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
+/* ---------- React Bits islands ----------
+   SpotlightCard, StarBorder and ShinyText (src/components/bits). Their
+   markup is server-rendered, so everything looks right before (or without)
+   hydration; the effects only wake on hover, focus or first view. */
+.spot.spotlight-card { padding: 0; box-shadow: none; border: 1px solid var(--line); }
+.spot .spotlight-card__border { display: none; }
+.proj-spot.spotlight-card { border-radius: 20px; --spotlight-card-surface: var(--paper); }
+.proj-spot .proj { background: transparent; border: 0; border-radius: 0; }
+.more-spot.spotlight-card { height: 100%; border-radius: var(--radius); --spotlight-card-surface: var(--paper); transition: transform .3s var(--ease); }
+.more-spot.spotlight-card:hover { transform: translateY(-3px); }
+.more-spot a, .more-spot a:hover { background: transparent; border: 0; transform: none; }
+.contact-spot.spotlight-card { border-radius: 28px; --spotlight-card-surface: var(--card); }
+.contact-spot .contact-card { background: transparent; border: 0; }
+.shiny-text.hl { display: inline; }
+.star-border.btn { padding: 0 1.2rem; font: 500 .95rem var(--sans); }
+@media (prefers-reduced-motion: reduce) { .more-spot.spotlight-card:hover { transform: none; } }
+
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
 .site-header.scrolled, .site-header.open { background: var(--bg); border-color: var(--line); }

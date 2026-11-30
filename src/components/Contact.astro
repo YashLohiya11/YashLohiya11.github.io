@@ -1,5 +1,8 @@
 ---
 import { profile, now } from '../data/site';
+import SpotlightCard from './bits/SpotlightCard';
+import StarBorder from './bits/StarBorder';
+import ShinyText from './bits/ShinyText';
 interface Props { idx?: string; page?: boolean; }
 const { idx, page = false } = Astro.props;
 const H = page ? 'h1' : 'h2';
@@ -8,17 +11,18 @@ const updated = new Date(now.updated + 'T00:00:00Z').toLocaleDateString('en-GB',
 ---
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="container">
-    <div class={`contact-card reveal${showNow ? '' : ' solo'}`}>
+    <SpotlightCard client:media="(hover: hover)" className={`spot contact-spot reveal`} spotlightColor="#f2cb4c" intensity={0.12} spotlightSize={440} borderGlow={0.45} proximity={0} flare={false}>
+    <div class={`contact-card${showNow ? '' : ' solo'}`}>
       <div class="contact-main">
         <p class="label">{idx && <span class="idx">{idx}</span>}Contact</p>
-        <H id="contact-h">Let's build something <span>together.</span></H>
+        <H id="contact-h">Let's build something <ShinyText client:media="(hover: hover)" trigger="hover" color="#ffa25e" shineColor="#fff1dc" speed={2.4} shineWidth={34} className="hl">together.</ShinyText></H>
         <p>{profile.lookingFor} If you're hiring for an ML or software role, I'd like to hear about it.</p>
         <div class="mail-row">
           <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
           <button type="button" class="copy-btn" data-copy={profile.email} aria-label="Copy email address">Copy</button>
         </div>
         <div class="actions">
-          <a class="btn primary" href={`mailto:${profile.email}`}>Email me <span class="arr" aria-hidden="true">→</span></a>
+          <StarBorder client:media="(hover: hover)" as="a" href={`mailto:${profile.email}`} className="btn primary" color="#ff9350" hover="reveal" radius={99} thickness={1.5} duration={2.6} glow={0.7} borderColor="transparent" backgroundColor="var(--card-ink)" textColor="var(--card)">Email me <span class="arr" aria-hidden="true">→</span></StarBorder>
           <a class="btn" href={profile.resumePdf}>Download resume</a>
           <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
           <a class="btn" href={profile.links.github}>GitHub</a>
@@ -32,5 +36,6 @@ const updated = new Date(now.updated + 'T00:00:00Z').toLocaleDateString('en-GB',
         <p class="now-foot">Updated {updated} · <a href="/now/">More on the Now page <span aria-hidden="true">→</span></a></p>
       </aside>}
     </div>
+    </SpotlightCard>
   </div>
 </section>
