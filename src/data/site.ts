@@ -16,6 +16,7 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/yash-lohiya-343b0731b/',
   },
   resumePdf: '/Yash-Lohiya-Resume.pdf',
+  resumeDrive: 'https://drive.google.com/file/d/1nGQhO-htyLFO1V40NBElGYhsw4mDJtHO/view',
 };
 
 export const education = {
