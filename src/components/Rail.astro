@@ -1,42 +1,45 @@
 ---
-// Constellation navigator (wide screens, left edge). Each section is a star;
-// scrolling draws the constellation from star to star with a comet whose
-// tail stretches with scroll speed. The star you arrive at sends out a
-// shockwave, flares and gains an orbiting moon, and its name decodes into
-// place beside it. Hover a star for a preview of that section. Driven by
-// src/scripts/rail.ts from the scroll loop in src/scripts/progress.ts.
+// Section dial (wide screens, left edge). A large instrument dial whose
+// centre sits off-screen to the left, so only its rim shows. Each section is
+// a major tick with its name set along the radius; scrolling turns the dial
+// so the section you're in comes round to the tangerine needle. Two inner
+// rings turn at their own rates for depth. Driven by src/scripts/rail.ts.
 import { sections } from '../data/site';
 
-const W = 48;
-const H = 372;
-const xs = [12, 36, 15, 38, 20];
-const pts = sections.map((_, i) => ({ x: xs[i % xs.length], y: 14 + (i * (H - 28)) / (sections.length - 1) }));
-const d = 'M' + pts.map((p) => `${p.x} ${p.y}`).join(' L');
+const R = 300;               // dial radius, px
+const STEP = 24;             // degrees between sections
+const MINOR = 6;             // minor ticks per section gap
+const from = -96, to = (sections.length - 1) * STEP + 96;
+const ticks: { a: number; major: number }[] = [];
+for (let a = from; a <= to + 0.01; a += STEP / MINOR) {
+  const k = Math.round(a / STEP);
+  ticks.push({ a, major: Math.abs(a - k * STEP) < 0.01 && k >= 0 && k < sections.length ? k : -1 });
+}
+const rad = (d: number) => (d * Math.PI) / 180;
+const tick = (a: number, r1: number, r2: number) => ({ x1: r1 * Math.cos(rad(a)), y1: r1 * Math.sin(rad(a)), x2: r2 * Math.cos(rad(a)), y2: r2 * Math.sin(rad(a)) });
 ---
-<nav class="rail" aria-label="Sections" data-pts={JSON.stringify(pts)}>
-  <div class="c-map" style={`width:${W}px;height:${H}px`}>
-    <svg class="c-lines" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">
-      <defs>
-        <linearGradient id="c-grad" x1="0" y1="0" x2="0" y2={H} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#ff9350" />
-          <stop offset="1" stop-color="#f2cb4c" />
-        </linearGradient>
-      </defs>
-      <path class="c-base" d={d} pathLength="1" />
-      <path class="c-prog" d={d} pathLength="1" />
-      <path class="c-tail" d={d} pathLength="1" />
-      <path class="c-core" d={d} pathLength="1" />
-    </svg>
-    <span class="c-head" aria-hidden="true"></span>
-    {sections.map((s, i) => (
-      <a class={`star${i === 0 ? ' on now' : ''}`} href={`#${s.id}`} data-sec={s.id} style={`--x:${pts[i].x}px;--y:${pts[i].y}px;--i:${i}`} aria-label={s.label}>
-        <span class="orbit" aria-hidden="true"><span class="sat"></span></span>
-        <span class="wave" aria-hidden="true"></span>
-        <span class="flare" aria-hidden="true"></span>
-        <span class="core" aria-hidden="true"></span>
-        <span class="tip" aria-hidden="true"><b><i>{String(i).padStart(2, '0')}</i>{s.label}</b><span>{s.hint}</span></span>
-      </a>
-    ))}
+<nav class="rail dial" aria-label="Sections" data-step={STEP}>
+  <div class="d-spin">
+    <div class="d-ring d-r2" data-rate="-0.45" aria-hidden="true">
+      <svg viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`}><circle r={R - 64} /></svg>
+    </div>
+    <div class="d-ring d-r1" data-rate="0.55" aria-hidden="true">
+      <svg viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`}><circle r={R - 34} /></svg>
+    </div>
+    <div class="d-face" data-rate="1">
+      <svg class="d-ticks" viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} aria-hidden="true">
+        <circle class="d-rim" r={R} />
+        {ticks.map((t) => {
+          const l = t.major >= 0 ? tick(t.a, R - 16, R + 1) : tick(t.a, R - 7, R);
+          return <line class={t.major >= 0 ? 'mj' : 'mn'} data-k={t.major >= 0 ? t.major : undefined} {...l} />;
+        })}
+      </svg>
+      {sections.map((s, i) => (
+        <a class={`d-label${i === 0 ? ' now' : ''}`} href={`#${s.id}`} data-sec={s.id} style={`--a:${i * STEP}deg`}>
+          <span><i>{String(i).padStart(2, '0')}</i>{s.label}</span>
+        </a>
+      ))}
+    </div>
   </div>
-  <p class="c-label" aria-hidden="true"><span class="c-idx" data-idx>00</span><span class="c-name" data-name>{sections[0].label}</span></p>
+  <span class="d-needle" aria-hidden="true"></span>
 </nav>
