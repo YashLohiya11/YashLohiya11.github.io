@@ -510,6 +510,8 @@ main > .section { padding-block: clamp(5rem, 10vw, 8rem) 0; }
 .c-lines { position: absolute; inset: 0; overflow: visible; }
 .c-base { fill: none; stroke: var(--muted); stroke-opacity: .55; stroke-width: 1; stroke-dasharray: .006 .012; }
 .c-prog { fill: none; stroke: url(#c-grad); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 3px rgba(255,147,80,.6)); }
+.c-tail { fill: none; stroke: #ffb36b; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 2; filter: drop-shadow(0 0 4px rgba(255,147,80,.9)); }
+.c-core { fill: none; stroke: #fff6e6; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 0 2; }
 .c-head { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; pointer-events: none; will-change: transform; background: radial-gradient(circle, #fff6e6 0 1.5px, rgba(242,203,76,.9) 2.5px, rgba(255,147,80,.35) 5px, transparent 11px); }
 /* Stars */
 .star { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; display: grid; grid-template: 30px / 30px; place-items: center; transform: translate(var(--x), var(--y)); border-radius: 50%; }
@@ -526,8 +528,23 @@ main > .section { padding-block: clamp(5rem, 10vw, 8rem) 0; }
 @keyframes flare-turn { from { rotate: 0deg; } to { rotate: 360deg; } }
 .star:hover .core { transform: scale(1.5); border-color: var(--ink); }
 .star:focus-visible { outline-offset: 0; }
-.star .tip { position: absolute; left: 26px; top: 50%; margin-top: -.85rem; white-space: nowrap; font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); padding: .25rem .5rem; border-radius: 6px; background: var(--paper); box-shadow: 0 0 0 1px var(--line-2); opacity: 0; transform: translateX(-4px); transition: opacity .25s, transform .25s var(--ease); pointer-events: none; }
+.star .tip { position: absolute; left: 30px; top: 50%; translate: 0 -50%; display: grid; gap: .2rem; width: max-content; max-width: 15rem; padding: .6rem .8rem .65rem; border-radius: 10px; background: color-mix(in srgb, var(--paper) 92%, transparent); box-shadow: 0 0 0 1px var(--line-2), 0 12px 32px rgba(0,0,0,.5); opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .3s var(--ease); pointer-events: none; }
+.star .tip::before { content: ""; position: absolute; right: 100%; top: 50%; width: 12px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
+.star .tip b { display: flex; align-items: baseline; gap: .5rem; font: 600 .95rem var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.star .tip i { font: 500 .66rem var(--mono); font-style: normal; color: var(--accent); }
+.star .tip span { font-size: .8rem; color: var(--muted); }
 .star:hover .tip, .star:focus-visible .tip { opacity: 1; transform: none; }
+/* Arrival shockwave: one ring that blooms out when a section is reached. */
+.star .wave { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #ffcf8a; opacity: 0; pointer-events: none; }
+.star .wave.go { animation: c-wave 1s cubic-bezier(.15,.7,.2,1) both; }
+@keyframes c-wave { 0% { opacity: .95; transform: scale(.6); } 100% { opacity: 0; transform: scale(5.5); border-width: .5px; } }
+/* Orbit: a tilted ring with a small moon going round the current star. */
+.star .orbit { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,147,80,.28); transform: rotate(-28deg) scaleY(.36) scale(.4); opacity: 0; transition: opacity .6s var(--ease), transform .8s var(--ease); pointer-events: none; }
+.star.now .orbit { opacity: 1; transform: rotate(-28deg) scaleY(.36); }
+.star .orbit .sat { position: absolute; inset: 0; border-radius: 50%; }
+.star .orbit .sat::before { content: ""; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #ffd9a8; box-shadow: 0 0 6px #ff9350; }
+.star.now .orbit .sat { animation: c-orbit 5.5s linear infinite; }
+@keyframes c-orbit { to { transform: rotate(360deg); } }
 /* Tall label: the current section's index and name, set vertically. */
 .c-label { writing-mode: vertical-rl; margin: 0; display: none; gap: .9rem; align-items: center; padding-top: 4px; transition: opacity .3s; }
 @media (min-width: 88rem) { .c-label { display: flex; } }
