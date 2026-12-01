@@ -1,38 +1,30 @@
 ---
-import { profile, now } from '../data/site';
+import { profile } from '../data/site';
 import StarBorder from './bits/StarBorder';
 import ShinyText from './bits/ShinyText';
-interface Props { idx?: string; page?: boolean; }
-const { idx, page = false } = Astro.props;
-const H = page ? 'h1' : 'h2';
-const showNow = !Astro.url.pathname.startsWith('/now');
-const updated = new Date(now.updated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+interface Props { idx?: string; }
+const { idx } = Astro.props;
 ---
-<section class="contact" id="contact" aria-labelledby="contact-h">
+<section class="contact" id="contact" data-section="Contact" aria-labelledby="contact-h">
   <div class="container">
-    <div class={`contact-card reveal${showNow ? '' : ' solo'}`}>
+    <div class="contact-card reveal">
       <div class="contact-main">
         <p class="label">{idx && <span class="idx">{idx}</span>}Contact</p>
-        <H id="contact-h">Let's build something <ShinyText client:media="(hover: hover)" trigger="hover" color="#ffa25e" shineColor="#fff1dc" speed={2.4} shineWidth={34} className="hl">together.</ShinyText></H>
+        <h2 id="contact-h">Let's build something <ShinyText client:media="(hover: hover)" trigger="hover" color="#ffa25e" shineColor="#fff1dc" speed={2.4} shineWidth={34} className="hl">together.</ShinyText></h2>
         <p>{profile.lookingFor} If you're hiring for an ML or software role, I'd like to hear about it.</p>
+      </div>
+      <div class="contact-side">
+        <p class="cv-sub">Email is fastest</p>
         <div class="mail-row">
           <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
           <button type="button" class="copy-btn" data-copy={profile.email} aria-label="Copy email address">Copy</button>
         </div>
         <div class="actions">
           <StarBorder client:media="(hover: hover)" as="a" href={`mailto:${profile.email}`} className="btn primary" color="#ff9350" hover="reveal" radius={99} thickness={1.5} duration={2.6} glow={0.7} borderColor="transparent" backgroundColor="var(--card-ink)" textColor="var(--card)">Email me <span class="arr" aria-hidden="true">→</span></StarBorder>
-          <a class="btn" href={profile.resumePdf}>Download resume</a>
           <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
           <a class="btn" href={profile.links.github}>GitHub</a>
         </div>
       </div>
-      {showNow && <aside class="now-panel" aria-labelledby="now-h">
-        <p class="now-head"><span class="live" aria-hidden="true"></span><span id="now-h">Right now</span></p>
-        <ol>
-          {now.short.map((n) => <li><span class="w">{n.what}</span><span class="d">{n.detail}</span></li>)}
-        </ol>
-        <p class="now-foot">Updated {updated} · <a href="/now/">More on the Now page <span aria-hidden="true">→</span></a></p>
-      </aside>}
     </div>
   </div>
 </section>

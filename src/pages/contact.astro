@@ -1,8 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import Contact from '../components/Contact.astro';
+import Redirect from '../components/Redirect.astro';
 ---
-<Base title="Contact" description="How to reach Yash Lohiya." contact={false}>
-  <div class="container"><div class="page-head" style="padding-bottom:0"><p class="crumb"><a href="/">Home</a> / Contact</p></div></div>
-  <Contact page />
-</Base>
+<Redirect to="/#contact" label="Contact" />
