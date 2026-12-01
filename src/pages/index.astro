@@ -13,7 +13,7 @@ import StarBorder from '../components/bits/StarBorder';
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured);
 const more = all.filter((p) => !p.data.featured);
-const short: Record<string, string> = { 'iot-fingerprinting': 'IoT', 'tkgc-review': 'TKGC', 'ai-chat-exporter': 'Exporter' };
+const short: Record<string, string> = { 'iot-fingerprinting': 'IoT', 'tkgc-review': 'TKGC', 'ai-chat-exporter': 'Exporter', 'dsa-library': 'DSA' };
 const updated = new Date(now.updated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const cert = certifications[0];
 ---
@@ -22,7 +22,7 @@ const cert = certifications[0];
     <div class="container">
       <div class="hero-grid">
         <div>
-          <span class="avail rise"><i aria-hidden="true"></i>Open to ML &amp; SWE internships · Summer 2027</span>
+          <span class="avail rise"><i aria-hidden="true"></i>Open to ML &amp; SWE internships · <span class="nw">Summer 2027</span></span>
           <h1 id="hero-h" class="rise" style="--d:.06s">{profile.name}</h1>
           <p class="role rise" style="--d:.12s"><strong>Computer Science student</strong> at VIT Vellore. I train machine learning models on messy, real data and build the software that puts them to use.</p>
           <div class="actions rise" style="--d:.18s">
@@ -52,7 +52,7 @@ const cert = certifications[0];
 
     <div class="sub-head reveal">
       <h3 id="more-h">Also built</h3>
-      <p>Smaller projects, fully tested.</p>
+      <p>Smaller projects, built from scratch.</p>
     </div>
     <MoreList projects={more} />
   </section>
@@ -70,12 +70,12 @@ const cert = certifications[0];
         <p class="lede">I like problems where the data is messy and the answer has to hold up. <span>My favourite so far: telling smart-home devices apart from encrypted traffic, without reading a byte of what they send.</span></p>
         <p class="muted">I'm in my third year of B.Tech Computer Science at VIT Vellore. Most of my time goes into machine learning, and I like shipping things too: AI Chat Exporter is a Firefox extension people install, with tests and a release pipeline behind it.</p>
       </div>
-      <aside class="now-panel reveal" style="--d:.1s" aria-labelledby="now-h">
+      <div class="now-panel reveal" style="--d:.1s">
         <p class="now-head"><span class="live" aria-hidden="true"></span><span id="now-h">Right now</span><span class="upd">Updated {updated}</span></p>
         <ol class="stagger">
           {now.short.map((n, i) => <li style={`--i:${i}`}><span class="w">{n.what}</span><span class="d">{n.detail}</span></li>)}
         </ol>
-      </aside>
+      </div>
     </div>
   </section>
 
