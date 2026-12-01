@@ -1,11 +1,8 @@
-import { startRail } from './rail';
-
 // Scroll progress for the one-page site.
 //
-// Drives three things from one passive scroll listener, at most once a frame:
+// Drives two things from one passive scroll listener, at most once a frame:
 //  - the thin bar under the header (overall progress, scaleX),
-//  - the constellation navigator on wide screens (src/scripts/rail.ts),
-//  - which section is current (nav pill, rail nodes, the label on phones).
+//  - which section is current (nav pill, the label on phones).
 // Section positions are measured only on load and when the layout changes,
 // so a scroll frame does no layout reads, just two transform writes.
 
@@ -13,7 +10,6 @@ export function startProgress() {
   const secs = [...document.querySelectorAll<HTMLElement>('[data-section]')];
   if (secs.length < 2) return;
   const bar = document.querySelector<HTMLElement>('.progress i');
-  const rail = startRail();
   const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-links a[data-sec]')];
   const pill = document.querySelector<HTMLElement>('.nav-pill');
   const where = document.querySelector<HTMLElement>('[data-where]');
@@ -52,7 +48,6 @@ export function startProgress() {
     if (i === active) return;
     active = i;
     const id = secs[i].id;
-    rail?.active(i);
     let lit: HTMLElement | undefined;
     navLinks.forEach((a) => {
       const on = a.dataset.sec === id;
@@ -77,7 +72,6 @@ export function startProgress() {
       const span = anchors[i + 1] - anchors[i];
       if (span > 0) pos += (y - anchors[i]) / span;
     }
-    rail?.frame(pos);
     setActive(i);
   };
 
