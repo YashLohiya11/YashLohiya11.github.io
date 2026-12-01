@@ -1,19 +1,24 @@
 ---
+// The whole site on one page: Home → Work → About → Resume → Contact.
+// Each fact lives in exactly one section. Project case studies stay on
+// their own pages under /work/<slug>/.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Graph from '../components/Graph.astro';
 import Projects from '../components/Projects.astro';
 import MoreList from '../components/MoreList.astro';
-import { profile, education, skills, certifications } from '../data/site';
+import { profile, education, skills, certifications, now } from '../data/site';
 import StarBorder from '../components/bits/StarBorder';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured);
 const more = all.filter((p) => !p.data.featured);
 const short: Record<string, string> = { 'iot-fingerprinting': 'IoT', 'tkgc-review': 'TKGC', 'ai-chat-exporter': 'Exporter' };
+const updated = new Date(now.updated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const cert = certifications[0];
 ---
 <Base>
-  <section class="hero" slot="hero" aria-labelledby="hero-h">
+  <section class="hero" id="top" data-section="Home" slot="hero" aria-labelledby="hero-h">
     <div class="container">
       <div class="hero-grid">
         <div>
@@ -22,87 +27,111 @@ const short: Record<string, string> = { 'iot-fingerprinting': 'IoT', 'tkgc-revie
           <p class="role rise" style="--d:.12s"><strong>Computer Science student</strong> at VIT Vellore. I train machine learning models on messy, real data and build the software that puts them to use.</p>
           <div class="actions rise" style="--d:.18s">
             <StarBorder client:media="(hover: hover)" as="a" href="#work" className="btn primary" color="#ff9350" hover="reveal" radius={99} thickness={1.5} duration={2.6} glow={0.7} borderColor="transparent" backgroundColor="var(--ink)" textColor="var(--bg)">See my work <span class="arr down" aria-hidden="true">↓</span></StarBorder>
-            <a class="btn" href={profile.resumePdf}>Download resume</a>
+            <a class="btn" href={profile.resumePdf} download>Download resume</a>
           </div>
           <div class="socials rise" style="--d:.24s">
             <a href={profile.links.github}>GitHub ↗</a>
             <a href={profile.links.linkedin}>LinkedIn ↗</a>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </div>
         </div>
         <div class="rise" style="--d:.15s"><Graph /></div>
       </div>
-      <div class="facts reveal">
-        <div><span class="n" data-count="99.3%">99.3%</span><span class="l">Best model accuracy</span></div>
-        <div><span class="n" data-count={education.cgpa}>{education.cgpa}</span><span class="l">CGPA at VIT</span></div>
-        <div><span class="n" data-count="6">6</span><span class="l">Projects built</span></div>
-        <div><span class="n">2028</span><span class="l">Graduating, May</span></div>
+      <div class="facts reveal stagger">
+        <div style="--i:0"><span class="n" data-count="99.3%">99.3%</span><span class="l">Best model accuracy</span></div>
+        <div style="--i:1"><span class="n" data-count={education.cgpa}>{education.cgpa}</span><span class="l">CGPA at VIT</span></div>
+        <div style="--i:2"><span class="n" data-count={String(all.length)}>{all.length}</span><span class="l">Projects built</span></div>
+        <div style="--i:3"><span class="n">2028</span><span class="l">Graduating, May</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section container" id="work" aria-labelledby="work-h">
+  <!-- 01 Work -->
+  <section class="section container" id="work" data-section="Work" aria-labelledby="work-h">
     <div class="section-head reveal">
       <div>
-        <p class="label"><span class="idx">01</span>Selected work</p>
-        <h2 id="work-h">Three projects. <span>Each with a result you can check.</span></h2>
+        <p class="label"><span class="idx">01</span>Work</p>
+        <h2 id="work-h">Things I've built. <span>Each with a result you can check.</span></h2>
       </div>
-      <a class="link" href="/work/">All work <span aria-hidden="true">→</span></a>
+      <p>Open a case study for the method, the numbers and the code.</p>
     </div>
     <Projects projects={featured} />
-  </section>
 
-  <section class="section container" aria-labelledby="more-h" style="padding-top:0">
-    <div class="section-head reveal">
-      <div>
-        <p class="label"><span class="idx">02</span>Also built</p>
-        <h2 id="more-h">Smaller projects. <span>Fully tested.</span></h2>
-      </div>
+    <div class="sub-head reveal">
+      <h3 id="more-h">Also built</h3>
+      <p>Smaller projects, fully tested.</p>
     </div>
     <MoreList projects={more} />
   </section>
 
-  <section class="section container" aria-labelledby="tk-h" style="padding-top:0">
+  <!-- 02 About -->
+  <section class="section container" id="about" data-section="About" aria-labelledby="about-h">
     <div class="section-head reveal">
       <div>
-        <p class="label"><span class="idx">03</span>Toolkit</p>
-        <h2 id="tk-h">What I work with.</h2>
-      </div>
-      <p>Each filled dot links to a project where I used that tool.</p>
-    </div>
-    <div class="toolkit reveal">
-      {skills.map((g) => (
-        <div class="tk">
-          <h3>{g.group}</h3>
-          <ul>{g.items.map((s) => s.projects?.length
-            ? <li class="used"><a href={`/work/${s.projects[0]}/`}>{s.name} <small>{s.projects.map((id) => short[id] ?? id).join(', ')}</small></a></li>
-            : <li>{s.name}</li>)}</ul>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="section container" id="about" aria-labelledby="about-h" style="padding-top:0">
-    <div class="section-head reveal">
-      <div>
-        <p class="label"><span class="idx">04</span>About</p>
-        <h2 id="about-h">Hi, I'm Yash.</h2>
+        <p class="label"><span class="idx">02</span>About</p>
+        <h2 id="about-h">Hi, I'm Yash. <span>Here's what I'm up to.</span></h2>
       </div>
     </div>
     <div class="about">
       <div class="reveal">
         <p class="lede">I like problems where the data is messy and the answer has to hold up. <span>My favourite so far: telling smart-home devices apart from encrypted traffic, without reading a byte of what they send.</span></p>
-        <p class="muted">I'm in my third year of B.Tech Computer Science at VIT Vellore. Most of my time goes into machine learning, and right now I'm also co-authoring a review of temporal knowledge graph completion. I like shipping things too: AI Chat Exporter is a Firefox extension people install, with tests and a release pipeline behind it. I'm looking for an internship where I get to do both.</p>
-        <a class="link" href="/about/">More about me <span aria-hidden="true">→</span></a>
+        <p class="muted">I'm in my third year of B.Tech Computer Science at VIT Vellore. Most of my time goes into machine learning, and I like shipping things too: AI Chat Exporter is a Firefox extension people install, with tests and a release pipeline behind it.</p>
       </div>
-      <dl class="spec reveal" style="--d:.08s">
-        <div><dt>University</dt><dd>{education.school}</dd></div>
-        <div><dt>Degree</dt><dd>{education.degree}</dd></div>
-        <div><dt>Graduating</dt><dd>{education.expected}</dd></div>
-        <div><dt>CGPA</dt><dd>{education.cgpa}</dd></div>
-        <div><dt>Certified</dt><dd>Oracle OCI Generative AI Professional ({certifications[0].date})</dd></div>
-        <div><dt>Based in</dt><dd>{profile.location}</dd></div>
-      </dl>
+      <aside class="now-panel reveal" style="--d:.1s" aria-labelledby="now-h">
+        <p class="now-head"><span class="live" aria-hidden="true"></span><span id="now-h">Right now</span><span class="upd">Updated {updated}</span></p>
+        <ol class="stagger">
+          {now.short.map((n, i) => <li style={`--i:${i}`}><span class="w">{n.what}</span><span class="d">{n.detail}</span></li>)}
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 03 Resume -->
+  <section class="section container" id="resume" data-section="Resume" aria-labelledby="resume-h">
+    <div class="section-head reveal">
+      <div>
+        <p class="label"><span class="idx">03</span>Resume</p>
+        <h2 id="resume-h">The short version. <span>Education, skills and certification.</span></h2>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href={profile.resumePdf} download>Download PDF <span class="arr down" aria-hidden="true">↓</span></a>
+        <a class="btn" href={profile.resumeDrive} target="_blank" rel="noopener">Open in browser <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="cv-grid">
+      <article class="cv-card reveal" aria-labelledby="edu-h">
+        <p class="cv-h"><span>Education</span></p>
+        <h3 id="edu-h">{education.school}</h3>
+        <p class="cv-meta">{education.degree} · {education.place}</p>
+        <dl class="cv-kv">
+          <div><dt>CGPA</dt><dd>{education.cgpa}</dd></div>
+          <div><dt>Graduating</dt><dd>{education.expected}</dd></div>
+        </dl>
+        <p class="cv-sub">Coursework</p>
+        <ul class="tags">{education.coursework.map((c) => <li>{c}</li>)}</ul>
+      </article>
+      <article class="cv-card reveal" style="--d:.08s" aria-labelledby="cert-h">
+        <p class="cv-h"><span>Certification</span></p>
+        <h3 id="cert-h">{cert.name}</h3>
+        <p class="cv-meta">{cert.issuer} · {cert.date}</p>
+        <p class="cv-id">Credential ID <code>{cert.credentialId}</code></p>
+        <a class="link" href={cert.url}>Verify credential <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+
+    <div class="sub-head reveal">
+      <h3 id="skills-h">Skills</h3>
+      <p class="tk-note">Filled dots were used in a project above. Click one to jump to it.</p>
+    </div>
+    <div class="toolkit" aria-labelledby="skills-h">
+      {skills.map((g, i) => (
+        <div class="tk reveal" style={`--d:${i * 0.07}s`}>
+          <h4>{g.group}</h4>
+          <ul>{g.items.map((s) => s.projects?.length
+            ? <li class="used"><a href={`#${s.projects[0]}`}>{s.name} <small>{s.projects.map((id) => short[id] ?? id).join(', ')}</small></a></li>
+            : <li>{s.name}</li>)}</ul>
+        </div>
+      ))}
     </div>
   </section>
 </Base>

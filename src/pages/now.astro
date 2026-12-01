@@ -1,13 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { now } from '../data/site';
+import Redirect from '../components/Redirect.astro';
 ---
-<Base title="Now" description="What Yash Lohiya is focused on right now.">
-  <div class="container">
-    <div class="page-head">
-      <p class="crumb"><a href="/">Home</a> / Now · updated {now.updated}</p>
-      <h1 class="rise">Right now.</h1>
-    </div>
-    <div class="prose reveal"><ul>{now.items.map((i) => <li>{i}</li>)}</ul></div>
-  </div>
-</Base>
+<Redirect to="/#about" label="Now" />

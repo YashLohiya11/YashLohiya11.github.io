@@ -1,28 +1,32 @@
 ---
 import { nav, profile } from '../data/site';
 import StarBorder from './bits/StarBorder';
-interface Props { contactHere?: boolean; }
-const { contactHere = true } = Astro.props;
 const path = Astro.url.pathname;
+const isHome = path === '/';
+// On a case study the "Work" link stays lit.
+const current = path.startsWith('/work/') ? '/#work' : undefined;
 ---
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+    <a class="brand" href={isHome ? '#top' : '/'} aria-label={`${profile.name}, back to top`}>
       <svg viewBox="0 0 22 22" aria-hidden="true"><line class="b-line" x1="6" y1="15" x2="16" y2="7" stroke-width="1.5" /><circle class="b-a" cx="6" cy="15" r="4" /><circle class="b-b" cx="16" cy="7" r="3" /></svg>
       <span class="name">{profile.name}</span>
+      {isHome && <span class="where" aria-hidden="true"><span data-where>Home</span></span>}
     </a>
     <nav aria-label="Main">
       <ul id="nav-links" class="nav-links">
+        <li class="nav-pill" aria-hidden="true"></li>
         {nav.map((item) => (
-          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          <li><a href={item.href} data-sec={item.href.slice(2)} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
-      <StarBorder client:media="(hover: hover)" as="a" className="cta" href={contactHere ? '#contact' : '/contact/'} color="#ff9350" hover="reveal" radius={99} thickness={1.5} duration={2.6} glow={0.7} borderColor="transparent" backgroundColor="var(--ink)" textColor="var(--bg)">Get in touch</StarBorder>
+      <StarBorder client:media="(hover: hover)" as="a" className="cta" href="/#contact" color="#ff9350" hover="reveal" radius={99} thickness={1.5} duration={2.6} glow={0.7} borderColor="transparent" backgroundColor="var(--ink)" textColor="var(--bg)">Get in touch</StarBorder>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span aria-hidden="true"></span>
       </button>
     </nav>
   </div>
+  {isHome && <div class="progress" aria-hidden="true"><i></i></div>}
 </header>
 
 <script>

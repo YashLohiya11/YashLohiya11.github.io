@@ -1,0 +1,13 @@
+---
+// Section progress rail on wide screens: one node per section, joined by a
+// line that fills as you scroll (driven by src/scripts/progress.ts).
+import { sections } from '../data/site';
+---
+<nav class="rail" aria-label="Sections">
+  <span class="rail-line" aria-hidden="true"><i></i></span>
+  <ol>
+    {sections.map((s, i) => (
+      <li><a href={`#${s.id}`} data-sec={s.id} class={i === 0 ? 'on now' : undefined}><span class="rl">{s.label}</span><span class="rd" aria-hidden="true"></span></a></li>
+    ))}
+  </ol>
+</nav>

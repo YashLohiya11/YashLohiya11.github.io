@@ -110,9 +110,18 @@ export const now = {
   ],
 };
 
+// The site is one long page. These are its sections, in scroll order; the
+// header nav, the progress rail and the old-page redirects all read this.
+export const sections = [
+  { id: 'top', label: 'Home' },
+  { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
+  { id: 'resume', label: 'Resume' },
+  { id: 'contact', label: 'Contact' },
+];
+
 export const nav = [
-  { href: '/work/', label: 'Work' },
-  { href: '/about/', label: 'About' },
-  { href: '/resume/', label: 'Resume' },
-  { href: '/now/', label: 'Now' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#about', label: 'About' },
+  { href: '/#resume', label: 'Resume' },
 ];

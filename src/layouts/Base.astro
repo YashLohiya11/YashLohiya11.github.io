@@ -3,6 +3,7 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
+import Rail from '../components/Rail.astro';
 import { profile } from '../data/site';
 
 interface Props { title?: string; description?: string; contact?: boolean; noindex?: boolean; }
@@ -42,18 +43,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <canvas class="sky" aria-hidden="true"></canvas>
-    <Header contactHere={contact} />
+    <Header />
+    {isHome && <Rail />}
     <slot name="hero" />
     <main id="main">
       <slot />
     </main>
-    {contact && <Contact idx={isHome ? '05' : undefined} />}
+    {contact && <Contact idx={isHome ? '04' : undefined} />}
     <Footer />
     <script>
       import '../scripts/motion';
       import { startSky } from '../scripts/sky';
       import { startSpotlight } from '../scripts/spotlight';
+      import { startProgress } from '../scripts/progress';
       startSpotlight();
+      startProgress();
       const sky = document.querySelector<HTMLCanvasElement>('canvas.sky');
       if (sky) startSky(sky);
     </script>

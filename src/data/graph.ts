@@ -13,9 +13,9 @@ export type GraphNode = {
 
 export const nodes: GraphNode[] = [
   { id: 'me', label: 'Yash Lohiya', kind: 'me', x: 0.5, y: 0.5 },
-  { id: 'iot', label: 'IoT Fingerprinting', sub: '99.3% accuracy', kind: 'project', x: 0.24, y: 0.25, href: '/work/iot-fingerprinting/' },
-  { id: 'tkgc', label: 'TKGC Review', sub: '6 datasets', kind: 'project', x: 0.78, y: 0.22, href: '/work/tkgc-review/' },
-  { id: 'chat', label: 'AI Chat Exporter', sub: '3 platforms', kind: 'project', x: 0.74, y: 0.8, href: '/work/ai-chat-exporter/' },
+  { id: 'iot', label: 'IoT Fingerprinting', sub: '99.3% accuracy', kind: 'project', x: 0.24, y: 0.25, href: '#iot-fingerprinting' },
+  { id: 'tkgc', label: 'TKGC Review', sub: '6 datasets', kind: 'project', x: 0.78, y: 0.22, href: '#tkgc-review' },
+  { id: 'chat', label: 'AI Chat Exporter', sub: '3 platforms', kind: 'project', x: 0.74, y: 0.8, href: '#ai-chat-exporter' },
   { id: 'vit', label: 'VIT · B.Tech CSE', kind: 'edu', x: 0.22, y: 0.8 },
   { id: 'oci', label: 'OCI GenAI cert', kind: 'edu', x: 0.1, y: 0.95 },
   { id: 'python', label: 'Python', kind: 'skill', x: 0.52, y: 0.08 },

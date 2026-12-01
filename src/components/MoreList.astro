@@ -5,7 +5,7 @@ const { projects } = Astro.props;
 ---
 <ul class="more">
   {projects.map((p, i) => (
-    <li class="reveal" style={`--d:${i * 0.08}s`}>
+    <li class="reveal" id={p.id} style={`--d:${i * 0.08}s`}>
       <a href={`/work/${p.id}/`}>
         <span class="n">{p.data.headline.value}</span>
         <span class="nl">{p.data.headline.label}</span>

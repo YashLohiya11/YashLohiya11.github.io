@@ -1,24 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Projects from '../../components/Projects.astro';
-import MoreList from '../../components/MoreList.astro';
-
-const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const featured = all.filter((p) => p.data.featured);
-const more = all.filter((p) => !p.data.featured);
+import Redirect from '../../components/Redirect.astro';
 ---
-<Base title="Work" description="Projects by Yash Lohiya: machine learning and software.">
-  <div class="container">
-    <div class="page-head">
-      <p class="crumb"><a href="/">Home</a> / Work</p>
-      <h1 class="rise">Selected work.</h1>
-      <p class="lede rise" style="--d:.08s">Machine learning and software I've built, each with the number that matters most.</p>
-    </div>
-    <Projects projects={featured} level={2} />
-    <section class="section" style="padding-bottom:2rem">
-      <div class="section-head"><div><p class="label"><span class="idx">02</span>Also built</p><h2>Smaller projects. <span>Fully tested.</span></h2></div></div>
-      <MoreList projects={more} />
-    </section>
-  </div>
-</Base>
+<Redirect to="/#work" label="Work" />

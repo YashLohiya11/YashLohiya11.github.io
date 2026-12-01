@@ -1,7 +1,7 @@
 // Cursor spotlight for every card (styles in base.css, "Card spotlight").
 // Only runs on devices with a real pointer, and only while a card is hovered:
 // no scroll listeners and no animation loop.
-const CARDS = '.proj, .more a, .toolkit, .contact-card, .graph, .stats, .next-proj, .cv, .cv-kv div';
+const CARDS = '.proj, .more a, .toolkit, .contact-card, .graph, .stats, .next-proj, .cv-card, .now-panel, .cv-kv div';
 
 export function startSpotlight() {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;

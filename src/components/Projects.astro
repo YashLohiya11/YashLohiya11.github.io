@@ -12,7 +12,7 @@ const fig = { 'iot-fingerprinting': 'fig. packet timing per device', 'tkgc-revie
   {projects.map((p, i) => {
     const d = p.data;
     return (
-      <article class="proj reveal">
+      <article class="proj reveal" id={p.id}>
         <div class="proj-text">
           <div class="proj-meta">
             <span class="label"><span class="idx">{String(i + 1).padStart(2, '0')}</span>{kind[d.kind]}</span>
