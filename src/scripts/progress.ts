@@ -12,6 +12,11 @@ export function startProgress() {
   if (secs.length < 2) return;
   const bar = document.querySelector<HTMLElement>('.progress i');
   const fill = document.querySelector<HTMLElement>('.rail-line i');
+  const line = document.querySelector<HTMLElement>('.rail-line');
+  const head = document.querySelector<HTMLElement>('.rail-head');
+  const pct = document.querySelector<HTMLElement>('[data-pct]');
+  let lineH = 0;
+  let lastPct = -1;
   const railLinks = [...document.querySelectorAll<HTMLElement>('.rail a[data-sec]')];
   const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-links a[data-sec]')];
   const pill = document.querySelector<HTMLElement>('.nav-pill');
@@ -34,6 +39,7 @@ export function startProgress() {
       return Math.min(max, Math.max(0, top - vh * 0.35));
     });
     for (let i = 1; i < anchors.length; i++) anchors[i] = Math.max(anchors[i], anchors[i - 1]);
+    lineH = line?.offsetHeight ?? 0;
     update();
   };
 
@@ -76,7 +82,11 @@ export function startProgress() {
       const span = anchors[i + 1] - anchors[i];
       if (span > 0) pos += (y - anchors[i]) / span;
     }
-    if (fill) fill.style.transform = `scaleY(${(pos / (anchors.length - 1)).toFixed(4)})`;
+    const f = pos / (anchors.length - 1);
+    if (fill) fill.style.transform = `scaleY(${f.toFixed(4)})`;
+    if (head) head.style.transform = `translateY(${(f * lineH).toFixed(1)}px)`;
+    const p = Math.round((y / max) * 100);
+    if (pct && p !== lastPct) { lastPct = p; pct.textContent = String(p); }
     setActive(i);
   };
 
