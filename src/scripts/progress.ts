@@ -1,8 +1,10 @@
+import { startRail } from './rail';
+
 // Scroll progress for the one-page site.
 //
 // Drives three things from one passive scroll listener, at most once a frame:
 //  - the thin bar under the header (overall progress, scaleX),
-//  - the section rail on wide screens (fills node to node, scaleY),
+//  - the constellation navigator on wide screens (src/scripts/rail.ts),
 //  - which section is current (nav pill, rail nodes, the label on phones).
 // Section positions are measured only on load and when the layout changes,
 // so a scroll frame does no layout reads, just two transform writes.
@@ -11,13 +13,7 @@ export function startProgress() {
   const secs = [...document.querySelectorAll<HTMLElement>('[data-section]')];
   if (secs.length < 2) return;
   const bar = document.querySelector<HTMLElement>('.progress i');
-  const fill = document.querySelector<HTMLElement>('.rail-line i');
-  const line = document.querySelector<HTMLElement>('.rail-line');
-  const head = document.querySelector<HTMLElement>('.rail-head');
-  const pct = document.querySelector<HTMLElement>('[data-pct]');
-  let lineH = 0;
-  let lastPct = -1;
-  const railLinks = [...document.querySelectorAll<HTMLElement>('.rail a[data-sec]')];
+  const rail = startRail();
   const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-links a[data-sec]')];
   const pill = document.querySelector<HTMLElement>('.nav-pill');
   const where = document.querySelector<HTMLElement>('[data-where]');
@@ -39,7 +35,6 @@ export function startProgress() {
       return Math.min(max, Math.max(0, top - vh * 0.35));
     });
     for (let i = 1; i < anchors.length; i++) anchors[i] = Math.max(anchors[i], anchors[i - 1]);
-    lineH = line?.offsetHeight ?? 0;
     update();
   };
 
@@ -57,7 +52,7 @@ export function startProgress() {
     if (i === active) return;
     active = i;
     const id = secs[i].id;
-    railLinks.forEach((a, j) => { a.classList.toggle('on', j <= i); a.classList.toggle('now', j === i); });
+    rail?.active(i);
     let lit: HTMLElement | undefined;
     navLinks.forEach((a) => {
       const on = a.dataset.sec === id;
@@ -82,11 +77,7 @@ export function startProgress() {
       const span = anchors[i + 1] - anchors[i];
       if (span > 0) pos += (y - anchors[i]) / span;
     }
-    const f = pos / (anchors.length - 1);
-    if (fill) fill.style.transform = `scaleY(${f.toFixed(4)})`;
-    if (head) head.style.transform = `translateY(${(f * lineH).toFixed(1)}px)`;
-    const p = Math.round((y / max) * 100);
-    if (pct && p !== lastPct) { lastPct = p; pct.textContent = String(p); }
+    rail?.frame(pos);
     setActive(i);
   };
 

@@ -1,17 +1,36 @@
 ---
-// Section progress rail on wide screens, on the left: one node per section,
-// joined by a line that fills as you scroll, with a glowing head riding the
-// fill (driven by src/scripts/progress.ts).
+// Constellation navigator (wide screens, left edge). Each section is a star;
+// scrolling draws the constellation from star to star, the current star
+// flares, and its name decodes into place beside it. Driven by
+// src/scripts/rail.ts from the scroll loop in src/scripts/progress.ts.
 import { sections } from '../data/site';
+
+const W = 48;
+const H = 372;
+const xs = [12, 36, 15, 38, 20];
+const pts = sections.map((_, i) => ({ x: xs[i % xs.length], y: 14 + (i * (H - 28)) / (sections.length - 1) }));
+const d = 'M' + pts.map((p) => `${p.x} ${p.y}`).join(' L');
 ---
-<nav class="rail" aria-label="Sections">
-  <div class="rail-track">
-  <span class="rail-line" aria-hidden="true"><i></i><b class="rail-head"></b></span>
-  <ol>
+<nav class="rail" aria-label="Sections" data-pts={JSON.stringify(pts)}>
+  <div class="c-map" style={`width:${W}px;height:${H}px`}>
+    <svg class="c-lines" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">
+      <defs>
+        <linearGradient id="c-grad" x1="0" y1="0" x2="0" y2={H} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ff9350" />
+          <stop offset="1" stop-color="#f2cb4c" />
+        </linearGradient>
+      </defs>
+      <path class="c-base" d={d} pathLength="1" />
+      <path class="c-prog" d={d} pathLength="1" />
+    </svg>
+    <span class="c-head" aria-hidden="true"></span>
     {sections.map((s, i) => (
-      <li style={`--i:${i}`}><a href={`#${s.id}`} data-sec={s.id} class={i === 0 ? 'on now' : undefined}><span class="rd" aria-hidden="true"></span><span class="rl">{s.label}</span></a></li>
+      <a class={`star${i === 0 ? ' on now' : ''}`} href={`#${s.id}`} data-sec={s.id} style={`--x:${pts[i].x}px;--y:${pts[i].y}px;--i:${i}`} aria-label={s.label}>
+        <span class="flare" aria-hidden="true"></span>
+        <span class="core" aria-hidden="true"></span>
+        <span class="tip" aria-hidden="true">{s.label}</span>
+      </a>
     ))}
-  </ol>
   </div>
-  <p class="rail-pct" aria-hidden="true"><span data-pct>0</span>%</p>
+  <p class="c-label" aria-hidden="true"><span class="c-idx" data-idx>00</span><span class="c-name" data-name>{sections[0].label}</span></p>
 </nav>
