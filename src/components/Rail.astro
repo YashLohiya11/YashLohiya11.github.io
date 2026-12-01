@@ -1,7 +1,9 @@
 ---
 // Constellation navigator (wide screens, left edge). Each section is a star;
-// scrolling draws the constellation from star to star, the current star
-// flares, and its name decodes into place beside it. Driven by
+// scrolling draws the constellation from star to star with a comet whose
+// tail stretches with scroll speed. The star you arrive at sends out a
+// shockwave, flares and gains an orbiting moon, and its name decodes into
+// place beside it. Hover a star for a preview of that section. Driven by
 // src/scripts/rail.ts from the scroll loop in src/scripts/progress.ts.
 import { sections } from '../data/site';
 
@@ -22,13 +24,17 @@ const d = 'M' + pts.map((p) => `${p.x} ${p.y}`).join(' L');
       </defs>
       <path class="c-base" d={d} pathLength="1" />
       <path class="c-prog" d={d} pathLength="1" />
+      <path class="c-tail" d={d} pathLength="1" />
+      <path class="c-core" d={d} pathLength="1" />
     </svg>
     <span class="c-head" aria-hidden="true"></span>
     {sections.map((s, i) => (
       <a class={`star${i === 0 ? ' on now' : ''}`} href={`#${s.id}`} data-sec={s.id} style={`--x:${pts[i].x}px;--y:${pts[i].y}px;--i:${i}`} aria-label={s.label}>
+        <span class="orbit" aria-hidden="true"><span class="sat"></span></span>
+        <span class="wave" aria-hidden="true"></span>
         <span class="flare" aria-hidden="true"></span>
         <span class="core" aria-hidden="true"></span>
-        <span class="tip" aria-hidden="true">{s.label}</span>
+        <span class="tip" aria-hidden="true"><b><i>{String(i).padStart(2, '0')}</i>{s.label}</b><span>{s.hint}</span></span>
       </a>
     ))}
   </div>
