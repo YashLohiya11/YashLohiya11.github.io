@@ -256,18 +256,6 @@ main > .section { padding-block: clamp(5rem, 10vw, 8rem) 0; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes pop { to { opacity: 1; } }
 
-/* ---------- Facts row ---------- */
-.facts { margin-top: clamp(3.5rem, 7vw, 5rem); display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
-.facts > div { padding: 1.5rem 1.25rem 1.4rem 0; display: grid; gap: .25rem; }
-.facts > div + div { padding-left: 1.25rem; border-left: 1px solid var(--line); }
-.facts .n { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-.facts .l { font: .74rem var(--mono); color: var(--muted); letter-spacing: .02em; }
-@media (max-width: 40rem) {
-  .facts { grid-template-columns: 1fr 1fr; }
-  .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
-}
-
 /* ---------- Featured projects ---------- */
 .projects { display: grid; gap: 1.25rem; }
 .proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .3s; }
