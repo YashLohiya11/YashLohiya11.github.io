@@ -512,6 +512,36 @@ main > .section { padding-block: clamp(5rem, 10vw, 8rem) 0; }
 ::-webkit-scrollbar-corner { background: var(--bg); }
 @supports (-moz-appearance: none) { html { scrollbar-color: var(--accent) var(--bg); scrollbar-width: thin; } }
 
+/* ---------- Custom scrollbar (home page, desktop) ----------
+   src/scripts/scrollbar.ts replaces the native bar on the home page when a
+   mouse or trackpad is used: a hairline track with a mark per section, a
+   tangerine to gold thumb, and a label that rides with the thumb while you
+   scroll. Touch screens and the other pages keep the styled native bar. */
+html.has-sbar { scrollbar-width: none; }
+html.has-sbar::-webkit-scrollbar { display: none; }
+.sbar { position: fixed; z-index: 60; right: 0; top: 4.75rem; bottom: .75rem; width: 32px; }
+.sbar-track { position: absolute; inset: 0; cursor: pointer; }
+.sbar-track::before { content: ""; position: absolute; right: 9px; top: 0; bottom: 0; width: 1px; background: linear-gradient(transparent, var(--line-2) 6%, var(--line-2) 94%, transparent); transition: background .3s; }
+.sbar:hover .sbar-track::before { background: linear-gradient(transparent, #3a3a40 6%, #3a3a40 94%, transparent); }
+/* Section marks: short ticks on the track; their name shows on hover. */
+.sbar-mark { position: absolute; right: 15px; top: 0; width: 14px; height: 12px; margin-top: -6px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sbar-mark::before { content: ""; position: absolute; right: 0; top: 50%; width: 6px; height: 1px; background: var(--muted); transition: width .3s var(--ease), background .3s; }
+.sbar-mark.past::before { background: var(--ochre); }
+.sbar-mark.now::before { width: 10px; background: var(--accent); }
+.sbar-mark span { position: absolute; right: 20px; top: 50%; translate: 0 -50%; white-space: nowrap; font: 500 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); padding: .25rem .5rem; border-radius: 6px; background: var(--paper); box-shadow: 0 0 0 1px var(--line-2); opacity: 0; transform: translateX(4px); transition: opacity .2s, transform .25s var(--ease); pointer-events: none; }
+.sbar-mark:hover span { opacity: 1; transform: none; }
+.sbar-mark:hover::before { width: 12px; background: var(--ink); }
+/* Thumb */
+.sbar-thumb { position: absolute; right: 6px; top: 0; width: 7px; border-radius: 99px; background: linear-gradient(var(--accent), var(--ochre)); box-shadow: 0 0 0 1px rgba(255,255,255,.06) inset, 0 0 14px rgba(255,147,80,.25); cursor: grab; will-change: transform; transition: width .2s var(--ease), right .2s var(--ease), box-shadow .3s; }
+.sbar:hover .sbar-thumb, .sbar.dragging .sbar-thumb { width: 9px; right: 5px; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 0 18px rgba(255,147,80,.45); }
+.sbar.dragging .sbar-thumb { cursor: grabbing; }
+/* The label riding with the thumb. */
+.sbar-tag { position: absolute; right: 26px; top: 50%; translate: 0 -50%; display: inline-flex; align-items: baseline; gap: .5rem; white-space: nowrap; padding: .35rem .65rem; border-radius: 8px; background: color-mix(in srgb, var(--paper) 94%, transparent); box-shadow: 0 0 0 1px var(--line-2), 0 8px 24px rgba(0,0,0,.45); font: 500 .8rem var(--sans); color: var(--ink); opacity: 0; transform: translateX(6px); transition: opacity .35s, transform .4s var(--ease); pointer-events: none; }
+.sbar-tag b { font: 500 .68rem var(--mono); color: var(--accent); }
+.sbar-tag i { font-style: normal; letter-spacing: -.01em; }
+.sbar.moving .sbar-tag, .sbar:hover .sbar-tag, .sbar.dragging .sbar-tag { opacity: 1; transform: none; }
+.sbar:has(.sbar-mark:hover) .sbar-tag { opacity: 0; }
+
 /* ---------- Rendering budget ----------
    Cards are contained so a change inside one never relays the page. The
    sections themselves render normally: the header links jump to them,

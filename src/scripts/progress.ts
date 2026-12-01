@@ -1,8 +1,11 @@
+import { startScrollbar } from './scrollbar';
+
 // Scroll progress for the one-page site.
 //
 // Drives two things from one passive scroll listener, at most once a frame:
 //  - the thin bar under the header (overall progress, scaleX),
-//  - which section is current (nav pill, the label on phones).
+//  - which section is current (nav pill, the label on phones),
+//  - the custom scrollbar on desktop (src/scripts/scrollbar.ts).
 // Section positions are measured only on load and when the layout changes,
 // so a scroll frame does no layout reads, just two transform writes.
 
@@ -14,6 +17,7 @@ export function startProgress() {
   const pill = document.querySelector<HTMLElement>('.nav-pill');
   const where = document.querySelector<HTMLElement>('[data-where]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sbar = startScrollbar(secs.map((el, i) => ({ label: el.dataset.section ?? '', index: i, id: el.id })));
 
   let anchors: number[] = [];
   let max = 1;
@@ -31,6 +35,7 @@ export function startProgress() {
       return Math.min(max, Math.max(0, top - vh * 0.35));
     });
     for (let i = 1; i < anchors.length; i++) anchors[i] = Math.max(anchors[i], anchors[i - 1]);
+    sbar?.measure(anchors, max);
     update();
   };
 
@@ -67,12 +72,9 @@ export function startProgress() {
     // Which gap between anchors are we in, and how far through it?
     let i = 0;
     while (i < anchors.length - 1 && y >= anchors[i + 1] - 1) i++;
-    let pos = i;
-    if (i < anchors.length - 1) {
-      const span = anchors[i + 1] - anchors[i];
-      if (span > 0) pos += (y - anchors[i]) / span;
-    }
     setActive(i);
+    sbar?.active(i);
+    sbar?.update(y);
   };
 
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
