@@ -29,11 +29,11 @@ export const education = {
     'Data Structures and Algorithms',
     'Design and Analysis of Algorithms',
     'Object-Oriented Programming',
-    'Theory of Computation',
     'Database Systems',
-    'Computer Networks',
     'Operating Systems',
+    'Computer Networks',
     'Computer Architecture',
+    'Theory of Computation',
   ],
 };
 
@@ -41,43 +41,49 @@ export const education = {
 // project pages that use the skill, so the site can link skill -> proof.
 export const skills: { group: string; items: { name: string; projects?: string[] }[] }[] = [
   {
-    group: 'Programming languages',
+    group: 'Languages',
     items: [
-      { name: 'Python', projects: ['tkgc-review', 'iot-fingerprinting'] },
-      { name: 'JavaScript', projects: ['ai-chat-exporter'] },
-      { name: 'C' },
-      { name: 'C++' },
+      { name: 'Python', projects: ['iot-fingerprinting'] },
+      { name: 'C++', projects: ['dsa-library'] },
       { name: 'Java' },
+      { name: 'C' },
+      { name: 'JavaScript', projects: ['ai-chat-exporter'] },
       { name: 'SQL' },
       { name: 'HTML' },
       { name: 'CSS' },
     ],
   },
   {
-    group: 'Machine learning',
+    group: 'ML and data',
     items: [
       { name: 'PyTorch', projects: ['iot-fingerprinting'] },
       { name: 'Scikit-Learn', projects: ['iot-fingerprinting'] },
       { name: 'NumPy' },
       { name: 'Pandas' },
+      { name: 'PyWavelets', projects: ['iot-fingerprinting'] },
       { name: 'Streamlit' },
+    ],
+  },
+  {
+    group: 'ML concepts',
+    items: [
+      { name: 'Supervised classification', projects: ['iot-fingerprinting'] },
+      { name: 'Variational Autoencoders', projects: ['iot-fingerprinting'] },
+      { name: 'Open-set and anomaly detection', projects: ['iot-fingerprinting'] },
+      { name: 'Feature engineering', projects: ['iot-fingerprinting'] },
+      { name: 'Knowledge graphs', projects: ['tkgc-review'] },
+      { name: 'Generative AI' },
     ],
   },
   {
     group: 'Web and tools',
     items: [
-      { name: 'Node.js', projects: ['ai-chat-exporter'] },
       { name: 'React.js' },
+      { name: 'Node.js', projects: ['ai-chat-exporter'] },
+      { name: 'WebExtensions API', projects: ['ai-chat-exporter'] },
       { name: 'Git and GitHub', projects: ['ai-chat-exporter'] },
+      { name: 'GitHub Actions', projects: ['ai-chat-exporter'] },
       { name: 'VS Code' },
-    ],
-  },
-  {
-    group: 'CS fundamentals',
-    items: [
-      { name: 'Object-oriented design' },
-      { name: 'Complexity analysis' },
-      { name: 'Memory management' },
     ],
   },
 ];

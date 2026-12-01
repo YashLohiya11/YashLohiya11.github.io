@@ -11,6 +11,18 @@ const isHome = Astro.url.pathname === '/';
 const ogImage = new URL('/og.png', Astro.site);
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · CS student, AI & ML`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Structured data so search engines can tie the name to this site and profiles.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: Astro.site?.href,
+  jobTitle: profile.role,
+  description: profile.pitch,
+  address: { '@type': 'PostalAddress', addressLocality: 'Vellore', addressCountry: 'IN' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Vellore Institute of Technology' },
+  sameAs: [profile.links.github, profile.links.linkedin],
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -38,6 +50,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:image" content={ogImage} />
     <link rel="sitemap" href="/sitemap.xml" />
     {noindex && <meta name="robots" content="noindex" />}
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

@@ -5,7 +5,7 @@ kind: research
 status: ongoing
 method: Survey across 6 benchmarks
 result: "MRR, Hits@K"
-stack: [Python, Literature review]
+stack: [Literature review, Knowledge graphs, MRR and Hits@K]
 headline: { value: "6", label: "benchmark datasets compared" }
 metrics:
   - { label: Benchmark datasets, value: "6" }

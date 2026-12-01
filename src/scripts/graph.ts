@@ -137,8 +137,12 @@ export function startGraph(svg: SVGSVGElement) {
   for (const n of nodes) {
     n.el.addEventListener('pointerenter', () => { if (!drag) focus(n.id); });
     n.el.addEventListener('pointerleave', () => { if (!drag) focus(null); });
-    n.el.addEventListener('focusin', () => focus(n.id));
-    n.el.addEventListener('focusout', () => focus(null));
+    // Focus listeners go on the project links only: Chromium makes any SVG
+    // element with a focus listener a tab stop, which put every skill dot in
+    // the keyboard order.
+    const link = n.el.querySelector('a');
+    link?.addEventListener('focus', () => focus(n.id));
+    link?.addEventListener('blur', () => focus(null));
     n.el.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
       const p = toLocal(e);

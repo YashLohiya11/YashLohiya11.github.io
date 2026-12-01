@@ -28,9 +28,8 @@ export const nodes: GraphNode[] = [
 ];
 
 export const edges: [string, string][] = [
-  ['me', 'iot'], ['me', 'tkgc'], ['me', 'chat'], ['me', 'vit'],
-  ['vit', 'oci'],
+  ['me', 'iot'], ['me', 'tkgc'], ['me', 'chat'], ['me', 'vit'], ['me', 'oci'],
   ['iot', 'python'], ['iot', 'pytorch'], ['iot', 'sklearn'], ['iot', 'vae'],
-  ['tkgc', 'python'], ['tkgc', 'kg'],
+  ['tkgc', 'kg'],
   ['chat', 'js'], ['chat', 'node'],
 ];
