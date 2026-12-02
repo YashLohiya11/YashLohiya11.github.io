@@ -1,0 +1,88 @@
+---
+// "The 30-second brief": a one-screen summary for recruiters and
+// interviewers, opened from the header button (or yourl/#brief).
+// A native <dialog>, so focus, Escape and the backdrop come for free.
+import { getCollection } from 'astro:content';
+import { profile, education, certifications, brief } from '../data/site';
+import '../styles/brief.css';
+
+const featured = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+const cert = certifications[0];
+---
+<dialog id="brief" class="brief" aria-labelledby="brief-h">
+  <div class="brief-in">
+    <div class="brief-timer" aria-hidden="true"><i></i></div>
+    <div class="brief-top">
+      <p class="label"><span class="idx">00:30</span>The brief</p>
+      <p class="brief-read" aria-hidden="true"><span class="r-on">Reading time, about 30 seconds</span><span class="r-done">That's everything. Thanks for reading.</span></p>
+      <button type="button" class="brief-x" data-brief-close aria-label="Close the brief">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+      </button>
+    </div>
+
+    <div class="brief-body">
+      <div class="brief-hero b-it" style="--d:.06s">
+        <h2 id="brief-h" tabindex="-1">{profile.name}</h2>
+        <p>{brief.intro}</p>
+        <p class="brief-avail"><i aria-hidden="true"></i>Open to ML &amp; SWE internships, summer 2027</p>
+      </div>
+
+      <dl class="brief-facts b-it" style="--d:.12s">
+        <div><dt>Degree</dt><dd>B.Tech CSE, VIT Vellore</dd></div>
+        <div><dt>CGPA</dt><dd>{education.cgpa}<small> / 10</small></dd></div>
+        <div><dt>Graduating</dt><dd>{education.expected}</dd></div>
+        <div><dt>Certified</dt><dd><a href={cert.url} target="_blank" rel="noopener">Oracle OCI Generative AI Professional <span aria-hidden="true">↗</span></a></dd></div>
+      </dl>
+
+      <section class="brief-work-wrap b-it" style="--d:.1s" aria-labelledby="bw-h">
+        <h3 class="brief-h3" id="bw-h">Best work</h3>
+        <ol class="brief-work">
+          {featured.map((p, i) => {
+            const b = brief.projects[p.id];
+            return (
+              <li class="b-it" style={`--d:${0.16 + i * 0.07}s`}>
+                <span class="bw-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div class="bw-body">
+                  <h4>{p.data.title}{p.data.status === 'ongoing' && <span class="bw-tag">In progress</span>}</h4>
+                  <p>{b?.line ?? p.data.summary}</p>
+                  <p class="bw-links">
+                    <a href={`/work/${p.id}/`}>Case study <span aria-hidden="true">→</span></a>
+                    {p.data.link && <a href={p.data.link} target="_blank" rel="noopener">Firefox Add-ons <span aria-hidden="true">↗</span></a>}
+                    {p.data.repo && <a href={p.data.repo} target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>}
+                  </p>
+                </div>
+                {b && <p class="bw-stat"><b>{b.stat}</b><small>{b.statLabel}</small></p>}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section class="brief-skills b-it" style="--d:.18s" aria-labelledby="bs-h">
+        <h3 class="brief-h3" id="bs-h">Core skills</h3>
+        <ul class="tags">{brief.skills.map((s) => <li>{s}</li>)}</ul>
+      </section>
+
+      <section class="brief-next b-it" style="--d:.24s" aria-labelledby="bn-h">
+        <h3 class="brief-h3" id="bn-h">Next step</h3>
+        <div class="brief-actions">
+          <a class="btn primary" href={profile.resumePdf} download>Resume PDF <span class="arr down" aria-hidden="true">↓</span></a>
+          <a class="btn" href={`mailto:${profile.email}`}>Email me</a>
+          <button type="button" class="copy-btn" data-copy={profile.email} aria-label={`Copy email address, ${profile.email}`}>Copy email</button>
+        </div>
+        <p class="brief-links">
+          <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href={profile.links.github} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="/#work" data-brief-close>Read the full page <span aria-hidden="true">↓</span></a>
+        </p>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { startBrief } from '../scripts/brief';
+  startBrief();
+</script>
