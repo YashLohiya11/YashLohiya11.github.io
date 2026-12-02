@@ -3,6 +3,7 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
+import Brief from '../components/Brief.astro';
 import { profile } from '../data/site';
 
 interface Props { title?: string; description?: string; contact?: boolean; noindex?: boolean; }
@@ -62,6 +63,7 @@ const person = {
     </main>
     {contact && <Contact idx={isHome ? '04' : undefined} />}
     <Footer />
+    <Brief />
     <script>
       import '../scripts/motion';
       import { startSky } from '../scripts/sky';

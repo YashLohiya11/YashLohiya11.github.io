@@ -1,0 +1,214 @@
+/* ------------------------------------------------------------------
+   "The 30-second brief": the header button and its dialog.
+   Motion is event-driven only (hover, open, close, one intro sweep), so
+   nothing here runs while the page sits idle.
+   ------------------------------------------------------------------ */
+
+@property --bb-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* ---------- Header button: a small stopwatch, half full = 30 s ---------- */
+.brief-btn {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; gap: .5rem;
+  height: 2.5rem; padding: 0 .95rem 0 .6rem; margin-left: .4rem;
+  border: 1px solid var(--line-2); border-radius: 99px;
+  background: rgba(14,14,16,.72); color: var(--ink-2);
+  font: 500 .9rem var(--sans); letter-spacing: -.005em; white-space: nowrap;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: color .25s, border-color .25s, background .25s, transform .2s var(--ease);
+}
+.brief-btn:hover, .brief-btn:focus-visible { color: var(--ink); border-color: transparent; background: #121214; }
+.brief-btn:active { transform: scale(.97); }
+.brief-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* A comet of light runs once around the rim on hover. */
+.brief-btn::before {
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--bb-a), transparent 0 52%, rgba(95,211,162,.55) 70%, var(--ochre) 86%, var(--accent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .3s;
+}
+.brief-btn:hover::before, .brief-btn:focus-visible::before { opacity: 1; animation: bb-orbit 1.1s var(--ease) both; }
+.brief-btn.intro:not(:hover)::before { animation: bb-intro 1.6s var(--ease) both; }
+@keyframes bb-orbit { from { --bb-a: 0deg; } to { --bb-a: 360deg; } }
+@keyframes bb-intro { 0% { --bb-a: 0deg; opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { --bb-a: 360deg; opacity: 0; } }
+
+.bb-dial { width: 18px; height: 18px; flex: none; overflow: visible; fill: none; stroke-linecap: round; }
+.bb-crown { stroke: var(--faint); stroke-width: 1.6; }
+.bb-track { stroke: var(--line-2); stroke-width: 2; }
+.bb-arc {
+  stroke: var(--accent); stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 50;
+  transform: rotate(-90deg); transform-origin: 12px 13.5px;
+}
+.bb-hand { stroke: var(--ink); stroke-width: 1.7; transform: rotate(180deg); transform-origin: 12px 13.5px; }
+.bb-pin { fill: var(--ink); }
+.brief-btn:hover .bb-arc, .brief-btn:focus-visible .bb-arc, .brief-btn.intro .bb-arc { animation: bb-fill .95s var(--ease) both; }
+.brief-btn:hover .bb-hand, .brief-btn:focus-visible .bb-hand, .brief-btn.intro .bb-hand { animation: bb-sweep .95s var(--ease) both; }
+.brief-btn:hover .bb-arc { stroke: var(--ochre); transition: stroke .6s .5s; }
+@keyframes bb-fill { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 50; } }
+@keyframes bb-sweep { from { transform: rotate(0deg); } to { transform: rotate(180deg); } }
+.bb-s { display: none; font: 500 .78rem var(--mono); letter-spacing: .02em; }
+
+/* Narrower screens show "30s"; the full name stays for screen readers. */
+@media (max-width: 64rem) {
+  .bb-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bb-s { display: inline; }
+}
+@media (max-width: 40rem) {
+  .brief-btn { height: 2.75rem; padding: 0 .75rem 0 .55rem; margin-left: 0; gap: .4rem; }
+}
+@media (max-width: 22.5rem) {
+  .brief-btn { width: 2.5rem; padding: 0; justify-content: center; }
+  .bb-s { display: none; }
+}
+
+/* ---------- Dialog ---------- */
+html.brief-open { overflow: hidden; }
+.brief {
+  --pad: clamp(1.25rem, 3.6vw, 2.5rem);
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: clamp(.6rem, 3vh, 2rem) clamp(.6rem, 3vw, 2rem);
+  border: 0; background: transparent; color: var(--ink); overflow: hidden;
+}
+.brief[open] { display: grid; place-items: center; }
+.brief::backdrop { background: rgba(3,3,4,.82); }
+.brief-in {
+  position: relative; width: min(100%, 68rem); max-height: 100%; overflow: auto; overscroll-behavior: contain;
+  padding: 0 var(--pad) var(--pad);
+  border: 1px solid var(--line-2); border-radius: 24px;
+  background: radial-gradient(90% 55% at 100% 0%, rgba(255,147,80,.075), transparent 62%), var(--card);
+  box-shadow: 0 40px 120px -30px rgba(0,0,0,.95);
+  scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+}
+
+/* Two columns on wide screens so the whole brief fits one screen:
+   who / facts / skills / next step on the left, best work on the right. */
+.brief-body {
+  display: grid; gap: 0 clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+  grid-template-areas: "hero work" "facts work" "skills work" "next work" ". work";
+  grid-template-rows: auto auto auto auto 1fr;
+}
+.brief-hero { grid-area: hero; } .brief-facts { grid-area: facts; } .brief-work-wrap { grid-area: work; }
+.brief-skills { grid-area: skills; } .brief-next { grid-area: next; }
+.brief-work-wrap .brief-h3 { margin-top: .3rem; }
+
+/* The 30-second hairline. */
+.brief-timer { position: sticky; top: 0; z-index: 2; height: 2px; margin: 0 calc(-1 * var(--pad)); background: var(--line); }
+.brief-timer i { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--green), var(--ochre) 60%, var(--accent)); }
+.brief[open] .brief-timer i { animation: b-timer 30s linear .4s both; }
+@keyframes b-timer { to { transform: scaleX(1); } }
+
+.brief-top { display: flex; align-items: center; gap: 1rem; padding: calc(var(--pad) * .5) 0 calc(var(--pad) * .35); }
+.brief-top .label { flex: none; }
+.brief-read { margin: 0 0 0 auto; font: .72rem var(--mono); letter-spacing: .02em; color: var(--faint); text-align: right; }
+.brief-read .r-done { display: none; color: var(--green); }
+.brief.done .r-on { display: none; } .brief.done .r-done { display: inline; }
+.brief-x { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.6rem; border: 1px solid transparent; border-radius: 99px; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, transform .3s var(--ease); }
+.brief-x svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.brief-x:hover { color: var(--ink); border-color: var(--line-2); transform: rotate(90deg); }
+.brief-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.brief-hero h2 { margin: 0; font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.brief-hero h2:focus { outline: none; }
+.brief-hero > p { margin: .8rem 0 0; max-width: 42rem; color: var(--ink-2); font-size: clamp(1rem, 1.6vw, 1.12rem); line-height: 1.55; }
+.brief-avail { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1rem !important; padding: .35rem .8rem .35rem .6rem; border: 1px solid var(--line-2); border-radius: 99px; font: .76rem var(--mono) !important; color: var(--ink) !important; }
+.brief-avail i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+
+.brief-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 1.4rem 0 0; border-block: 1px solid var(--line); }
+.brief-facts div { padding: .75rem .9rem .75rem 0; min-width: 0; }
+.brief-facts div:nth-child(even) { padding-left: .9rem; border-left: 1px solid var(--line); }
+.brief-facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+.brief-facts dt { font: 500 .66rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.brief-facts dd { margin: .3rem 0 0; font-weight: 500; font-size: .98rem; color: var(--ink); }
+.brief-facts dd small { color: var(--faint); font-weight: 400; }
+.brief-facts dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; transition: text-decoration-color .2s, color .2s; }
+.brief-facts dd a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+.brief-h3 { margin: 1.4rem 0 .2rem; font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.brief-work { list-style: none; margin: 0; padding: 0; }
+.brief-work li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: start; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+.brief-work li:last-child { border-bottom: 0; }
+.bw-n { font: 500 .78rem var(--mono); color: var(--accent); padding-top: .25rem; }
+.bw-body h4 { margin: 0; font-size: 1.06rem; font-weight: 600; letter-spacing: -.015em; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+.bw-tag { font: 500 .66rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ochre); padding: .15rem .45rem; border: 1px solid rgba(242,203,76,.3); border-radius: 99px; }
+.bw-body > p { margin: .3rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.bw-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-top: .3rem !important; }
+.bw-links a { display: inline-flex; align-items: center; gap: .3rem; min-height: 2rem; font-size: .86rem; font-weight: 500; color: var(--ink-2); transition: color .2s; }
+.bw-links a:hover { color: var(--accent); }
+.bw-stat { margin: 0; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.bw-stat b { font-size: 1.65rem; font-weight: 600; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bw-stat small { font: .68rem var(--mono); letter-spacing: .02em; color: var(--faint); margin-top: .2rem; }
+
+.brief-skills .tags, .brief-actions { margin-top: .7rem; }
+.brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.brief-actions .btn { height: 2.6rem; }
+.brief-actions .copy-btn { min-height: 2.6rem; }
+.brief-links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; margin: .8rem 0 0; }
+.brief-links a { display: inline-flex; align-items: center; gap: .3rem; min-height: 2rem; font-size: .88rem; font-weight: 500; color: var(--ink-2); transition: color .2s; }
+.brief-links a:hover { color: var(--accent); }
+.brief-links .mail { font: .82rem var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.brief .copy-btn { border-color: var(--line-2); color: var(--muted); }
+.brief .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+/* Open: the card lifts in, then its parts rise in order. Close: a quick fade. */
+.brief[open]::backdrop { animation: b-fade .35s ease both; }
+.brief[open] .brief-in { animation: b-in .5s var(--ease) both; }
+.brief[open] .b-it { animation: b-rise .6s var(--ease) both; animation-delay: var(--d, 0s); }
+.brief.closing .brief-in { animation: b-out .18s ease-in both; }
+.brief.closing::backdrop { animation: b-fade .18s ease-in reverse both; }
+@keyframes b-fade { from { opacity: 0; } }
+@keyframes b-in { from { opacity: 0; transform: translateY(14px) scale(.975); } }
+@keyframes b-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes b-out { to { opacity: 0; transform: translateY(8px) scale(.985); } }
+
+@media (max-width: 58rem) {
+  .brief-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "facts" "work" "skills" "next"; grid-template-rows: none; }
+  .brief-work-wrap .brief-h3 { margin-top: 1.4rem; }
+}
+@media (max-width: 44rem) {
+  .brief-avail { font-size: .7rem !important; }
+  .brief-hero > p { font-size: .97rem; }
+  .brief-facts dd { font-size: .9rem; }
+  .brief-facts div { padding-block: .6rem; }
+  .brief-in { border-radius: 18px; }
+  .brief-read { display: none; }
+  .brief-top .label { margin-right: auto; }
+  .brief-work li { grid-template-columns: 1.8rem minmax(0, 1fr); gap: 0 .6rem; }
+  .bw-stat { grid-column: 2; grid-row: 1; flex-direction: row; align-items: baseline; gap: .5rem; text-align: left; margin-bottom: .2rem; }
+  .bw-stat b { font-size: 1.35rem; }
+  .bw-body { grid-column: 2; grid-row: 2; }
+  .bw-n { grid-row: 1 / 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief-btn::before, .bb-arc, .bb-hand, .brief-x { animation: none !important; transition: none !important; }
+  .brief-btn:hover::before, .brief-btn:focus-visible::before { opacity: 1; }
+  .brief[open]::backdrop, .brief[open] .brief-in, .brief[open] .b-it, .brief.closing .brief-in { animation: none !important; }
+  .brief-timer { display: none; }
+  .brief-read .r-on { display: inline !important; } .brief-read .r-done { display: none !important; }
+}
+
+/* Very narrow phones: the dial alone, and the section name in the brand
+   gives way so the header stays on one line. */
+@media (max-width: 22.5rem) {
+  .brand .where { display: none !important; }
+}
+@media (max-width: 40rem) { .brief-btn { height: 2.5rem; } }
+
+/* Short laptop screens (e.g. 1280×720): tighten so it still fits one screen. */
+@media (min-width: 58.01rem) and (max-height: 50rem) {
+  .brief-hero h2 { font-size: 2.4rem; }
+  .brief-hero > p { font-size: .98rem; margin-top: .6rem; }
+  .brief-avail { margin-top: .7rem !important; }
+  .brief-facts { margin-top: 1rem; }
+  .brief-facts div { padding-block: .55rem; }
+  .brief-h3 { margin-top: 1rem; }
+  .brief-work li { padding: .7rem 0; }
+  .bw-body > p { font-size: .87rem; }
+  .bw-links a { min-height: 1.8rem; }
+  .brief-skills .tags li { font-size: .7rem; }
+  .brief { padding-block: .75rem; }
+  .brief-top { padding-block: .9rem .5rem; }
+  .brief-links { margin-top: .5rem; }
+}

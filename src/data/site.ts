@@ -131,3 +131,29 @@ export const nav = [
   { href: '/#about', label: 'About' },
   { href: '/#resume', label: 'Resume' },
 ];
+
+// The 30-second brief: one screen for a recruiter or interviewer who won't
+// read the whole page. Every line here is on the resume; keep it that way.
+export const brief = {
+  intro:
+    'Computer Science student at VIT Vellore, focused on AI and ML. I train models on messy, real data and ship the software around them.',
+  // Featured projects, in the site's order. `stat` is the one number to remember.
+  projects: {
+    'iot-fingerprinting': {
+      line: 'Names smart-home devices from the timing of their encrypted traffic alone. Random Forest classifiers reach 0.99 macro-F1, and a VAE flags devices it has never seen with a 0.9% false-positive rate.',
+      stat: '99.3%',
+      statLabel: 'test accuracy',
+    },
+    'tkgc-review': {
+      line: 'Co-authoring a review paper on temporal knowledge graph completion, comparing recent models on MRR and Hits@K across six benchmark datasets.',
+      stat: '6',
+      statLabel: 'benchmarks',
+    },
+    'ai-chat-exporter': {
+      line: 'A Firefox extension people install. Exports Claude, ChatGPT and Gemini chats, images and files included, to PDF, Word, ZIP or Markdown. Zero runtime dependencies, with CI on every push.',
+      stat: 'v1.3.1',
+      statLabel: 'live on Firefox',
+    },
+  } as Record<string, { line: string; stat: string; statLabel: string }>,
+  skills: ['Python', 'PyTorch', 'Scikit-Learn', 'NumPy', 'Pandas', 'VAEs', 'Open-set detection', 'Feature engineering', 'JavaScript', 'Node.js', 'C++', 'SQL', 'GitHub Actions'],
+};
