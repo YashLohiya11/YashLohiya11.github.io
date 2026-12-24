@@ -1,38 +1,41 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import Visual from './Visual.astro';
-interface Props { projects: CollectionEntry<'projects'>[]; level?: 2 | 3; }
-const { projects, level = 3 } = Astro.props;
-const H = level === 2 ? 'h2' : 'h3';
-const kind = { research: 'Research', ml: 'Machine learning', software: 'Software' } as const;
-const status = { ongoing: 'In progress', shipped: 'Shipped', complete: 'Complete' } as const;
-const fig = { 'iot-fingerprinting': 'fig. packet timing per device', 'tkgc-review': 'fig. predicting a missing link at t4', 'ai-chat-exporter': 'fig. one chat, four formats' } as Record<string, string>;
+// The featured projects on the home page.
+import { demoLink, type Project } from '../lib/projects';
+import Ext from './Ext.astro';
+import Title from './Title.astro';
+import PacketTimeline from './figures/PacketTimeline.astro';
+import ExporterShots from './figures/ExporterShots.astro';
+import MissingLink from './figures/MissingLink.astro';
+import StreamingPreview from './figures/StreamingPreview.astro';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
 ---
 <div class="projects">
-  {projects.map((p, i) => {
-    const d = p.data;
-    return (
-      <article class="proj reveal" id={p.id}>
-        <div class="proj-text">
-          <div class="proj-meta">
-            <span class="label"><span class="idx">{String(i + 1).padStart(2, '0')}</span>{kind[d.kind]}</span>
-            <span class="label">{status[d.status]}</span>
-          </div>
-          <H class="proj-title"><a href={`/work/${p.id}/`}>{d.title}</a></H>
-          <p>{d.summary}</p>
-          <ul class="tags" aria-label="Stack">{d.stack.map((s) => <li>{s}</li>)}</ul>
-          <div class="metric"><span class="n" data-count={d.headline.value}>{d.headline.value}</span><span class="l">{d.headline.label}</span></div>
-          <div class="proj-links">
-            <a class="link" href={`/work/${p.id}/`}>Case study <span aria-hidden="true">→</span></a>
-            {d.repo && <a class="link" href={d.repo}>Code <span aria-hidden="true">↗</span></a>}
-            {d.link && <a class="link" href={d.link}>Get it on Firefox <span aria-hidden="true">↗</span></a>}
-          </div>
+  {projects.map((p) => ({ id: p.id, data: p.data, demo: demoLink(p) })).map(({ id, data: d, demo }) => (
+    <article class="proj reveal" id={id}>
+      <div class="proj-text">
+        <p class="proj-meta"><span>{d.technical}</span><span>{d.when}</span></p>
+        <h3 class="proj-title"><a href={`/work/${id}/`}><Title text={d.title} /></a></h3>
+        <p class="proj-sum">{d.summary}</p>
+        {d.stats.length > 0 && (
+          <dl class="proj-stats">
+            {d.stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+          </dl>
+        )}
+        <p class="proj-stack">{d.stack.join(', ')}</p>
+        <div class="proj-links">
+          <a class="link" href={`/work/${id}/`} aria-label={`Case study: ${d.title}`}>Case study <span aria-hidden="true">→</span></a>
+          {demo && <a class="link" href={demo}>Try the demo</a>}
+          {d.firefox && <Ext class="link" href={d.firefox}>Get it on Firefox <span aria-hidden="true">↗</span></Ext>}
+          {d.code && <Ext class="link" href={d.code}>Code <span aria-hidden="true">↗</span></Ext>}
         </div>
-        <div class="proj-vis">
-          {fig[p.id] && <span class="tag">{fig[p.id]}</span>}
-          <Visual id={p.id} />
-        </div>
-      </article>
-    );
-  })}
+      </div>
+      <div class="proj-vis">
+        {id === 'video-streaming' && <StreamingPreview />}
+        {id === 'iot-fingerprinting' && <PacketTimeline />}
+        {id === 'ai-chat-exporter' && <ExporterShots />}
+        {id === 'tkgc-review' && <MissingLink />}
+      </div>
+    </article>
+  ))}
 </div>

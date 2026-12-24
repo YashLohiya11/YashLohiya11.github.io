@@ -1,0 +1,6 @@
+---
+// A project title. Words with a hyphen ("smart-home") never break across lines.
+interface Props { text: string }
+const words = Astro.props.text.split(' ');
+---
+{words.map((w, i) => <>{i > 0 && ' '}{w.includes('-') ? <span class="nw">{w}</span> : w}</>)}

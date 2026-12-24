@@ -1,0 +1,23 @@
+---
+// Real output: the extension's own code ran on a sample chat, and these are
+// screenshots of its panel and of the page it turns into a PDF.
+import { Picture } from 'astro:assets';
+import pdf from '../../assets/shots/exporter-pdf.png';
+import panel from '../../assets/shots/exporter-panel.png';
+import Figure from './Figure.astro';
+interface Props { framed?: boolean }
+const { framed = false } = Astro.props;
+---
+<Figure framed={framed} caption="The export panel, and a sample chat after exporting it to PDF.">
+  <div class="shots">
+    <Picture class="shot-pdf" src={pdf} formats={['avif', 'webp']} widths={[420, 720, 1000]} sizes="(max-width: 56rem) 70vw, 420px" alt="A chat about Dijkstra's algorithm exported to PDF, with the uploaded graph image, a table and a code block kept" />
+    <Picture class="shot-panel" src={panel} formats={['avif', 'webp']} widths={[258, 516]} sizes="(max-width: 56rem) 40vw, 230px" alt="The export panel with PDF, Word, ZIP, Markdown and Options" />
+  </div>
+</Figure>
+
+<style is:global>
+  .shots { position: relative; width: 100%; aspect-ratio: 520 / 400; overflow: hidden; border-radius: 10px; }
+  .shots picture { display: contents; }
+  .shot-pdf { position: absolute; right: 0; top: 0; width: 67%; height: auto; border-radius: 8px 8px 0 0; }
+  .shot-panel { position: absolute; left: 0; bottom: 7%; width: 35%; height: auto; border-radius: 10px; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .55)); }
+</style>

@@ -1,0 +1,34 @@
+---
+// Final test scores, from results/test/summary.csv in the abr-rl repo.
+import Figure from './Figure.astro';
+const rows = [
+  { name: 'Planner (RobustMPC)', score: 0.947 },
+  { name: 'My agent', score: 0.917, mine: true },
+  { name: 'Speed-based', score: 0.775 },
+  { name: 'Buffer-based', score: 0.64 },
+  { name: 'My first agent (Q-learning)', score: 0.58 },
+];
+const best = 1.203;
+---
+<Figure framed caption={`Average score per chunk over 84 test videos. Higher is better. A player that knew the future could reach about ${best.toFixed(2)}, the full width here. My agent's score is the average of three separately trained copies.`}>
+  <dl class="scores">
+    {rows.map((r) => (
+      <div class:list={[{ mine: r.mine }]}>
+        <dt>{r.name}</dt>
+        <dd><i style={`width:${((r.score / best) * 100).toFixed(1)}%`}></i><b>{r.score.toFixed(2)}</b></dd>
+      </div>
+    ))}
+  </dl>
+</Figure>
+
+<style>
+  .scores { width: 100%; margin: 0; display: grid; gap: .55rem; }
+  .scores div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); align-items: center; gap: .9rem; }
+  .scores dt { font-size: .92rem; line-height: 1.3; color: var(--ink-2); }
+  .scores dd { margin: 0; display: flex; align-items: center; gap: .6rem; border-left: 1px solid var(--line-2); padding-right: 2.6rem; }
+  .scores i { flex: none; height: 18px; border-radius: 0 4px 4px 0; background: #5d5c58; }
+  .scores b { margin-right: -2.6rem; font-size: .95rem; font-weight: 500; color: var(--ink-2); }
+  .mine i { background: var(--accent); }
+  .mine dt, .mine b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 34rem) { .scores { gap: .8rem; } .scores div { grid-template-columns: minmax(0, 1fr); gap: .25rem; } }
+</style>

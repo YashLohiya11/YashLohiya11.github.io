@@ -1,10 +1,9 @@
 // Plain sitemap for search engines, built from the pages and projects.
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { getProjects } from '../lib/projects';
 
 export const GET: APIRoute = async ({ site }) => {
-  const projects = await getCollection('projects');
-  const paths = ['/', ...projects.map((p) => `/work/${p.id}/`)];
+  const paths = ['/', ...(await getProjects()).map((p) => `/work/${p.id}/`)];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((p) => `  <url><loc>${new URL(p, site)}</loc></url>`).join('\n')}

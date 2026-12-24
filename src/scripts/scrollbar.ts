@@ -22,7 +22,7 @@ export function startScrollbar(secs: Sec[]) {
   bar.setAttribute('aria-hidden', 'true');
   bar.innerHTML =
     '<div class="sbar-track"></div>' +
-    secs.map((s, i) => `<button type="button" tabindex="-1" class="sbar-mark" data-i="${i}"><span>${String(s.index).padStart(2, '0')}&nbsp; ${s.label}</span></button>`).join('') +
+    secs.map((s, i) => `<button type="button" tabindex="-1" class="sbar-mark" data-i="${i}"><span>${s.label}</span></button>`).join('') +
     '<div class="sbar-thumb"><span class="sbar-tag"><b></b><i></i></span></div>';
   document.body.append(bar);
   root.classList.add('has-sbar');
@@ -62,7 +62,7 @@ export function startScrollbar(secs: Sec[]) {
     if (i === current) return;
     current = i;
     marks.forEach((el, j) => { el.classList.toggle('now', j === i); el.classList.toggle('past', j < i); });
-    tagNum.textContent = String(secs[i].index).padStart(2, '0');
+    tagNum.textContent = i ? String(secs[i].index).padStart(2, '0') : '';
     tagName.textContent = secs[i].label;
     if (!reduce && current >= 0) thumb.animate([{ filter: 'brightness(1.6)' }, { filter: 'none' }], { duration: 500, easing: 'ease-out' });
   };

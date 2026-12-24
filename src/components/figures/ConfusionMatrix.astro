@@ -1,0 +1,45 @@
+---
+// Results of the plain-statistics random forest on the 1,067 test windows.
+// Source: src/classifier.py in the iot-fingerprinting repo.
+import Figure from './Figure.astro';
+const names = ['Echo', 'Motion sensor', 'Hue', 'Camera', 'Plug'];
+const counts = [
+  [199, 1, 2, 2, 0],
+  [0, 422, 1, 0, 0],
+  [0, 0, 242, 0, 0],
+  [0, 0, 1, 188, 0],
+  [0, 0, 0, 0, 9],
+];
+const total = counts.flat().reduce((a, b) => a + b, 0);
+---
+<Figure framed caption={`Plain statistics on ${total.toLocaleString('en-US')} test windows. Each row is a real device, each column what the model called it. Only 7 fall outside the diagonal.`}>
+  <div class="cm-scroll">
+    <table class="cm">
+      <thead>
+        <tr><td></td>{names.map((n) => <th scope="col">{n}</th>)}</tr>
+      </thead>
+      <tbody>
+        {counts.map((row, i) => (
+          <tr>
+            <th scope="row">{names[i]}</th>
+            {row.map((n, j) => <td class:list={[i === j ? 'hit' : n > 0 ? 'miss' : 'none']}>{n}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Figure>
+
+<style>
+  .cm-scroll { width: 100%; }
+  .cm { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  .cm th { font-weight: 400; font-size: .82rem; color: var(--muted); padding: .25rem .2rem; line-height: 1.25; }
+  .cm thead th { vertical-align: bottom; text-align: center; }
+  .cm tbody th { text-align: right; padding-right: .6rem; }
+  .cm td { height: 2.7rem; text-align: center; border-radius: 5px; font-size: .95rem; border: 0; padding: 0; }
+  .cm thead td { height: auto; }
+  .cm .hit { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .cm .miss { background: rgba(255, 147, 80, .2); color: var(--ink); }
+  .cm .none { background: var(--bg); color: var(--faint); }
+  @media (max-width: 34rem) { .cm th { font-size: .75rem; } .cm td { height: 2.3rem; font-size: .88rem; } .cm tbody th { padding-right: .35rem; } }
+</style>

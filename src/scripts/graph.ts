@@ -134,6 +134,27 @@ export function startGraph(svg: SVGSVGElement) {
     return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
   };
   let drag: { n: N; dx: number; dy: number; moved: number; sx: number; sy: number } | null = null;
+  // Moves are followed on the window. Capturing the pointer on the node instead
+  // would redirect the click to it, and the link inside would never open.
+  const move = (e: PointerEvent) => {
+    if (!drag) return;
+    const { n } = drag;
+    drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy));
+    if (drag.moved < 4) return;
+    const p = toLocal(e);
+    n.x = p.x + drag.dx; n.y = p.y + drag.dy; n.ax = n.x; n.ay = n.y;
+    heat(0.6);
+  };
+  const end = () => {
+    if (!drag) return;
+    const { n, moved } = drag;
+    n.pinned = false; n.el.classList.remove('dragging');
+    n.el.dataset.moved = moved >= 4 ? '1' : '';
+    drag = null; heat(0.5);
+    removeEventListener('pointermove', move);
+  };
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
   for (const n of nodes) {
     n.el.addEventListener('pointerenter', () => { if (!drag) focus(n.id); });
     n.el.addEventListener('pointerleave', () => { if (!drag) focus(null); });
@@ -147,25 +168,12 @@ export function startGraph(svg: SVGSVGElement) {
       if (e.button !== 0) return;
       const p = toLocal(e);
       drag = { n, dx: n.x - p.x, dy: n.y - p.y, moved: 0, sx: e.clientX, sy: e.clientY };
-      n.pinned = true; n.el.setPointerCapture(e.pointerId); n.el.classList.add('dragging');
+      n.pinned = true; n.el.classList.add('dragging');
       focus(n.id);
+      addEventListener('pointermove', move);
     });
-    n.el.addEventListener('pointermove', (e) => {
-      if (!drag || drag.n !== n) return;
-      drag.moved = Math.max(drag.moved, Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy));
-      if (drag.moved < 4) return;
-      const p = toLocal(e);
-      n.x = p.x + drag.dx; n.y = p.y + drag.dy; n.ax = n.x; n.ay = n.y;
-      heat(0.6);
-    });
-    const end = () => {
-      if (!drag || drag.n !== n) return;
-      n.pinned = false; n.el.classList.remove('dragging');
-      n.el.dataset.moved = drag.moved >= 4 ? '1' : '';
-      drag = null; heat(0.5);
-    };
-    n.el.addEventListener('pointerup', end);
-    n.el.addEventListener('pointercancel', end);
+    // Links are draggable by default, which would cancel our own dragging.
+    n.el.addEventListener('dragstart', (e) => e.preventDefault());
     n.el.addEventListener('click', (e) => { if (n.el.dataset.moved) { e.preventDefault(); n.el.dataset.moved = ''; } });
   }
 }

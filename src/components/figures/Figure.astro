@@ -1,0 +1,10 @@
+---
+// Frame and caption shared by the figures. On a project card (framed off) the
+// card is the frame, so only the drawing and its caption are rendered.
+interface Props { framed?: boolean; caption: string }
+const { framed = false, caption } = Astro.props;
+---
+<figure class:list={['fig', { framed }]}>
+  <div class="fig-body"><slot /></div>
+  <figcaption>{caption}</figcaption>
+</figure>

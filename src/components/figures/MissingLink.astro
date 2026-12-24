@@ -1,0 +1,35 @@
+---
+// The prediction task, drawn: facts up to t3 are known, the link at t4 is the question.
+import Figure from './Figure.astro';
+interface Props { framed?: boolean }
+const { framed = false } = Astro.props;
+const nodes = [
+  { x: 60, y: 62 }, { x: 178, y: 40 }, { x: 118, y: 158 },
+  { x: 300, y: 78, q: true }, { x: 244, y: 170, q: true },
+];
+const known = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [1, 4]];
+---
+<Figure framed={framed} caption="The task: given the facts up to t3, which link appears at t4?">
+  <svg class="kg" viewBox="0 0 360 260" role="img" aria-label="Five linked points on a timeline from t1 to t4. The link at t4 is missing and marked with a question mark.">
+    {known.map(([a, b]) => <line class="kg-e" x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y} />)}
+    <line class="kg-q" x1="300" y1="78" x2="244" y2="170" />
+    {nodes.map((n) => <circle class:list={['kg-n', { q: n.q }]} cx={n.x} cy={n.y} r="9" />)}
+    <text class="kg-ask" x="288" y="138">?</text>
+    <line class="kg-axis" x1="40" y1="222" x2="320" y2="222" />
+    {['t1', 't2', 't3', 't4'].map((t, i) => (
+      <g><circle class:list={['kg-t', { q: i === 3 }]} cx={40 + i * 93.3} cy="222" r="4.5" /><text class:list={['kg-l', { q: i === 3 }]} x={40 + i * 93.3} y="246">{t}</text></g>
+    ))}
+  </svg>
+</Figure>
+
+<style>
+  .kg { width: min(100%, 26rem); height: auto; margin-inline: auto; }
+  .kg-e { stroke: var(--faint); stroke-width: 1.5; }
+  .kg-q { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 5; }
+  .kg-n { fill: var(--ink-2); }
+  .kg-n.q { fill: var(--accent); }
+  .kg-ask { fill: var(--accent); font: 600 22px var(--sans); }
+  .kg-axis { stroke: var(--line-2); stroke-width: 1.5; }
+  .kg-t { fill: var(--faint); } .kg-t.q { fill: var(--accent); }
+  .kg-l { fill: var(--ink-2); font: 500 14px var(--mono); text-anchor: middle; } .kg-l.q { fill: var(--accent); }
+</style>

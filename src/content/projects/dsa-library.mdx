@@ -1,0 +1,43 @@
+---
+title: Data structures and algorithms library in C++
+technical: DSA Code Library
+summary: Seven header files, written from scratch, with an AVL tree, a hash map, shortest paths, sorting and searching. Every one is tested.
+when: Solo project · Aug 2026
+stack: [C++17, Make]
+facts:
+  - { label: My part, value: "All of it" }
+  - { label: Use, value: "Copy one header into your project. Nothing to build or link." }
+  - { label: Checks, value: "A test for every module, and no compiler warnings" }
+code: https://github.com/YashLohiya11/Portfolio-Projects/tree/main/DSA-Code-Library
+order: 10
+---
+
+## What's in it
+
+| Header | What it does | Cost |
+| --- | --- | --- |
+| AVL tree | A search tree that rebalances itself after every insert and remove | O(log n) |
+| Hash map | Chains entries that collide, and grows once it is 75% full | O(1) on average |
+| Stack, queue | A growing array and a linked list | O(1) |
+| Graph | Dijkstra's shortest paths with the route, and Prim's minimum spanning tree | O(E log V) |
+| Sorting | Quicksort, merge sort and heapsort | O(n log n) on average |
+| Searching | Linear and binary search | O(n) and O(log n) |
+
+## Using it
+
+```cpp
+#include "Graph.hpp"
+
+Graph city(5);
+city.addEdge(0, 1, 4);
+city.addEdge(0, 2, 1);
+city.addEdge(2, 1, 2);
+city.addEdge(1, 3, 5);
+
+auto distance = city.dijkstra(0);          // distance[3] is 8
+auto route = city.shortestPath(0, 3);      // 0, 2, 1, 3
+```
+
+## Limits
+
+The containers are templates. The tree works with any type that can be compared, and the hash map with any key C++ can hash. The graph is simpler: its vertices and weights are whole numbers.

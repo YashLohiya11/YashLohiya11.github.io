@@ -1,16 +1,26 @@
 ---
+import fs from 'node:fs';
 import '../styles/base.css';
+import '../styles/print.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 import Brief from '../components/Brief.astro';
-import { profile } from '../data/site';
+import { profile, goatcounter } from '../data/site';
 
-interface Props { title?: string; description?: string; contact?: boolean; noindex?: boolean; }
-const { title, description = profile.pitch, contact = true, noindex = false } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  // Name of the share image in public/og/ (without .png). Falls back to og.png.
+  image?: string;
+  contact?: boolean;
+  noindex?: boolean;
+}
+const { title, description = profile.pitch, image, contact = false, noindex = false } = Astro.props;
 const isHome = Astro.url.pathname === '/';
-const ogImage = new URL('/og.png', Astro.site);
-const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · CS student, AI & ML`;
+const og = image && fs.existsSync(`public/og/${image}.png`) ? `/og/${image}.png` : '/og.png';
+const ogImage = new URL(og, Astro.site);
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name}, machine learning and software`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Structured data so search engines can tie the name to this site and profiles.
 const person = {
@@ -18,11 +28,11 @@ const person = {
   '@type': 'Person',
   name: profile.name,
   url: Astro.site?.href,
-  jobTitle: profile.role,
+  jobTitle: 'Computer Science student',
   description: profile.pitch,
   address: { '@type': 'PostalAddress', addressLocality: 'Vellore', addressCountry: 'IN' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Vellore Institute of Technology' },
-  sameAs: [profile.links.github, profile.links.linkedin],
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Vellore Institute of Technology' },
+  sameAs: Object.values(profile.links),
 };
 ---
 <!doctype html>
@@ -33,9 +43,10 @@ const person = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#050506" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#050506" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050506" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -44,16 +55,15 @@ const person = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
+    <meta property="og:image:alt" content={title ?? `${profile.name}, ${profile.role}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
     <link rel="sitemap" href="/sitemap.xml" />
     {noindex && <meta name="robots" content="noindex" />}
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    <noscript><style is:inline>.brief-btn, .copy-btn, .menu-btn { display: none !important; }</style></noscript>
+    {goatcounter && <script is:inline async data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
   </head>
-  <body>
+  <body class={isHome ? 'home' : 'inner'}>
     <a class="skip" href="#main">Skip to content</a>
     <canvas class="sky" aria-hidden="true"></canvas>
     <Header />
@@ -61,7 +71,7 @@ const person = {
     <main id="main">
       <slot />
     </main>
-    {contact && <Contact idx={isHome ? '04' : undefined} />}
+    {contact && <Contact />}
     <Footer />
     <Brief />
     <script>

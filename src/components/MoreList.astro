@@ -1,18 +1,25 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-interface Props { projects: CollectionEntry<'projects'>[]; }
+// The smaller projects on the home page.
+import { demoLink, type Project } from '../lib/projects';
+import Ext from './Ext.astro';
+import Title from './Title.astro';
+interface Props { projects: Project[] }
 const { projects } = Astro.props;
 ---
 <ul class="more">
-  {projects.map((p, i) => (
-    <li class="reveal" id={p.id} style={`--d:${i * 0.08}s`}>
-      <a href={`/work/${p.id}/`}>
-        <span class="n">{p.data.headline.value}</span>
-        <span class="nl">{p.data.headline.label}</span>
-        <span class="t">{p.data.title}</span>
-        <span class="s">{p.data.summary}</span>
-        <span class="st"><span>{p.data.stack.join(' · ')}</span><span aria-hidden="true">→</span></span>
-      </a>
+  {projects.map((p) => ({ id: p.id, data: p.data, demo: demoLink(p) })).map(({ id, data: d, demo }, i) => (
+    <li class="reveal" id={id} style={`--d:${i * 0.08}s`}>
+      <article class="more-card">
+        <p class="more-when">{d.when}</p>
+        <h4><a href={`/work/${id}/`}><Title text={d.title} /></a></h4>
+        <p class="more-sum">{d.summary}</p>
+        <p class="more-stack">{d.stack.join(', ')}</p>
+        <div class="proj-links">
+          <a class="link" href={`/work/${id}/`} aria-label={`Case study: ${d.title}`}>Case study <span aria-hidden="true">→</span></a>
+          {demo && <a class="link" href={demo}>Try it</a>}
+          {d.code && <Ext class="link" href={d.code}>Code <span aria-hidden="true">↗</span></Ext>}
+        </div>
+      </article>
     </li>
   ))}
 </ul>

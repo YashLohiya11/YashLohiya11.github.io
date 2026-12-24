@@ -2,3 +2,9 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+# Resume: the phone number and LaTeX's own files stay out of this public repository.
+resume/phone.tex
+resume/*.aux
+resume/*.log
+resume/*.out
+resume/*.pdf

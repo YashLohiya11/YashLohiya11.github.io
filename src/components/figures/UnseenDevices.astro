@@ -1,0 +1,31 @@
+---
+// How much of each device's traffic the detector flagged as "never seen".
+// Source: results/step8 and results/step9 in the iot-fingerprinting repo.
+import Figure from './Figure.astro';
+const rows = [
+  { name: 'Smart plug, hidden from training', of: '66 of 66 windows', share: 100, unseen: true },
+  { name: 'Motion sensor, hidden from training', of: '95 of 2,942 windows', share: 3.2, unseen: true },
+  { name: 'Known devices, flagged by mistake', of: '10 of 1,058 windows', share: 0.9, unseen: false },
+];
+---
+<Figure framed caption="Share of windows the detector flagged as coming from a device it had never seen. The first two bars should be long and the last one short.">
+  <dl class="bars">
+    {rows.map((r) => (
+      <div class:list={['bar', { unseen: r.unseen }]}>
+        <dt>{r.name}<small>{r.of}</small></dt>
+        <dd><i style={`flex-basis:${r.share}%`}></i><b>{r.share}%</b></dd>
+      </div>
+    ))}
+  </dl>
+</Figure>
+
+<style>
+  .bars { width: 100%; margin: 0; display: grid; gap: 1.1rem; }
+  .bar dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: .92rem; color: var(--ink); }
+  .bar small { font-size: .82rem; color: var(--muted); }
+  /* The number sits at the end of its bar; a full bar leaves room for it. */
+  .bar dd { margin: .4rem 0 0; display: flex; align-items: center; gap: .6rem; border-left: 1px solid var(--line-2); }
+  .bar i { flex: 0 1 auto; height: 14px; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--faint); }
+  .unseen i { background: var(--accent); }
+  .bar b { flex: none; font-size: .95rem; font-weight: 600; }
+</style>

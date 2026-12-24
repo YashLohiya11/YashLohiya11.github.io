@@ -1,0 +1,67 @@
+---
+title: Recognising smart-home devices from encrypted traffic
+technical: Encrypted IoT device fingerprinting
+summary: Names five smart-home devices just from when their encrypted packets are sent. It also tries to spot devices it has never seen, and caught one of the two I tested.
+when: Course project · Sep 2026
+stack: [Python, PyTorch, scikit-learn, pandas, PyWavelets]
+stats:
+  - { value: "99.3%", label: "of traffic windows named correctly, five known devices" }
+  - { value: "1 of 2", label: "unseen devices caught" }
+facts:
+  - { label: My part, value: "All of it, from the data to the models. It was set as a team project in my Computer Networks course." }
+  - { label: Data, value: "UNSW-IoTraffic: five devices, three days, about 974,000 packets" }
+  - { label: Models, value: "Random forest and a variational autoencoder" }
+code: https://github.com/YashLohiya11/iot-fingerprinting
+featured: true
+order: 1
+---
+
+import PacketTimeline from '../../components/figures/PacketTimeline.astro';
+import ConfusionMatrix from '../../components/figures/ConfusionMatrix.astro';
+import UnseenDevices from '../../components/figures/UnseenDevices.astro';
+
+## The question
+
+Smart-home traffic is encrypted, so someone watching the network can't read what a device sends. They can still see *when* it sends. Is that enough to tell an Amazon Echo from a Samsung camera?
+
+<PacketTimeline framed />
+
+## The data
+
+I used [UNSW-IoTraffic](https://doi.org/10.5061/dryad.w0vt4b94b), a public dataset from UNSW Sydney, and took five devices over three days in November 2016. From each packet I kept the time, the size and the direction. The models only see the gaps between packets. Addresses are dropped, because they would give the answer away.
+
+The gaps are cut into windows of 128 packets, 7,606 in all. Windows from the same hour stay together in training, validation or testing, so a model is never tested on an hour it learned from.
+
+## Naming known devices
+
+Each window becomes a short list of numbers, and a random forest names the device. I compared two kinds of numbers: plain statistics about the gaps, such as their average and spread, and wavelet features, which describe the rhythm at several time scales.
+
+| What the model was given | Accuracy | Windows it got wrong |
+| --- | --- | --- |
+| Plain timing statistics | 99.3% | 7 of 1,067 |
+| Wavelet features | 93.4% | 70 of 1,067 |
+
+The simple statistics won clearly.
+
+<ConfusionMatrix />
+
+## Spotting a device it has never seen
+
+A classifier always answers with a name it knows, even for a brand-new device. So a second model, a variational autoencoder, learns what the known devices' traffic looks like and flags anything it can't reproduce well. To test it, I hid one device from training at a time and checked whether its traffic got flagged.
+
+<UnseenDevices />
+
+The smart plug was caught every time. It was also the easy case: 128 packets typically take it about an hour, while the other four take two to three and a half minutes.
+
+The motion sensor got past the detector. Its timing is too close to the others. I tried plain statistics in place of wavelets, which raised the share flagged to 14.3%, and smaller versions of the model, which lowered it. Neither fixed the problem.
+
+## The final engine
+
+The final version runs both models. The detector blocks a window or passes it on, and the classifier names what gets through. With the smart plug as the stranger and the other four devices known, it names 94.0% of the known windows correctly and wrongly blocks 0.9% of them.
+
+It uses the wavelet features even though plain statistics scored higher. Wavelets are supposed to hold up better when timing is disturbed, and that was the next experiment I had planned. I haven't run it yet, so for now they are the weaker choice.
+
+## What I'd do next
+
+- Hide each device in turn, and use more of the 27 in the dataset. Two hidden devices are too few to say how well the detector works.
+- Disturb the timing on purpose and see which features survive.

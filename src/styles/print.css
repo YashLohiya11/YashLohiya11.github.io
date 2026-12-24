@@ -1,0 +1,47 @@
+/* ------------------------------------------------------------------
+   Printing. The home page prints the 30-second brief on one sheet; a project
+   page prints its article. Black on white, no controls.
+   ------------------------------------------------------------------ */
+@media print {
+  @page { size: A4; margin: 16mm 17mm; }
+  :root {
+    --bg: #fff; --paper: #fff; --card: #fff; --ink: #000; --ink-2: #1f1f1f; --muted: #555; --faint: #666;
+    --line: #ccc; --line-2: #bbb; --accent: #b4490c; --accent-ink: #fff; --green: #000; --strip: #fff;
+    color-scheme: light;
+  }
+  html, body { background: #fff; font-size: 10.5pt; }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; }
+  .print-only { display: block; }
+  .skip, .sky, .sbar, .site-header, .site-footer { display: none !important; }
+
+  /* Home: only the brief. (body.home keeps these ahead of brief.css.) */
+  body.home > :not(.brief) { display: none !important; }
+  body.home .brief { position: static; display: block !important; height: auto; padding: 0; overflow: visible; }
+  body.home .brief-in { width: 100%; max-height: none; overflow: visible; padding: 0; border: 0; border-radius: 0; background: none; }
+  .brief-timer, .brief-top, .bw-links, .brief-actions, .brief-links, .brief-avail i { display: none !important; }
+  body.home .brief-body { display: block; }
+  body.home .brief-hero h2 { font-size: 26pt; }
+  body.home .brief-hero > p { max-width: none; font-size: 11.5pt; margin-top: 3mm; }
+  body.home .brief-facts { grid-template-columns: repeat(4, auto); margin-top: 6mm; }
+  body.home .brief-facts div { border: 0; padding: 2.5mm 4mm 2.5mm 0; }
+  body.home :is(.brief-work-wrap, .brief-skills, .brief-next) { margin-top: 6mm; }
+  body.home .brief-work li { padding: 3mm 0; break-inside: avoid; }
+  body.home .brief-work li > p { font-size: 11pt; }
+  body.home .brief a { text-decoration: none; color: #000; }
+
+  /* Project pages: the article, then stop. */
+  body.inner .brief, .case .actions, .case .back, .case-next { display: none !important; }
+  .case { width: 100%; padding: 0; }
+  .case-head h1 { font-size: 22pt; max-width: none; }
+  .case-body { display: block; }
+  .facts { border: 0; margin-bottom: 6mm; }
+  .facts div { display: grid; grid-template-columns: 30mm 1fr; padding: 1mm 0; border: 0; }
+  .facts dd { margin: 0; }
+  .prose { max-width: none; }
+  .prose h2 { break-after: avoid; margin-top: 7mm; font-size: 14pt; }
+  .prose a { text-decoration-color: #999; }
+  .prose pre { --astro-code-foreground: #000; --astro-code-token-comment: #555; --astro-code-token-punctuation: #444; --astro-code-token-keyword: #000; --astro-code-token-function: #000; --astro-code-token-constant: #000; --astro-code-token-string: #000; --astro-code-token-string-expression: #000; }
+  .fig, .prose table, .prose li { break-inside: avoid; }
+  .fig.framed { margin: 5mm 0; padding: 4mm; border-radius: 6px; }
+  .fig, .cm, .bars, .packets { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
