@@ -1,10 +1,9 @@
 // Single source of truth for personal details. Edit this file to update the
 // whole site. Keep every number here traceable to a repository or a profile.
 
-// The reinforcement-learning project (video streaming) stays off the site until
-// this is true. It switches on the project page, the live demo, the graph node,
-// the line in the brief and the skill.
-export const SHOW_STREAMING = false;
+// Set this to false to take the reinforcement-learning project (video streaming)
+// off the site: its page, live demo, graph node, line in the brief and skill.
+export const SHOW_STREAMING = true;
 
 export const profile = {
   name: 'Yash Lohiya',
