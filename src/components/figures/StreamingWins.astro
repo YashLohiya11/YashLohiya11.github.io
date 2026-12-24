@@ -1,0 +1,29 @@
+---
+// Agent minus speed-based method, per test recording. Computed from
+// results/test/per_video.csv in the abr-rl repo (mean of three trained agents).
+import Figure from './Figure.astro';
+const gaps = [0.487, 0.254, 0.241, 0.239, 0.217, 0.215, 0.213, 0.167, 0.144, 0.142, 0.14, 0.134, 0.111, 0.111, 0.102, 0.09, 0.074, 0.044, 0.037, -0.025, -0.056, -0.103];
+const wins = gaps.filter((g) => g > 0).length;
+const top = 0.5, low = 0.12;
+const zero = (top / (top + low)) * 100;
+---
+<Figure framed caption={`Score difference between my agent and the speed-based method on each of the ${gaps.length} test connections, sorted. Above the line the agent did better: ${wins} of ${gaps.length}.`}>
+  <div class="wins" role="img" aria-label={`The agent scored higher on ${wins} connections, by up to ${gaps[0].toFixed(2)}, and lower on ${gaps.length - wins}, by up to ${Math.abs(gaps[gaps.length - 1]).toFixed(2)}.`}>
+    <span class="zero" style={`top:${zero}%`}></span>
+    {gaps.map((g) => (
+      <span class="col">
+        <i class:list={[{ win: g > 0 }]} style={g > 0 ? `top:${zero - (g / top) * zero}%;bottom:${100 - zero}%` : `top:${zero}%;bottom:${100 - zero + (g / low) * (100 - zero)}%`}></i>
+      </span>
+    ))}
+  </div>
+  <p class="wins-ends"><span>Biggest gain, +{gaps[0].toFixed(2)}</span><span>Biggest loss, −{Math.abs(gaps[gaps.length - 1]).toFixed(2)}</span></p>
+</Figure>
+
+<style>
+  .wins { position: relative; display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: 0 clamp(2px, .8%, 6px); height: 190px; }
+  .col { position: relative; }
+  .col i { position: absolute; inset-inline: 0; background: #8d8b86; border-radius: 0 0 3px 3px; }
+  .col i.win { background: var(--accent); border-radius: 3px 3px 0 0; }
+  .zero { position: absolute; left: 0; right: 0; height: 1px; background: var(--faint); z-index: 1; }
+  .wins-ends { display: flex; justify-content: space-between; gap: 1rem; margin: .7rem 0 0; font-size: .85rem; color: var(--ink-2); }
+</style>

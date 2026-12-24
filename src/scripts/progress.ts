@@ -1,22 +1,17 @@
 import { startScrollbar } from './scrollbar';
 
-// Scroll progress for the one-page site.
-//
-// Drives two things from one passive scroll listener, at most once a frame:
-//  - the thin bar under the header (overall progress, scaleX),
-//  - which section is current (nav pill, the label on phones),
+// Where the reader is on the one-page site. One passive scroll listener, at
+// most once a frame, drives two things:
+//  - which section is current (the pill in the header),
 //  - the custom scrollbar on desktop (src/scripts/scrollbar.ts).
 // Section positions are measured only on load and when the layout changes,
-// so a scroll frame does no layout reads, just two transform writes.
+// so a scroll frame does no layout reads, just one transform write.
 
 export function startProgress() {
   const secs = [...document.querySelectorAll<HTMLElement>('[data-section]')];
   if (secs.length < 2) return;
-  const bar = document.querySelector<HTMLElement>('.progress i');
   const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-links a[data-sec]')];
   const pill = document.querySelector<HTMLElement>('.nav-pill');
-  const where = document.querySelector<HTMLElement>('[data-where]');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sbar = startScrollbar(secs.map((el, i) => ({ label: el.dataset.section ?? '', index: i, id: el.id })));
 
   let anchors: number[] = [];
@@ -59,16 +54,11 @@ export function startProgress() {
       if (on) { a.setAttribute('aria-current', 'true'); lit = a; } else a.removeAttribute('aria-current');
     });
     movePill(lit);
-    if (where) {
-      where.textContent = secs[i].dataset.section ?? '';
-      if (!reduce) where.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
-    }
   };
 
   const update = () => {
     queued = false;
     const y = Math.min(max, Math.max(0, scrollY));
-    if (bar) bar.style.transform = `scaleX(${(y / max).toFixed(4)})`;
     // Which gap between anchors are we in, and how far through it?
     let i = 0;
     while (i < anchors.length - 1 && y >= anchors[i + 1] - 1) i++;

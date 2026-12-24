@@ -1,14 +1,16 @@
 ---
 import { profile } from '../data/site';
+import Ext from './Ext.astro';
 ---
 <footer class="site-footer">
   <div class="container">
-    <span>© {new Date().getFullYear()} {profile.name} · {profile.location}</span>
+    <span>© {new Date().getFullYear()} {profile.name}, {profile.location}</span>
     <nav aria-label="Footer">
-      <a href={profile.links.github}>GitHub</a>
-      <a href={profile.links.linkedin}>LinkedIn</a>
-      <a href={profile.resumePdf}>Resume PDF</a>
-      <a href="/#top">Back to top ↑</a>
+      <Ext href={profile.links.github}>GitHub</Ext>
+      <Ext href={profile.links.linkedin}>LinkedIn</Ext>
+      <Ext href={profile.links.leetcode}>LeetCode</Ext>
+      <Ext href={profile.resumePdf}>Resume PDF</Ext>
+      <a href="#top">Back to top ↑</a>
     </nav>
   </div>
 </footer>

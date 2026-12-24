@@ -1,0 +1,6 @@
+---
+// Links written in the project pages: other sites open in a new tab.
+import Ext from './Ext.astro';
+const { href = '', ...rest } = Astro.props;
+---
+{/^https?:/.test(href) ? <Ext href={href} {...rest}><slot /></Ext> : <a href={href} {...rest}><slot /></a>}

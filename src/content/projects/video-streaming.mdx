@@ -1,0 +1,58 @@
+---
+title: An agent that picks video quality while you watch
+technical: Adaptive bitrate streaming with reinforcement learning
+summary: A video player has to guess how fast your connection will be. I trained an agent to make that choice, and it beat the common speed-based method on 19 of 22 connections it had never seen.
+when: Solo course project · Dec 2026
+stack: [Python, PyTorch, Stable-Baselines3, Gymnasium]
+stats:
+  - { value: "19 of 22", label: "unseen connections where it beat the speed-based method" }
+facts:
+  - { label: My part, value: "All of it, for my Reinforcement Learning course" }
+  - { label: Method, value: "DQN, a small neural network with 20,614 weights" }
+  - { label: Data, value: "Recorded 3G and home broadband speeds from Norway and the US" }
+  - { label: Tested on, value: "84 videos over 22 connections kept out of training" }
+code: https://github.com/YashLohiya11/abr-rl
+demo: "#demo"
+featured: true
+order: 0
+---
+
+import StreamingDemo from '../../components/figures/StreamingDemo.astro';
+import StreamingScores from '../../components/figures/StreamingScores.astro';
+import StreamingWins from '../../components/figures/StreamingWins.astro';
+
+## The problem
+
+Online video arrives in short pieces, and every piece exists in several qualities. Before each one, the player has to pick. Aim too high and the picture freezes while it loads. Aim too low and it looks worse than it had to.
+
+A common method looks at the last few download speeds and picks whatever would have fitted. I wanted to know if an agent could learn to do better by trial and error.
+
+<StreamingDemo />
+
+## How it learned
+
+Before every four-second piece, the agent sees 25 numbers. They cover the quality it chose last, how many seconds of video are stored up, the speed and duration of the last eight downloads, the size of the next piece at each quality, and how much of the video is left.
+
+After each choice it gets a score. Sharpness adds to it, every second of freezing takes away a lot, and every change in quality takes away a little. This is the standard score from research on the problem.
+
+It practised in a simulator I wrote, playing videos over 83 recorded connections. The learning method is DQN, from the Stable-Baselines3 library. My first attempt was a simpler method that stores its knowledge in a table (Q-learning). It did worse than the speed-based method, probably because its table has only 486 entries, too few to describe a changing connection.
+
+## Results
+
+The final test used 22 connections that were kept out of training and tuning.
+
+<StreamingScores />
+
+<StreamingWins />
+
+The agent beat the speed-based method on 19 of the 22, which is very unlikely to be luck (p = 0.00004). It came slightly behind RobustMPC, a planner from a research paper that checks every plan for the next five pieces before each choice. That gap is small enough that it could be luck (p = 0.07).
+
+## What it gets wrong
+
+- It changes quality about twice as often as the speed-based method, around 10 times a video instead of 5.
+- After a long outage it can jump straight to the top quality. The third example in the demo shows this.
+- It has only ever run in a simulator that replays recorded speeds. A real player on a live connection would be the next test.
+
+## Credits
+
+The speed recordings come from [HSDPA logs collected in Norway](https://doi.org/10.1145/2483977.2483991) and the FCC's Measuring Broadband America program, as packaged in [Pensieve-PPO](https://github.com/godka/Pensieve-PPO). The simulator follows the rules of [Pensieve](https://doi.org/10.1145/3098822.3098843) (Mao et al., SIGCOMM 2017), and I checked it against theirs piece by piece.

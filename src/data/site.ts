@@ -1,22 +1,35 @@
-// Single source of truth for personal details. Everything here comes from
-// Yash's resume (Nov 2026). Edit this file to update the whole site.
+// Single source of truth for personal details. Edit this file to update the
+// whole site. Keep every number here traceable to a repository or a profile.
+
+// The reinforcement-learning project (video streaming) stays off the site until
+// this is true. It switches on the project page, the live demo, the graph node,
+// the line in the brief and the skill.
+export const SHOW_STREAMING = false;
 
 export const profile = {
   name: 'Yash Lohiya',
-  role: 'Computer Science student, focused on AI and ML',
-  // Short description used for search results and link previews.
+  role: 'Computer Science student, machine learning and software',
+  // Used for search results and link previews.
   pitch:
-    'Computer Science student at VIT Vellore. I train machine learning models that work on messy, real data, and I ship the software around them.',
-  lookingFor: 'Open to ML and software engineering internships for summer 2027.',
+    'Computer Science student at VIT Vellore, India. I train and test machine learning models, and I publish a Firefox extension people use. Open to internships.',
   location: 'Vellore, India',
   email: 'yashlohiya75@gmail.com',
-  // Phone number deliberately left off the public site (default; ask Yash).
+  // The phone number stays off the public site and out of this repository.
   links: {
     github: 'https://github.com/YashLohiya11',
     linkedin: 'https://www.linkedin.com/in/yash-lohiya-343b0731b/',
+    leetcode: 'https://leetcode.com/u/YashLohiya/',
   },
   resumePdf: '/Yash-Lohiya-Resume.pdf',
-  resumeDrive: 'https://drive.google.com/file/d/1nGQhO-htyLFO1V40NBElGYhsw4mDJtHO/view',
+};
+
+export const looking = {
+  headline: 'Open to ML and software internships',
+  facts: [
+    { label: 'Available', value: 'Any month, including summer 2027' },
+    { label: 'Location', value: 'Can relocate, or work remotely' },
+    { label: 'Graduating', value: 'May 2028' },
+  ],
 };
 
 export const education = {
@@ -28,65 +41,69 @@ export const education = {
   coursework: [
     'Data Structures and Algorithms',
     'Design and Analysis of Algorithms',
-    'Object-Oriented Programming',
-    'Database Systems',
+    'Artificial Intelligence',
     'Operating Systems',
     'Computer Networks',
+    'Database Systems',
+    'Compiler Design',
+    'Object-Oriented Programming',
     'Computer Architecture',
     'Theory of Computation',
   ],
+  thisSemester: ['Machine Learning', 'Reinforcement Learning'],
 };
 
-// Grouped exactly as on the resume. `projects` lists the slugs of the
-// project pages that use the skill, so the site can link skill -> proof.
-export const skills: { group: string; items: { name: string; projects?: string[] }[] }[] = [
+// `projects` lists the pages that prove each skill, so the site can link skill
+// to proof. Only list a skill here if one of those projects really uses it;
+// everything else goes in `alsoStudied`.
+export type Skill = { name: string; projects: string[] };
+const iot = 'iot-fingerprinting', exporter = 'ai-chat-exporter', dsa = 'dsa-library', passcheck = 'password-validator', tkgc = 'tkgc-review', streaming = 'video-streaming';
+export const skills: { group: string; items: Skill[] }[] = [
   {
     group: 'Languages',
     items: [
-      { name: 'Python', projects: ['iot-fingerprinting'] },
-      { name: 'C++', projects: ['dsa-library'] },
-      { name: 'Java' },
-      { name: 'C' },
-      { name: 'JavaScript', projects: ['ai-chat-exporter'] },
-      { name: 'SQL' },
-      { name: 'HTML' },
-      { name: 'CSS' },
+      { name: 'Python', projects: [iot] },
+      { name: 'JavaScript', projects: [exporter] },
+      { name: 'C++', projects: [dsa] },
+      { name: 'HTML and CSS', projects: [passcheck] },
     ],
   },
   {
-    group: 'ML and data',
+    group: 'ML and data libraries',
     items: [
-      { name: 'PyTorch', projects: ['iot-fingerprinting'] },
-      { name: 'Scikit-Learn', projects: ['iot-fingerprinting'] },
-      { name: 'NumPy' },
-      { name: 'Pandas' },
-      { name: 'PyWavelets', projects: ['iot-fingerprinting'] },
-      { name: 'Streamlit' },
+      { name: 'PyTorch', projects: [iot] },
+      { name: 'scikit-learn', projects: [iot] },
+      { name: 'NumPy', projects: [iot] },
+      { name: 'pandas', projects: [iot] },
+      { name: 'Streamlit', projects: [iot] },
     ],
   },
   {
-    group: 'ML concepts',
+    group: 'Machine learning',
     items: [
-      { name: 'Supervised classification', projects: ['iot-fingerprinting'] },
-      { name: 'Variational Autoencoders', projects: ['iot-fingerprinting'] },
-      { name: 'Open-set and anomaly detection', projects: ['iot-fingerprinting'] },
-      { name: 'Feature engineering', projects: ['iot-fingerprinting'] },
-      { name: 'Knowledge graphs', projects: ['tkgc-review'] },
-      { name: 'Generative AI' },
+      { name: 'Classification', projects: [iot] },
+      { name: 'Feature engineering', projects: [iot] },
+      { name: 'Anomaly detection', projects: [iot] },
+      { name: 'Autoencoders (VAE)', projects: [iot] },
+      { name: 'Reinforcement learning', projects: [streaming] },
+      { name: 'Knowledge graphs', projects: [tkgc] },
     ],
   },
   {
     group: 'Web and tools',
     items: [
-      { name: 'React.js' },
-      { name: 'Node.js', projects: ['ai-chat-exporter'] },
-      { name: 'WebExtensions API', projects: ['ai-chat-exporter'] },
-      { name: 'Git and GitHub', projects: ['ai-chat-exporter'] },
-      { name: 'GitHub Actions', projects: ['ai-chat-exporter'] },
-      { name: 'VS Code' },
+      { name: 'Browser extensions', projects: [exporter] },
+      { name: 'Node.js', projects: [exporter] },
+      { name: 'GitHub Actions', projects: [exporter] },
+      { name: 'Git and GitHub', projects: [exporter] },
     ],
   },
 ];
+export const alsoStudied = ['Java', 'C', 'SQL', 'React', 'Generative AI'];
+// Short project names for the small tags beside each skill.
+export const shortNames: Record<string, string> = {
+  [iot]: 'Smart-home', [exporter]: 'Exporter', [dsa]: 'DSA', [passcheck]: 'Passcheck', [tkgc]: 'Review', [streaming]: 'Streaming',
+};
 
 export const certifications = [
   {
@@ -94,66 +111,45 @@ export const certifications = [
     issuer: 'Oracle University',
     date: 'July 2026',
     credentialId: '103494025OCI25GAIOCP',
+    covers: 'The exam covers how large language models work, building applications with Oracle\'s generative AI service, and agents that answer from your own documents (RAG).',
     url: 'https://catalog-education.oracle.com/apex/f?p=1010:2:111848949928720::::P2_AUTHCODE,P2_AUTH_KEY,P2_ARG_INVALID_CNT:dX286627Dn26L,gTDWM286555YRlc4544MmXX,0',
   },
 ];
 
-// /now page. Update this every month or so.
+// The "Right now" panel. Update it every month or so, date included.
 export const now = {
-  updated: '2026-11-30',
+  updated: '2026-12-24',
   items: [
-    'Training and tuning ML models. Most of my time goes into the IoT fingerprinting project: a classifier that names smart-home devices from the timing of their encrypted traffic (99.3% test accuracy), plus a Variational Autoencoder that flags devices it has never seen.',
-    'Co-authoring a review of temporal knowledge graph completion, comparing models across six benchmark datasets on MRR and Hits@K. Still in progress.',
-    'Keeping AI Chat Exporter up to date on Firefox Add-ons as Claude, ChatGPT and Gemini change their pages. It is on v1.3.1.',
-    'Third year of B.Tech Computer Science at VIT Vellore, and looking for an ML or software internship for summer 2027.',
-  ],
-  // Short versions for the "Right now" panel in the Get in touch section.
-  short: [
-    { what: 'Training ML models', detail: 'IoT device fingerprinting from encrypted traffic' },
-    { what: 'Co-authoring a review', detail: 'Temporal knowledge graph completion, in progress' },
-    { what: 'Maintaining', detail: 'AI Chat Exporter on Firefox Add-ons, v1.3.1' },
-    { what: 'Looking for', detail: 'An ML or software internship, summer 2027' },
-  ],
+    { what: 'Studying', detail: 'Machine Learning and Reinforcement Learning, third year at VIT Vellore' },
+    { what: 'Building', detail: 'LinkFuse, which joins two internet connections into one. It works in simulation so far, not on a real network yet.', href: 'https://github.com/YashLohiya11/linkfuse' },
+    { what: 'Maintaining', detail: 'AI Chat Exporter on Firefox, now at v1.3.1' },
+    { what: 'Looking for', detail: 'An ML or software internship, any month' },
+  ] as { what: string; detail: string; href?: string }[],
 };
 
-// The site is one long page. These are its sections, in scroll order; the
-// header nav and the progress bar follow them.
-export const sections = [
-  { id: 'top', label: 'Home' },
-  { id: 'work', label: 'Work' },
-  { id: 'about', label: 'About' },
-  { id: 'resume', label: 'Resume' },
-  { id: 'contact', label: 'Contact' },
-];
-
+// The site is one long page. The header links follow its sections.
 export const nav = [
   { href: '/#work', label: 'Work' },
   { href: '/#about', label: 'About' },
   { href: '/#resume', label: 'Resume' },
 ];
 
-// The 30-second brief: one screen for a recruiter or interviewer who won't
-// read the whole page. Every line here is on the resume; keep it that way.
+// The 30-second brief: one screen for a recruiter who won't read the whole
+// page, and the page that prints. About 120 words, which is 30 seconds of reading.
 export const brief = {
-  intro:
-    'Computer Science student at VIT Vellore, focused on AI and ML. I train models on messy, real data and ship the software around them.',
-  // Featured projects, in the site's order. `stat` is the one number to remember.
+  intro: 'Computer Science student who trains and tests machine learning models, and publishes a Firefox extension people use.',
+  available: 'Open to ML and software internships, any month. Can relocate or work remotely.',
+  // Featured projects, in the site's order.
   projects: {
-    'iot-fingerprinting': {
-      line: 'Names smart-home devices from the timing of their encrypted traffic alone. Random Forest classifiers reach 0.99 macro-F1, and a VAE flags devices it has never seen with a 0.9% false-positive rate.',
-      stat: '99.3%',
-      statLabel: 'test accuracy',
-    },
-    'tkgc-review': {
-      line: 'Co-authoring a review paper on temporal knowledge graph completion, comparing recent models on MRR and Hits@K across six benchmark datasets.',
-      stat: '6',
-      statLabel: 'benchmarks',
-    },
-    'ai-chat-exporter': {
-      line: 'A Firefox extension people install. Exports Claude, ChatGPT and Gemini chats, images and files included, to PDF, Word, ZIP or Markdown. Zero runtime dependencies, with CI on every push.',
-      stat: 'v1.3.1',
-      statLabel: 'live on Firefox',
-    },
-  } as Record<string, { line: string; stat: string; statLabel: string }>,
-  skills: ['Python', 'PyTorch', 'Scikit-Learn', 'NumPy', 'Pandas', 'VAEs', 'Open-set detection', 'Feature engineering', 'JavaScript', 'Node.js', 'C++', 'SQL', 'GitHub Actions'],
+    [streaming]: 'Learned by trial and error. Beat the common speed-based method on 19 of 22 connections it had never seen.',
+    [iot]: 'Names five devices from packet timing alone, right 99.3% of the time. Caught one of two it had never seen.',
+    [exporter]: 'Firefox extension. Saves Claude, ChatGPT and Gemini chats as PDF, Word, ZIP or Markdown. 26 daily users.',
+    [tkgc]: 'Review paper with a team, still a draft.',
+  } as Record<string, string>,
+  skills: ['Python', 'PyTorch', 'scikit-learn', 'pandas', 'JavaScript', 'Node.js', 'C++', 'Git'],
 };
+
+// Visitor counter (optional, free, no cookies). Create an account at
+// goatcounter.com, then put your code here: 'yash' for yash.goatcounter.com.
+// Empty means no counter is loaded.
+export const goatcounter = '';

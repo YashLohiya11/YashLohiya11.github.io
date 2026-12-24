@@ -1,39 +1,49 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getProjects, type Project } from '../../lib/projects';
+import { profile } from '../../data/site';
 import Base from '../../layouts/Base.astro';
+import Ext from '../../components/Ext.astro';
+import Title from '../../components/Title.astro';
+import MdLink from '../../components/MdLink.astro';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  const all = await getProjects();
+  return all.map((project, i) => ({ params: { slug: project.id }, props: { project, next: all[(i + 1) % all.length] } }));
 }
-const { project } = Astro.props;
+interface Props { project: Project; next: Project }
+const { project, next } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
-const kind = { research: 'Research', ml: 'Machine learning', software: 'Software' }[d.kind];
-const status = { ongoing: 'In progress', shipped: 'Shipped', complete: 'Complete' }[d.status];
-const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const idx = all.findIndex((p) => p.id === project.id);
-const next = all[(idx + 1) % all.length];
 ---
-<Base title={d.title} description={d.summary}>
-  <div class="container">
-    <div class="page-head">
-      <p class="crumb"><a href="/#work">Work</a> / {kind} · {status}</p>
-      <h1 class="rise">{d.title}</h1>
-      <p class="lede rise" style="--d:.08s">{d.summary}</p>
-      <div class="metric rise" style="--d:.14s"><span class="n" data-count={d.headline.value}>{d.headline.value}</span><span class="l">{d.headline.label}</span></div>
-      <div class="actions rise" style="--d:.2s">
-        {d.repo && <a class="btn primary" href={d.repo}>View the code <span class="arr" aria-hidden="true">↗</span></a>}
-        {d.link && <a class="btn" href={d.link}>{d.link.includes("mozilla.org") ? "Get it on Firefox" : "Try it"}</a>}
+<Base title={d.title} description={d.summary} image={project.id}>
+  <article class="container case">
+    <header class="case-head">
+      <div class="quiet">
+        <a class="back rise" href="/#work"><span aria-hidden="true">←</span> All projects</a>
+        <p class="case-tech rise" style="--d:.04s">{d.technical}</p>
+        <h1 class="rise" style="--d:.06s"><Title text={d.title} /></h1>
+        <p class="lede rise" style="--d:.1s">{d.summary}</p>
       </div>
-    </div>
-    <div class="article">
-      <div class="prose reveal"><Content /></div>
-      <aside class="reveal" style="--d:.1s">
-        {d.metrics.length > 0 && (<dl class="stats">{d.metrics.map((m) => (<div><dt>{m.label}</dt><dd>{m.value}</dd></div>))}</dl>)}
-        <div><p class="side-label">Stack</p><ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul></div>
-        <a class="next-proj" href={`/work/${next.id}/`}><span class="side-label" style="margin:0">Next project</span><span class="t">{next.data.title} →</span></a>
+      <div class="actions rise" style="--d:.16s">
+        {d.demo && <a class="btn primary" href={d.demo}>{d.demo.startsWith('#') ? <>Try the demo <span class="arr down" aria-hidden="true">↓</span></> : 'Try it'}</a>}
+        {d.firefox && <Ext class="btn primary" href={d.firefox}>Get it on Firefox <span class="arr" aria-hidden="true">↗</span></Ext>}
+        {d.code && <Ext class={d.demo || d.firefox ? 'btn' : 'btn primary'} href={d.code}>View the code <span class="arr" aria-hidden="true">↗</span></Ext>}
+      </div>
+    </header>
+    <div class="case-body">
+      <aside aria-label="Project facts">
+        <dl class="facts">
+          <div><dt>Project</dt><dd>{d.when}</dd></div>
+          {d.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+          {d.code && <div><dt>Built with</dt><dd>{d.stack.join(', ')}</dd></div>}
+        </dl>
       </aside>
+      <div class="prose"><Content components={{ a: MdLink }} /></div>
     </div>
-  </div>
+    <footer class="case-end">
+      <p>Hiring an intern? <a href={`mailto:${profile.email}`}>{profile.email}</a> or <Ext href={profile.resumePdf}>see my resume</Ext></p>
+      <a class="case-next" href={`/work/${next.id}/`}><span>Next project</span><Title text={next.data.title} /> <span aria-hidden="true">→</span></a>
+    </footer>
+  </article>
 </Base>

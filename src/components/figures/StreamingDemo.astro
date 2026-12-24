@@ -1,0 +1,140 @@
+---
+// The trained agent, running in the page. The first example is drawn when the
+// site is built; src/scripts/streaming/demo.ts then loads the agent and the 22
+// recordings (about 170 KB) once the demo is close to the screen.
+import data from '../../data/streaming.json';
+import { agent, playVideo, rateBased, readLayers } from '../../scripts/streaming/sim.js';
+import { PICKS, PLAYERS, describe, freezes, qualityPath, speedLine, speedPath, summary } from '../../scripts/streaming/view.js';
+
+const names = describe(data.recordings);
+const pick = PICKS[0];
+const recording = data.recordings.find((r) => r.name === pick.recording)!;
+const runs = [playVideo(agent(readLayers(data.weights, data.shapes)), recording, data.sizes, pick.start), playVideo(rateBased, recording, data.sizes, pick.start)];
+const end = Math.max(...runs.map((r) => r.end));
+const stats = runs.map(summary);
+const rows = [
+  ['quality', 'Average quality'], ['frozen', 'Time frozen'], ['changes', 'Quality changes'], ['score', 'Score per chunk'],
+] as const;
+---
+<section class="sd" id="demo" aria-labelledby="sd-h" data-demo>
+  <div class="sd-head">
+    <h2 id="sd-h">Watch it choose</h2>
+    <p>Two players stream the same video over the same recorded connection. My agent is on the left.</p>
+  </div>
+
+  <div class="sd-controls">
+    <div class="sd-picks" role="group" aria-label="Examples">
+      {PICKS.map((p, i) => <button type="button" data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>{p.label}</button>)}
+    </div>
+    <label><span>Any test video</span>
+      <select data-video>
+        {data.recordings.map((r) => (
+          <optgroup label={names[r.name].long}>
+            {r.starts.map((s) => <option value={`${r.name}|${s}`} selected={r.name === pick.recording && s === pick.start}>{names[r.name].short}, minute {s / 60}</option>)}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+    <label><span>Compare with</span>
+      <select data-rival>{Object.entries(PLAYERS).map(([id, name]) => <option value={id}>{name}</option>)}</select>
+    </label>
+  </div>
+  <p class="sd-note" data-note>{pick.note}</p>
+
+  <div class="sd-screens">
+    {['My agent', PLAYERS.rateBased].map((name, i) => (
+      <div class:list={['sd-screen', { mine: i === 0 }]}>
+        <p><b data-name>{name}</b><span data-now>&nbsp;</span></p>
+        <div class="sd-pic"><canvas data-canvas width="640" height="360" aria-hidden="true"></canvas><span class="sd-spin" hidden data-spin></span></div>
+      </div>
+    ))}
+  </div>
+  <div class="sd-play">
+    <button type="button" class="btn primary" data-play disabled>Play</button>
+    <input type="range" min="0" max={Math.floor(end)} value="0" step="0.1" aria-label="Position in the video" data-seek disabled />
+    <span class="sd-time" data-time>0:00</span>
+  </div>
+
+  <div class="sd-chart" data-chart>
+    <div class="sd-row">
+      <p>Connection speed<span>0 to 5 Mbit/s</span></p>
+      <svg viewBox={`0 0 ${end} 100`} preserveAspectRatio="none" class="sd-speed" aria-hidden="true"><path data-speed d={speedPath(speedLine(recording, pick.start, end))} /></svg>
+    </div>
+    {runs.map((run, i) => (
+      <div class:list={['sd-row', { mine: i === 0 }]}>
+        <p><b data-name>{i ? PLAYERS.rateBased : 'My agent'}</b><span>240p at the bottom, 1440p at the top</span></p>
+        <svg viewBox={`0 0 ${end} 100`} preserveAspectRatio="none" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5].map((q) => <path class="grid" d={`M0 ${92 - q * 16.8}H10000`} />)}
+          <g data-freezes>{freezes(run).map((f) => <rect x={f.from} width={f.to - f.from} y="0" height="100" />)}</g>
+          <path class="q" data-quality d={qualityPath(run)} />
+        </svg>
+      </div>
+    ))}
+    <i class="sd-head-line" data-head aria-hidden="true"></i>
+  </div>
+
+  <table class="sd-table">
+    <thead><tr><th scope="col">This video</th><th scope="col">My agent</th><th scope="col" data-name>{PLAYERS.rateBased}</th></tr></thead>
+    <tbody>
+      {rows.map(([key, label]) => <tr><th scope="row">{label}</th>{stats.map((s) => <td data-stat={key}>{s[key]}</td>)}</tr>)}
+    </tbody>
+  </table>
+  <p class="sd-foot">The picture is a drawing, made blockier than real video so you can see the changes. Shaded areas are freezes. A higher score is better: sharpness counts for it, freezing and quality changes count against it.</p>
+  <noscript><p class="sd-foot">The demo needs JavaScript. What you see above is the first example.</p></noscript>
+</section>
+
+<script>
+  import { startDemo } from '../../scripts/streaming/demo';
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach(startDemo);
+</script>
+
+<style>
+  .sd { margin: 2.25rem 0; padding: clamp(1.1rem, 3vw, 1.75rem); background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+  .sd h2 { margin: 0 !important; }
+  .sd p { margin: 0; }
+  .sd-head p { margin-top: .4rem; }
+  .sd-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1rem; margin-top: 1.2rem; }
+  .sd-picks { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1 1 100%; }
+  .sd-picks button { min-height: 2.4rem; padding: 0 .95rem; border: 1px solid var(--line-2); border-radius: 99px; background: transparent; color: var(--ink-2); font: 500 .9rem var(--sans); cursor: pointer; transition: border-color .2s, color .2s; }
+  .sd-picks button:hover { border-color: var(--ink-2); color: var(--ink); }
+  .sd-picks button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .sd-controls label { display: grid; gap: .25rem; flex: 1 1 12rem; min-width: 0; font-size: .85rem; color: var(--muted); }
+  .sd-controls select { width: 100%; min-width: 0; height: 2.5rem; padding: 0 .7rem; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg); color: var(--ink); font: 400 .92rem var(--sans); }
+  .sd-note { margin-top: 1rem !important; font-size: .95rem; min-height: 4.6em; }
+  .sd-screens { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .5rem; }
+  .sd-screen p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; margin-bottom: .4rem; font-size: .88rem; }
+  .sd-screen b, .sd-row b { font-weight: 500; color: var(--ink); }
+  .mine b { color: var(--accent); }
+  .sd-screen span { font-variant-numeric: tabular-nums; }
+  .sd-pic { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #101018; }
+  .sd-pic canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .sd-spin { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .5); }
+  .sd-spin[hidden] { display: none; }
+  .sd-spin::after { content: ''; width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .25); border-top-color: #fff; animation: sd-turn .9s linear infinite; }
+  @keyframes sd-turn { to { transform: rotate(1turn); } }
+  .sd-play { display: flex; align-items: center; gap: .9rem; margin: 1rem 0 1.4rem; }
+  .sd-play .btn { min-width: 5.6rem; justify-content: center; height: 2.5rem; }
+  .sd-play .btn:disabled { opacity: .5; cursor: default; }
+  .sd-play input { flex: 1; min-width: 0; height: 2rem; accent-color: var(--accent); }
+  .sd-time { min-width: 6.2rem; text-align: right; font-size: .88rem; font-variant-numeric: tabular-nums; }
+  .sd-chart { position: relative; display: grid; gap: .9rem; }
+  .sd-row p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: .3rem; font-size: .85rem; color: var(--muted); }
+  .sd-row p:first-child { color: var(--ink); }
+  .sd-row p span { color: var(--muted); }
+  .sd-row svg { width: 100%; height: 84px; border-radius: 6px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+  .sd-row svg.sd-speed { height: 66px; }
+  .sd-speed path { fill: #55555c; }
+  .sd-row :global(path.grid) { stroke: #1c1c20; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .sd-row :global(path.q) { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .mine :global(path.q) { stroke: var(--accent); }
+  .sd-row :global(rect) { fill: #5b2326; }
+  .sd-head-line { position: absolute; top: 1.4rem; bottom: 0; left: 0; width: 1px; background: rgba(255, 255, 255, .55); pointer-events: none; }
+  .sd-table { width: 100%; margin-top: 1.3rem; border-collapse: collapse; font-size: .92rem; }
+  .sd-table :is(th, td) { padding: .5rem .5rem .5rem 0; text-align: right; font-weight: 400; border-bottom: 1px solid var(--line-2); font-variant-numeric: tabular-nums; }
+  .sd-table :is(th, td):first-child { text-align: left; }
+  .sd-table thead th { font-size: .85rem; color: var(--muted); }
+  .sd-table td { color: var(--ink); }
+  .sd-foot { margin-top: 1rem !important; font-size: .85rem; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 30rem) { .sd-screens { gap: .6rem; } .sd-screen p { display: block; } .sd-screen p span { display: block; font-size: .8rem; } .sd-row p span { font-size: .8rem; } }
+  @media (prefers-reduced-motion: reduce) { .sd-spin::after { animation: none; } }
+</style>

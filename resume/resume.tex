@@ -1,0 +1,149 @@
+%-------------------------
+% Yash Lohiya's resume. Based on Jake's Resume Template
+% (https://github.com/jakegut/resume, MIT)
+%
+% resume.tex is the version on the website. The other versions are short files
+% that set a switch and then load this one:
+%   resume-software.tex   for software roles
+%   resume-streaming.tex  the website version plus the video streaming project
+%
+% The phone number is not in this public folder. For copies you send out, make
+% a file called phone.tex next to this one with a single line:
+%   \newcommand{\phone}{+91 ...}
+% It is git-ignored, and it is picked up on its own when it exists.
+%-------------------------
+\providecommand{\version}{ml}
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=1.45cm,bottom=1.2cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\definecolor{link}{RGB}{16,72,140}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link]{hyperref}
+\hypersetup{
+  pdftitle={Yash Lohiya, resume},
+  pdfauthor={Yash Lohiya},
+  pdfsubject={Computer Science student, machine learning and software},
+  pdfkeywords={machine learning, software engineering, internship, Python, PyTorch, JavaScript, C++}
+}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\scshape\raggedright\large}{}{0em}{}[{\vspace{-1pt}\titlerule}]
+% The website version has the fewest lines, so it can breathe a little more.
+\newlength{\gap}\newlength{\pgap}
+\ifdefstring{\version}{ml}{\setlength{\gap}{13pt}\setlength{\pgap}{7pt}}{\setlength{\gap}{9.5pt}\setlength{\pgap}{5pt}}
+\titlespacing*{\section}{0pt}{\gap}{6pt}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2.5pt,parsep=0pt,partopsep=0pt,label={\small\textbullet}}
+
+% \project{Name}{tools}{when}{links}
+\newcommand{\project}[4]{%
+  \vspace{\pgap}\textbf{#1}\hfill{\small #3}\\
+  {\small\textit{#2}\hfill #4}\par}
+\newcommand{\bullets}[1]{{\small\begin{itemize}#1\end{itemize}}}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{2pt}}
+
+\IfFileExists{phone.tex}{\input{phone}}{}
+
+% ---- Projects ----
+\newcommand{\iotFull}{%
+  \project{Recognising smart-home devices from encrypted traffic}{Python, PyTorch, scikit-learn, pandas}{Course project, Sep 2026}{\href{https://github.com/YashLohiya11/iot-fingerprinting}{GitHub}}
+  \bullets{
+    \item Built a pipeline that names five smart-home devices from packet timing alone, on 7,606 windows cut from about 974,000 encrypted packets (public UNSW-IoTraffic dataset).
+    \item Reached 99.3\% test accuracy (0.99 macro-F1) with a random forest on plain timing statistics. Wavelet features scored 93.4\%. Split the data by hour and fitted the scaling on training data only, to rule out leakage.
+    \item Added a variational autoencoder to flag devices it was never trained on. It caught one of the two devices I hid from training, and wrongly flagged 0.9\% of known traffic.
+  }}
+\newcommand{\iotShort}{%
+  \project{Recognising smart-home devices from encrypted traffic}{Python, PyTorch, scikit-learn, pandas}{Course project, Sep 2026}{\href{https://github.com/YashLohiya11/iot-fingerprinting}{GitHub}}
+  \bullets{
+    \item Built a pipeline that names five smart-home devices from packet timing alone, with 99.3\% test accuracy (0.99 macro-F1) on 1,067 held-out windows, split by hour to rule out leakage.
+    \item Added a detector for devices it was never trained on. It caught one of the two I hid from training.
+  }}
+\newcommand{\exporterFull}{%
+  \project{AI Chat Exporter, Firefox extension}{JavaScript, WebExtensions API, Node.js, GitHub Actions}{Oct 2026}{\href{https://addons.mozilla.org/en-US/firefox/addon/ai-chat-exporter-pdf-word-zip/}{Firefox Add-ons} \textbar{} \href{https://github.com/YashLohiya11/ai-chat-exporter}{GitHub}}
+  \bullets{
+    \item Published an extension that saves Claude, ChatGPT and Gemini conversations, images included, as PDF, Word, ZIP or Markdown. 26 average daily users (Mozilla, December 2026).
+    \item Read the full chat from Claude's and ChatGPT's own conversation data, so messages the page hides aren't lost. If that fails, it scans the page and warns the user.
+    \item Wrote the Word and ZIP builder with no libraries. 115 test checks, Mozilla's linter and a build run on every push.
+  }}
+\newcommand{\review}{%
+  \project{Temporal knowledge graph completion, review paper}{Literature review}{Co-author, draft}{}
+  \bullets{
+    \item Draft review of 2025--2026 models that predict missing facts in knowledge graphs that change over time, covering six benchmark datasets, including ICEWS, GDELT, YAGO and WIKI.
+  }}
+\newcommand{\website}{%
+  \project{Personal website}{Astro, TypeScript, CSS, GitHub Actions}{Nov 2026}{\href{https://yashlohiya11.github.io}{yashlohiya11.github.io}}
+  \bullets{
+    \item Built a static site with a case study for each project, deployed to GitHub Pages on every push.
+  }}
+\newcommand{\streaming}{%
+  \project{Choosing video quality with reinforcement learning}{Python, PyTorch, Stable-Baselines3, Gymnasium}{Solo course project, Dec 2026}{\href{https://yashlohiya11.github.io/work/video-streaming/}{Live demo} \textbar{} \href{https://github.com/YashLohiya11/abr-rl}{GitHub}}
+  \bullets{
+    \item Trained a DQN agent that picks the quality of each piece of a video as the connection changes. It beat the common speed-based method on 19 of 22 connections kept out of training (p = 0.00004), and scored slightly below RobustMPC, a planner from research (0.92 against 0.95).
+    \item Wrote the streaming simulator, checked it against the one from the Pensieve paper, and split the data by recording session so that no test connection resembles a training one.
+  }}
+\newcommand{\dsa}{%
+  \project{Data structures and algorithms library}{C++17, Make}{Aug 2026}{\href{https://github.com/YashLohiya11/Portfolio-Projects/tree/main/DSA-Code-Library}{GitHub}}
+  \bullets{
+    \item Wrote a header-only library with an AVL tree, a hash map that grows at 75\% load, a stack, a queue, Dijkstra's shortest paths, Prim's minimum spanning tree, three sorts and binary search.
+    \item Every module has a test, and the library compiles with no warnings under \texttt{-Wall -Wextra}.
+  }}
+\newcommand{\passcheck}{%
+  \project{Passcheck, password strength checker}{JavaScript, HTML, CSS}{Aug 2026}{\href{https://yashlohiya11.github.io/demos/passcheck/}{Live demo} \textbar{} \href{https://github.com/YashLohiya11/Portfolio-Projects/tree/main/Password-Strength-Validator}{GitHub}}
+  \bullets{
+    \item Estimates how long a password would survive cracking, by finding the cheapest way to build it from common passwords, words, sequences and dates (dynamic programming). Runs fully in the browser.
+  }}
+
+\begin{document}
+
+\begin{center}
+  {\Huge\scshape Yash Lohiya}\\[4pt]
+  {\ifdefstring{\version}{software}{Computer Science student seeking a software engineering internship}{Computer Science student seeking a machine learning or software internship}}\\[1pt]
+  {\small Available any month, including summer 2027 \textbar{} Can relocate or work remotely}\\[3pt]
+  {\small \ifdef{\phone}{\phone{} \textbar{} }{}\href{mailto:yashlohiya75@gmail.com}{yashlohiya75@gmail.com} \textbar{} \href{https://yashlohiya11.github.io}{yashlohiya11.github.io} \textbar{} \href{https://github.com/YashLohiya11}{github.com/YashLohiya11}}\\[1pt]
+  {\small \href{https://www.linkedin.com/in/yash-lohiya-343b0731b/}{linkedin.com/in/yash-lohiya-343b0731b} \textbar{} \href{https://leetcode.com/u/YashLohiya/}{leetcode.com/u/YashLohiya}}
+\end{center}
+\vspace{-10pt}
+
+\section{Education}
+\textbf{Vellore Institute of Technology}, Vellore, India\hfill{\small Expected May 2028}\\
+{\small\textit{B.Tech in Computer Science and Engineering}\hfill CGPA: 8.63 / 10}\\[2pt]
+{\small \textbf{Coursework:} Data Structures and Algorithms, Design and Analysis of Algorithms, Artificial Intelligence, Operating Systems, Computer Networks, Database Systems, Compiler Design, Object-Oriented Programming, Computer Architecture, Theory of Computation. \textbf{This semester:} Machine Learning, Reinforcement Learning.}
+
+\section{Skills}
+{\small
+\ifdefstring{\version}{software}{%
+\skill{Languages}{JavaScript, Python, C++, HTML, CSS. Also studied: Java, C, SQL}
+\skill{Web and tools}{Node.js, WebExtensions API, Git, GitHub Actions. Also studied: React}
+\skill{ML and data}{PyTorch, scikit-learn, NumPy, pandas, Streamlit}%
+}{%
+\skill{Languages}{Python, JavaScript, C++, HTML, CSS. Also studied: Java, C, SQL}
+\skill{ML and data}{PyTorch, scikit-learn, NumPy, pandas, PyWavelets, Streamlit}
+\skill{Machine learning}{Classification, feature engineering, anomaly detection, variational autoencoders, knowledge graphs\ifdefstring{\version}{streaming}{, reinforcement learning}{}. Also studied: generative AI}
+\skill{Web and tools}{Node.js, WebExtensions API, Git, GitHub Actions. Also studied: React}%
+}}
+
+\section{Projects}
+\vspace{-\pgap}
+\ifdefstring{\version}{software}{\exporterFull\dsa\iotShort\passcheck\website}{%
+\ifdefstring{\version}{streaming}{\streaming\iotFull\exporterFull\review}{\iotFull\exporterFull\review\website}}
+
+\section{Certification}
+\textbf{Oracle Cloud Infrastructure 2025 Certified Generative AI Professional}\hfill{\small July 2026}\\
+{\small Oracle University\hfill \href{https://catalog-education.oracle.com/apex/f?p=1010:2:111848949928720::::P2_AUTHCODE,P2_AUTH_KEY,P2_ARG_INVALID_CNT:dX286627Dn26L,gTDWM286555YRlc4544MmXX,0}{Credential 103494025OCI25GAIOCP}}
+
+\end{document}

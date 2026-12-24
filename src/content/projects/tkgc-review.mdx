@@ -1,0 +1,33 @@
+---
+title: Predicting missing facts in knowledge graphs that change over time
+technical: Temporal knowledge graph completion, review paper
+summary: A review paper I'm co-authoring, still in draft. It covers recent models that fill in missing facts when every fact is tied to a date.
+when: Team paper · Draft
+stack: [Literature review, Knowledge graphs]
+facts:
+  - { label: My part, value: "Co-author" }
+  - { label: Status, value: "Draft, not published" }
+  - { label: Covers, value: "Models from 2025 and 2026, on six benchmark datasets" }
+featured: true
+order: 3
+---
+
+import MissingLink from '../../components/figures/MissingLink.astro';
+
+## The idea
+
+A knowledge graph stores facts in three parts: who, did what, to whom. *Country A visits country B* is one. A temporal knowledge graph also stores when each fact was true.
+
+Some facts are always missing, and models are trained to predict them. There are two versions of the job. Filling a gap in the past is called interpolation. Forecasting what comes next is called extrapolation, and it's the harder one, because the model can't look at anything that happened later.
+
+<MissingLink framed />
+
+## What the review covers
+
+- Models published in 2025 and 2026, sorted by which of the two jobs they do.
+- How two families of models work: the ones that break a large table of facts into smaller pieces (tensor decomposition) and the ones that learn logical rules.
+- How the models are evaluated, across six benchmark datasets that include ICEWS, GDELT, YAGO and WIKI.
+
+## Where it stands
+
+It's a draft and isn't published yet. When it is, the paper will be linked here.

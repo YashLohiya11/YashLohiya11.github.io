@@ -1,0 +1,52 @@
+---
+title: AI Chat Exporter
+technical: Firefox extension
+summary: Saves a whole Claude, ChatGPT or Gemini conversation, images included, as a PDF, Word, ZIP or Markdown file. Everything runs in your own browser.
+when: Solo project · Oct 2026
+stack: [JavaScript, WebExtensions API, Node.js, GitHub Actions]
+stats:
+  - { value: "26", label: "daily users on Firefox, December 2026" }
+facts:
+  - { label: My part, value: "All of it" }
+  - { label: Users, value: "26 a day on average, counted by Mozilla in December 2026" }
+  - { label: Version, value: "1.3.1, on Firefox Add-ons" }
+  - { label: Libraries used, value: "None in the extension" }
+code: https://github.com/YashLohiya11/ai-chat-exporter
+firefox: https://addons.mozilla.org/en-US/firefox/addon/ai-chat-exporter-pdf-word-zip/
+featured: true
+order: 2
+---
+
+import ExporterShots from '../../components/figures/ExporterShots.astro';
+
+## The problem
+
+Long conversations with AI tools are hard to keep. Copying one loses the images. Saving the page can lose messages too, because Claude only loads the ones near the part you're reading.
+
+<ExporterShots framed />
+
+## Getting the whole conversation
+
+You open a chat, click the round button and pick a format. What happens next depends on the site:
+
+| Site | Where the messages come from |
+| --- | --- |
+| Claude | The site's own data for that conversation, hidden messages included |
+| ChatGPT | The site's own data for that conversation |
+| Gemini | The page itself, which the extension scrolls through and reads |
+
+Claude and ChatGPT can change that data without warning. If it can't be read, the extension scans the page instead and puts a red warning at the top of the export, so you know some messages may be missing.
+
+## Writing the files
+
+Word and ZIP files are built directly in JavaScript, with no libraries. A Word file is really a ZIP of XML documents, so the same small ZIP writer handles both. PDFs go through Firefox's own print-to-PDF.
+
+## Testing it
+
+Every push runs the tests, Mozilla's extension checker and a build on GitHub Actions. The tests, 115 checks in all, read sample pages from all three sites, build each format, then open the Word and ZIP files again to make sure nothing is damaged.
+
+## What it can't do
+
+- If you upload a PDF or Word file to Claude, the export shows its name but not the file. Claude doesn't give the original back.
+- Gemini doesn't show when messages were sent, so exporting by date doesn't work there.
+- When one of the three sites changes its pages, the extension may need an update.

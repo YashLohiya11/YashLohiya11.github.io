@@ -1,0 +1,40 @@
+---
+// The typical test video from the live demo, as a still for the project card.
+import data from '../../data/streaming.json';
+import { agent, playVideo, rateBased, readLayers } from '../../scripts/streaming/sim.js';
+import { PICKS, qualityPath, speedLine, speedPath } from '../../scripts/streaming/view.js';
+import Figure from './Figure.astro';
+const pick = PICKS[0];
+const recording = data.recordings.find((r) => r.name === pick.recording)!;
+const runs = [agent(readLayers(data.weights, data.shapes)), rateBased].map((p) => playVideo(p, recording, data.sizes, pick.start));
+const end = Math.max(...runs.map((r) => r.end));
+const rows = [
+  { name: 'My agent', note: `${Math.round(runs[0].kbps).toLocaleString('en-US')} kbit/s on average`, d: qualityPath(runs[0]), mine: true },
+  { name: 'Speed-based method', note: `${Math.round(runs[1].kbps).toLocaleString('en-US')} kbit/s on average`, d: qualityPath(runs[1]), mine: false },
+];
+---
+<Figure caption="One typical test video, on a train near Oslo. The agent gets a sharper picture from the same connection.">
+  <div class="sp">
+    <div>
+      <p><span>Connection speed</span></p>
+      <svg class="low" viewBox={`0 0 ${end} 100`} preserveAspectRatio="none" aria-hidden="true"><path class="speed" d={speedPath(speedLine(recording, pick.start, end))} /></svg>
+    </div>
+    {rows.map((r) => (
+      <div class:list={[{ mine: r.mine }]}>
+        <p><span>{r.name}</span><small>{r.note}</small></p>
+        <svg viewBox={`0 0 ${end} 100`} preserveAspectRatio="none" aria-hidden="true"><path class="q" d={r.d} /></svg>
+      </div>
+    ))}
+  </div>
+</Figure>
+
+<style>
+  .sp { display: grid; gap: 1rem; }
+  .sp p { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 .35rem; font-size: .88rem; color: var(--ink); }
+  .sp small { font-size: .85rem; color: var(--ink-2); }
+  .sp svg { width: 100%; height: 78px; border-radius: 6px; background: var(--strip, var(--paper)); box-shadow: inset 0 0 0 1px var(--line); }
+  .sp svg.low { height: 54px; }
+  .speed { fill: #55555c; }
+  .q { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .mine .q { stroke: var(--accent); }
+</style>
