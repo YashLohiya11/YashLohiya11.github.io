@@ -47,6 +47,8 @@ const person = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#050506" />
+    {/* Already dark, so ask the Dark Reader extension to leave the colours alone. It turned white buttons dark. */}
+    <meta name="darkreader-lock" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
