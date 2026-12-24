@@ -175,6 +175,12 @@ html.brief-open { overflow: hidden; }
   .brief { padding-block: .75rem; }
   .brief-top { padding-block: .8rem .4rem; }
 }
+/* A 1366×768 laptop leaves about 625px inside the browser. */
+@media (min-width: 56.01rem) and (max-height: 42rem) {
+  .brief-in { padding-bottom: 1.1rem; }
+  .brief-top { padding-block: .4rem .2rem; }
+  .brief-skills, .brief-next { margin-top: .85rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .brief-btn::before, .bb-arc, .bb-hand, .brief-x { animation: none !important; transition: none !important; }
