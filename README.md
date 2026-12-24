@@ -11,6 +11,7 @@ internships in any month.
 
 | Project | What it is | Result |
 | --- | --- | --- |
+| [An agent that picks video quality](https://yashlohiya11.github.io/work/video-streaming/) | Reinforcement learning for video streaming, with a live demo of the trained agent | Beat the common speed-based method on 19 of 22 unseen connections, slightly behind the best planner |
 | [Recognising smart-home devices](https://yashlohiya11.github.io/work/iot-fingerprinting/) | Names a device from the timing of its encrypted traffic, and tries to spot devices it has never seen | 99.3% accuracy on five known devices, caught 1 of 2 unseen ones |
 | [AI Chat Exporter](https://yashlohiya11.github.io/work/ai-chat-exporter/) | Firefox extension that saves Claude, ChatGPT and Gemini chats as PDF, Word, ZIP or Markdown | 26 daily users (December 2026) |
 | [Temporal knowledge graph review](https://yashlohiya11.github.io/work/tkgc-review/) | Review paper with a team, on predicting missing facts in knowledge graphs that change over time | Draft |
@@ -60,13 +61,11 @@ Every push to `main` builds the site and puts it on GitHub Pages
 
 - "Right now" and its date, in `site.ts`.
 - The extension's daily users. They're in `site.ts`, `graph.ts`, `ai-chat-exporter.mdx` and the resume.
-- To publish the video-streaming project, set `SHOW_STREAMING` to `true` in `site.ts`. That adds its page, live demo,
-  card, graph node and brief entry.
 - To count visitors without cookies, make a free [GoatCounter](https://www.goatcounter.com) account and put its code
   in `goatcounter` in `site.ts`.
 
 **Rebuilding the resume.** Run `pdflatex resume.tex` in `resume/`, then copy the PDF to
-`public/Yash-Lohiya-Resume.pdf`. `resume-software.tex` and `resume-streaming.tex` build the other versions. To add a
+`public/Yash-Lohiya-Resume.pdf`. `resume-software.tex` builds the version for software roles. To add a
 phone number to copies you send out, make `resume/phone.tex` as described at the top of `resume.tex`. Git ignores that
 file, so the number stays out of this public repository.
 
